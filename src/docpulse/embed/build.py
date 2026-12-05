@@ -67,8 +67,8 @@ def run(
             )
 
         # ---- model guard ------------------------------------------------
-        known = db.model_fingerprints()
-        others = {fp for fp in known if fp != encoder.fingerprint}
+        # Ask the rows, not the registry: see Database.live_model_fingerprints.
+        others = db.live_model_fingerprints() - {encoder.fingerprint}
         if others and not (rebuild or settings.allow_model_change):
             raise ModelChangeError(
                 f"table {settings.table!r} already holds vectors from "

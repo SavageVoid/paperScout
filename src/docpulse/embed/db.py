@@ -177,6 +177,20 @@ class PgEmbeddingDb:
                 for r in cur.fetchall()
             }
 
+    def live_model_fingerprints(self) -> set[str]:
+        """Fingerprints actually present in the vector table.
+
+        Deliberately NOT `model_fingerprints()`: that reads `embedding_models`, a
+        registry of every model ever registered. After a sanctioned swap the old
+        fingerprint stays in the registry forever, so comparing against it makes the
+        model-change guard fail on every subsequent run - which is exactly how the
+        timer sat dead for 26 days while 6,548 papers went unembedded.
+        """
+        conn = self.connect()
+        with conn.cursor() as cur:
+            cur.execute(f"SELECT DISTINCT model_fp FROM {self.table}")
+            return {r[0] for r in cur.fetchall()}
+
     # -- state -----------------------------------------------------------
     def fetch_state(self) -> dict[str, tuple[str, str]]:
         conn = self.connect()
