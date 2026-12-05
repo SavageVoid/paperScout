@@ -102,11 +102,20 @@ class PgSearchDb:
 
     # -- lifecycle -------------------------------------------------------
     def connect(self):
-        if self._conn is None:
+        if not self._usable(self._conn):
             import psycopg
 
             self._conn = psycopg.connect(self.dsn, connect_timeout=10, autocommit=True)
         return self._conn
+
+    @staticmethod
+    def _usable(conn) -> bool:
+        if conn is None:
+            return False
+        try:
+            return not (conn.closed or conn.broken)
+        except AttributeError:
+            return True
 
     def close(self) -> None:
         with self._lock:
