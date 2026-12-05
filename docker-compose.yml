@@ -1,6 +1,12 @@
 # DocPulse local stack: Postgres(+pgvector), an S3-compatible object store, Airflow (LocalExecutor).
 # Everything binds to 127.0.0.1 only; credentials here are for local development.
 
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 x-airflow-common: &airflow-common
   build:
     context: .
@@ -32,6 +38,7 @@ x-airflow-common: &airflow-common
 
 services:
   postgres:
+    logging: *default-logging
     restart: unless-stopped
     image: pgvector/pgvector:pg16
     environment:
@@ -54,6 +61,7 @@ services:
   # needs the S3 API: override OBJECTSTORE_IMAGE/command or point S3_ENDPOINT_URL at any
   # other S3 endpoint (Garage, RustFS, AWS S3) without touching code.
   objectstore:
+    logging: *default-logging
     restart: unless-stopped
     image: ${OBJECTSTORE_IMAGE:-chrislusf/seaweedfs:latest}
     command: server -s3 -dir=/data -s3.port=8333 -master.volumeSizeLimitMB=256 -volume.max=30
@@ -63,6 +71,7 @@ services:
       - objectstore-data:/data
 
   airflow-init:
+    logging: *default-logging
     <<: *airflow-common
     entrypoint: /bin/bash
     command:
@@ -78,6 +87,7 @@ services:
     depends_on: *airflow-deps
 
   airflow-webserver:
+    logging: *default-logging
     restart: unless-stopped
     <<: *airflow-common
     command: webserver
@@ -95,6 +105,7 @@ services:
         condition: service_completed_successfully
 
   airflow-scheduler:
+    logging: *default-logging
     restart: unless-stopped
     <<: *airflow-common
     command: scheduler

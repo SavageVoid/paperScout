@@ -7,8 +7,15 @@
 #   docker compose -f docker-compose.yml -f docker-compose.day3.yml run --rm embedder ...
 # (day3.mk does this for you.)
 
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   embedder:
+    logging: *default-logging
     build:
       context: .
       dockerfile: docker/embed/Dockerfile
