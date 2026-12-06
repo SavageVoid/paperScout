@@ -34,7 +34,7 @@ time. The fingerprint is over entries only.
 | Entries processed | 13,000, overlapping | Day 2 run | Reported |
 | Overlap duplicates | 8,729 (67%) → 3.04× per paper | Day 2 run | Reported |
 | Monthly Parquet files | 50 | Day 2 run | Reported |
-| Quarantined | **0** of 13,000 | Day 2 run | Reported — mechanism proven only by tests |
+| Quarantined | **0** of 13,000 | Day 2 run | Reported — never fired on real data; fires in `make chaos` (2 quarantined, breaker at 20 %) |
 | Reason codes | 8 (`bad_id`, `missing_title`, `missing_abstract`, `missing_authors`, `missing_category`, `bad_date`, `bad_type`, `schema_drift`) | YAML contract | Reported |
 | Circuit breaker | fails the build and writes nothing, at 5% | tests | Reported |
 | Five-task DAG | ~70 s (ingest 44, silver 13, verify 4) | Day 2 run | Reported |
@@ -185,7 +185,7 @@ gated; the timer guarantees each one receives a vector.
 | "Vector search latency" | Only as eval means that move between identical runs (17.5 / 25.9 / 26.4 ms) and ~50 ms in probes; no load test. 1.02 ms is the **keyword** path |
 | "Hybrid / RRF search" | Built (`mode=hybrid`), measured, and **not** a selling point: RRF returns the target 1-2 places worse than vector alone because the keyword arm is nearly empty on this corpus. Saying "hybrid search" without that number would be the same mistake the reranker made |
 | "dbt gold layer" | Built: 4 models in schema `gold` (topic/week 1,702 rows; trending terms; novelty for 10,013 papers in ~60 s, exact scan; run metrics), 17/17 dbt tests pass via `make gold`. Trending terms are compared by share per window because the windows hold 931 vs 10,013 papers; the top terms are still generic (no stop-list, thin prior window), so do not quote "trends" from it yet |
-| "Chaos suite" | Not built — fault injection exists only inside unit tests |
+| "Chaos suite" | Built (`make chaos`, 6/6 PASS, also in CI). Claim it as *simulated* faults through the real code; it has not been run against a live outage |
 | "CI pipeline" | Defined (`.github/workflows/ci.yml`: lint, tests with a no-skip gate, ops checks) and rehearsed locally with the same images: **471 passed, 0 skipped**. Not yet run on GitHub: `main` is unpushed. Claim it once the badge is green |
 | "RAG / generation" | Not built. Retrieval is the substrate; nothing generates text |
 | "Pipeline success rate" (bare) | Measured now, but only with its window: 41.2 % all time and 33.3 % over 30 days are both true, and both are dominated by an ongoing network outage. Quote the window, or quote nothing |

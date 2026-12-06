@@ -1,4 +1,4 @@
-.PHONY: init up down reset logs ps test lint fmt smoke trigger backfill digest silver-dry silver silver-verify backup restore-drill runs success-rate gold
+.PHONY: init up down reset logs ps test lint fmt smoke trigger backfill digest silver-dry silver silver-verify backup restore-drill runs success-rate gold chaos
 
 COMPOSE ?= docker compose
 # Same compose files and project as the scripts; see compose.env.
@@ -52,6 +52,12 @@ success-rate:  ## success rate per job, with its window: make success-rate SINCE
 
 digest:  ## fingerprint of one bronze partition: make digest DATE=2026-10-28
 	$(COMPOSE) exec -T airflow-scheduler python - $(DATE) < scripts/bronze_digest.py
+
+AIRFLOW_IMAGE ?= docpulse-airflow:local
+
+chaos:  ## 6 injected faults through the real ingest+silver code, offline: PASS/FAIL each
+	docker run --rm --network none -e PYTHONPATH=/w/src -v "$(CURDIR)":/w:ro -w /w \
+		--entrypoint python $(AIRFLOW_IMAGE) scripts/chaos.py $(SCENARIO)
 
 silver-dry:  ## parse+validate all bronze, print quarantine stats, write nothing
 	$(COMPOSE) exec -T airflow-scheduler python -m docpulse.silver.cli --dry-run

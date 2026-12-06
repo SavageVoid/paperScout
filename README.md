@@ -21,7 +21,7 @@ Harvest → silver → Postgres → embeddings → three retrieval modes, each o
   <img src="https://img.shields.io/badge/60-MONTHS-bf8700?style=for-the-badge" alt="60 months"/>
   <img src="https://img.shields.io/badge/471-TESTS_PASSING-1a7f37?style=for-the-badge" alt="471 tests passing"/>
   <img src="https://img.shields.io/badge/MRR_1.000-EXACT_TITLES-8250df?style=for-the-badge" alt="MRR 1.000 on exact titles"/>
-  <a href="#known-limits"><img src="https://img.shields.io/badge/0-QUARANTINED-57606a?style=for-the-badge" alt="0 quarantined: the gate has never fired on real data"/></a>
+  <a href="#known-limits"><img src="https://img.shields.io/badge/0-QUARANTINED-57606a?style=for-the-badge" alt="0 quarantined: the gate has never fired on real data; make chaos fires it"/></a>
 </p>
 
 <p>
@@ -176,6 +176,27 @@ skipped, exactly 65 re-embedded because the text had genuinely changed.
 - A 40-minute re-embed is a **decision**, not a cron job's business, so the build refuses unless
   `EMBED_ALLOW_MODEL_CHANGE=1` is passed deliberately.
 
+### Chaos suite
+
+`make chaos` injects six faults and runs the **real** code end to end: `ArxivClient` (retries,
+backoff, `Retry-After`), the depth probe, `ingest_window`, `verify_partition`, `build_silver` with
+the real contract and Parquet, `verify_silver`. Only the network and the object store are fake, and
+DNS is not even that: a real resolver fails on a reserved `.invalid` name. It runs offline
+(`--network none`) in the Airflow image, and in CI as `tests/test_chaos.py`.
+
+| scenario | fault | invariant asserted |
+|---|---|---|
+| `duplicate_batch` | same day re-ingested; next day's window overlaps, one paper now v2 | rerun is byte-identical; no duplicate `arxiv_id`; v2 replaces v1 |
+| `malformed_xml` | 2 truncated responses, then garbage forever | transient: absorbed by retries. Persistent: run fails retryably, last good partition byte-identical |
+| `missing_fields` | 2 of 60 entries lack title / abstract; then 12 of 60 | **quarantine > 0**, with reasons, 58 rows land; at 20 % the 5 % breaker fails the build and silver is untouched |
+| `schema_drift` | an entry carries an element the contract does not know | quarantined as `schema_drift`, never loaded |
+| `storm_503` | 3 × 503 with `Retry-After: 30`; then 503 forever | every backoff ≥ 30 s; endless storm gives up after 8 requests, nothing written, Airflow retries |
+| `dns_failure` | `export.arxiv.invalid` | `ConnectionError` → retryable failure in < 1 s, previous partition intact |
+
+Each invariant was checked by breaking the code it guards (dedupe order, breaker limit, drift
+check, `Retry-After`, parse-error and network-error retry): each break fails its scenario and only
+its scenario.
+
 <details>
 <summary><b>What one unattended night looks like</b> — click to expand</summary>
 
@@ -197,11 +218,12 @@ Nobody touched anything between the first line and the last. The gap in the midd
 1. **No RAG, no generation.** Retrieval only; nothing writes an answer.
 2. **Semantic retrieval is weak on abstract-level and oblique queries** — 0.400 and 0.200 recall@10. Measured, published, and attributed to two known causes.
 3. **Precision is unmeasured.** The golden sets expect one paper; whether the other nine results were any good is not evaluated.
-4. **CI is defined but has not run on GitHub yet.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml): ruff; all 471 tests including the database tests against a throwaway pgvector, failing if any test is skipped; compose config, script syntax and the watchdog self-test. Rehearsed locally; it runs once `main` is pushed.
-5. **Quarantine has never fired on real data.** 0 of 13,000 entries were bad — the mechanism is proven by tests only.
-6. **No ANN index, by design.** `paper_embeddings` has only its primary key and a `model_fp` btree, so every vector query is an exact scan (~50 ms at 15,485 rows). Right at this size; not at a million.
-7. **Accents are not folded:** `Herve Panetto` will not find `Hervé Panetto`. **Homonyms are unresolvable** — arXiv ships no author identifiers.
-8. **No authentication.** Dev-grade: unauthenticated object store, default Airflow credentials, single node.
+4. **CI is defined but has not run on GitHub yet.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml): ruff; all 496 tests including the database tests against a throwaway pgvector, failing if any test is skipped; compose config, script syntax and the watchdog self-test. Rehearsed locally; it runs once `main` is pushed.
+5. **Quarantine has never fired on real data.** 0 of 13,000 entries were bad. It fires in `make chaos` (see [Chaos suite](#chaos-suite)), through the real build — not yet on anything arXiv sent.
+6. **Backfilled days lack revisions.** arXiv stops paging at 10,000 results (~2 weeks), so an older day is re-fetched by submission date, one query per day: every new paper, but not revisions made that day to older papers. The partition's manifest says `"mode": "submitted_by_day"` when this happened (Nov 16–18 2026 so far).
+7. **No ANN index, by design.** `paper_embeddings` has only its primary key and a `model_fp` btree, so every vector query is an exact scan (~50 ms at 15,485 rows). Right at this size; not at a million.
+8. **Accents are not folded:** `Herve Panetto` will not find `Hervé Panetto`. **Homonyms are unresolvable** — arXiv ships no author identifiers.
+9. **No authentication.** Dev-grade: unauthenticated object store, default Airflow credentials, single node.
 
 ## Design decisions
 
@@ -289,7 +311,7 @@ docs/journal/         day-by-day narratives and checkpoints
 ## Tests
 
 ```bash
-PYTHONPATH=src python3 -m pytest -q      # 465 pass, 6 DB tests skip without DOCPULSE_TEST_PG_DSN (CI runs all 471)
+PYTHONPATH=src python3 -m pytest -q      # 488 pass, 8 DB tests skip without DOCPULSE_TEST_PG_DSN (CI runs all 496)
 ruff check src scripts dags tests        # clean
 ```
 
