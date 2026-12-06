@@ -1,0 +1,24 @@
+# Gold layer: `docker compose --profile gold run --rm dbt build` (or `make gold`).
+# Profile-gated, so `up -d` never starts it. The project is mounted read-only;
+# dbt writes target/ and logs/ under /tmp inside the container.
+services:
+  dbt:
+    profiles: ["gold"]
+    build:
+      context: docker/dbt
+    image: docpulse-dbt:local
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DBT_PROFILES_DIR: /dbt
+      DBT_TARGET_PATH: /tmp/dbt-target
+      DBT_LOG_PATH: /tmp/dbt-logs
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+    volumes:
+      - ./dbt:/dbt:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}

@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: corpus
+    schema: public
+    tables:
+      - name: paper_meta
+      - name: paper_embeddings
+      - name: pipeline_runs

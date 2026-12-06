@@ -1,0 +1,11 @@
+name: docpulse_gold
+version: "1.0.0"
+config-version: 2
+profile: docpulse
+model-paths: ["models"]
+test-paths: ["tests"]
+models:
+  docpulse_gold:
+    gold:
+      +schema: gold
+      +materialized: table

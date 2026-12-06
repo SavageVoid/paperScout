@@ -1,0 +1,29 @@
+version: 2
+models:
+  - name: gold_papers_by_topic_week
+    columns:
+      - name: topic_week
+        tests: [unique, not_null]
+      - name: n_papers
+        tests: [not_null]
+  - name: gold_trending_terms
+    columns:
+      - name: term
+        tests: [unique, not_null]
+  - name: gold_novelty
+    columns:
+      - name: arxiv_id
+        tests:
+          - unique
+          - not_null
+          - relationships: {to: "source('corpus', 'paper_meta')", field: arxiv_id}
+      - name: novelty
+        tests: [not_null]
+  - name: gold_run_metrics
+    columns:
+      - name: job_day
+        tests: [unique, not_null]
+      - name: job
+        tests:
+          - accepted_values:
+              values: [ingest_dag, embed, embed_timer, backup, restore_drill]

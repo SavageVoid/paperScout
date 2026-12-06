@@ -1,4 +1,4 @@
-.PHONY: init up down reset logs ps test lint fmt smoke trigger backfill digest silver-dry silver silver-verify backup restore-drill runs success-rate
+.PHONY: init up down reset logs ps test lint fmt smoke trigger backfill digest silver-dry silver silver-verify backup restore-drill runs success-rate gold
 
 COMPOSE ?= docker compose
 # Same compose files and project as the scripts; see compose.env.
@@ -40,6 +40,9 @@ backup:  ## pg_dump the corpus to ~/docpulse-backups with a .meta sidecar, keep 
 
 restore-drill:  ## restore the newest backup into a scratch db and check it against its sidecar
 	bash scripts/restore_drill.sh
+
+gold:  ## build and test the dbt gold models (schema "gold" in docpulse_embed)
+	$(COMPOSE) --profile gold run --rm dbt build
 
 runs:  ## sync Airflow and embedder run history into pipeline_runs
 	bash scripts/runs_sync.sh
