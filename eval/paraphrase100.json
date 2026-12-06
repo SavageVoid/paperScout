@@ -1,0 +1,1207 @@
+{
+ "generated": "2026-12-06",
+ "n": 100,
+ "note": "P2-5 paraphrase tier. 100 papers sampled by md5(arxiv_id||'p2-5-2026-12-06') from paper_meta, excluding every paper in the other eval sets. One query per paper, written by Claude from title and abstract. Tier fixed by position BEFORE writing (i mod 3: easy, med, hard) and before any search was run: easy = title restated plainly; med = the core claim without its technical terms; hard = oblique, no shared vocabulary. Each expects only its source paper. max_shared_ngram = longest word sequence shared with the paper's full title+abstract; title_word_overlap = share of the query's content words that occur in the title. Rule applied before any search: med and hard queries share at most 3 consecutive words with the source (4 were rewritten to meet it).",
+ "items": [
+  {
+   "kind": "para100_easy",
+   "query": "replication of whether monotonicity words make annotators disagree more on entailment items, using items not chosen for their disagreement",
+   "param": {
+    "q": "replication of whether monotonicity words make annotators disagree more on entailment items, using items not chosen for their disagreement"
+   },
+   "expect": [
+    "2607.19231"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.17
+  },
+  {
+   "kind": "para100_med",
+   "query": "how well can models outline every abnormality a written scan report mentions on the actual 3D lung images? results of a shared competition",
+   "param": {
+    "q": "how well can models outline every abnormality a written scan report mentions on the actual 3D lung images? results of a shared competition"
+   },
+   "expect": [
+    "2611.23862"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.12
+  },
+  {
+   "kind": "para100_hard",
+   "query": "how can a system that flags struggling students also show the coursework traces that justify each flag?",
+   "param": {
+    "q": "how can a system that flags struggling students also show the coursework traces that justify each flag?"
+   },
+   "expect": [
+    "2610.36820"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_easy",
+   "query": "a large open collection of recorded speech in many languages spoken south of the Sahara",
+   "param": {
+    "q": "a large open collection of recorded speech in many languages spoken south of the Sahara"
+   },
+   "expect": [
+    "2602.02734"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.2
+  },
+  {
+   "kind": "para100_med",
+   "query": "can robots with different abilities plan joint motions for jobs they were never shown doing together?",
+   "param": {
+    "q": "can robots with different abilities plan joint motions for jobs they were never shown doing together?"
+   },
+   "expect": [
+    "2611.23149"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_hard",
+   "query": "what happens to a voice assistant's reading of someone's mood when their tone contradicts their words?",
+   "param": {
+    "q": "what happens to a voice assistant's reading of someone's mood when their tone contradicts their words?"
+   },
+   "expect": [
+    "2610.40883"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_easy",
+   "query": "federated training that resists malicious clients while also compressing what each client uploads",
+   "param": {
+    "q": "federated training that resists malicious clients while also compressing what each client uploads"
+   },
+   "expect": [
+    "2611.22929"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.09
+  },
+  {
+   "kind": "para100_med",
+   "query": "do protections against copying a closed model's reasoning survive when the copy is further tuned with rewards?",
+   "param": {
+    "q": "do protections against copying a closed model's reasoning survive when the copy is further tuned with rewards?"
+   },
+   "expect": [
+    "2609.35699"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_hard",
+   "query": "measuring a correlation quantity between quantum systems directly from measurements, without their full mathematical description",
+   "param": {
+    "q": "measuring a correlation quantity between quantum systems directly from measurements, without their full mathematical description"
+   },
+   "expect": [
+    "2610.41282"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_easy",
+   "query": "letting a slow general reasoning agent steer a fast robot controller by writing into its imagined future",
+   "param": {
+    "q": "letting a slow general reasoning agent steer a fast robot controller by writing into its imagined future"
+   },
+   "expect": [
+    "2612.02446"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.17
+  },
+  {
+   "kind": "para100_med",
+   "query": "an open hardware block for a small open-instruction-set processor that runs transformer matrix math and attention on one shared multiplier array",
+   "param": {
+    "q": "an open hardware block for a small open-instruction-set processor that runs transformer matrix math and attention on one shared multiplier array"
+   },
+   "expect": [
+    "2611.09522"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.13
+  },
+  {
+   "kind": "para100_hard",
+   "query": "is there a cheaper way to merge several domain specialists into one model than making it practise every task again?",
+   "param": {
+    "q": "is there a cheaper way to merge several domain specialists into one model than making it practise every task again?"
+   },
+   "expect": [
+    "2611.24059"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_easy",
+   "query": "making multimodal models learn better from examples in the prompt by first teaching them to locate things in images",
+   "param": {
+    "q": "making multimodal models learn better from examples in the prompt by first teaching them to locate things in images"
+   },
+   "expect": [
+    "2610.30592"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.17
+  },
+  {
+   "kind": "para100_med",
+   "query": "how much does a reasoning model's tool-using session suffer when its earlier thinking notes are deleted between turns?",
+   "param": {
+    "q": "how much does a reasoning model's tool-using session suffer when its earlier thinking notes are deleted between turns?"
+   },
+   "expect": [
+    "2611.13223"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.07
+  },
+  {
+   "kind": "para100_hard",
+   "query": "how to make layers that keep learning during inference run fast on GPUs instead of updating step by step",
+   "param": {
+    "q": "how to make layers that keep learning during inference run fast on GPUs instead of updating step by step"
+   },
+   "expect": [
+    "2610.38255"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_easy",
+   "query": "a rotation-equivariant convolutional network for data that lives on a sphere",
+   "param": {
+    "q": "a rotation-equivariant convolutional network for data that lives on a sphere"
+   },
+   "expect": [
+    "2610.23821"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.57
+  },
+  {
+   "kind": "para100_med",
+   "query": "a benchmark checking whether agents can research stocks and make investment calls using only what was known at decision time",
+   "param": {
+    "q": "a benchmark checking whether agents can research stocks and make investment calls using only what was known at decision time"
+   },
+   "expect": [
+    "2610.38342"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.15
+  },
+  {
+   "kind": "para100_hard",
+   "query": "how to learn useful behaviour patterns from card and device identifiers in payment risk models when those identifiers keep multiplying and carry no meaning",
+   "param": {
+    "q": "how to learn useful behaviour patterns from card and device identifiers in payment risk models when those identifiers keep multiplying and carry no meaning"
+   },
+   "expect": [
+    "2610.41988"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.2
+  },
+  {
+   "kind": "para100_easy",
+   "query": "multimodal agents that tune scientific instruments whose response drifts over time",
+   "param": {
+    "q": "multimodal agents that tune scientific instruments whose response drifts over time"
+   },
+   "expect": [
+    "2610.32370"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.44
+  },
+  {
+   "kind": "para100_med",
+   "query": "estimating one summary number of a simulated physical system without the bias of first learning the whole solution",
+   "param": {
+    "q": "estimating one summary number of a simulated physical system without the bias of first learning the whole solution"
+   },
+   "expect": [
+    "2604.19296"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_hard",
+   "query": "training neural network pieces spread across a communication network when each link carries only a limited number of bits",
+   "param": {
+    "q": "training neural network pieces spread across a communication network when each link carries only a limited number of bits"
+   },
+   "expect": [
+    "2605.23424"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_easy",
+   "query": "a geometric and measure-theoretic theory of what robustness means for machine learning models",
+   "param": {
+    "q": "a geometric and measure-theoretic theory of what robustness means for machine learning models"
+   },
+   "expect": [
+    "2610.33123"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.67
+  },
+  {
+   "kind": "para100_med",
+   "query": "adding language model inference to real-time event-stream processing without wasting compute",
+   "param": {
+    "q": "adding language model inference to real-time event-stream processing without wasting compute"
+   },
+   "expect": [
+    "2610.22731"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_hard",
+   "query": "what should a learned simulator remember about the effects of actions, and can telling actions apart enforce it?",
+   "param": {
+    "q": "what should a learned simulator remember about the effects of actions, and can telling actions apart enforce it?"
+   },
+   "expect": [
+    "2611.32776"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.1
+  },
+  {
+   "kind": "para100_easy",
+   "query": "an open-source software toolkit and benchmark for Bayesian experimental design",
+   "param": {
+    "q": "an open-source software toolkit and benchmark for Bayesian experimental design"
+   },
+   "expect": [
+    "2611.06633"
+   ],
+   "max_shared_ngram": 4,
+   "title_word_overlap": 0.75
+  },
+  {
+   "kind": "para100_med",
+   "query": "value learning from logged data that does not fall apart when tasks take many steps",
+   "param": {
+    "q": "value learning from logged data that does not fall apart when tasks take many steps"
+   },
+   "expect": [
+    "2611.10987"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.1
+  },
+  {
+   "kind": "para100_hard",
+   "query": "automatically writing the glue between an AI agent and the environment it acts in so the agent's expectations match what really happens",
+   "param": {
+    "q": "automatically writing the glue between an AI agent and the environment it acts in so the agent's expectations match what really happens"
+   },
+   "expect": [
+    "2505.21055"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.14
+  },
+  {
+   "kind": "para100_easy",
+   "query": "convergence guarantees for stochastic gradient descent when the step size exceeds the usual stability limit",
+   "param": {
+    "q": "convergence guarantees for stochastic gradient descent when the step size exceeds the usual stability limit"
+   },
+   "expect": [
+    "2611.32762"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_med",
+   "query": "teaching humanoids to copy motions and walk on rough ground in seconds rather than hours, using gradients through imagined rollouts",
+   "param": {
+    "q": "teaching humanoids to copy motions and walk on rough ground in seconds rather than hours, using gradients through imagined rollouts"
+   },
+   "expect": [
+    "2611.20452"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_hard",
+   "query": "can a small quantum classifier help only on the hardest cases of deciding whether two photos show the same person?",
+   "param": {
+    "q": "can a small quantum classifier help only on the hardest cases of deciding whether two photos show the same person?"
+   },
+   "expect": [
+    "2611.38592"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_easy",
+   "query": "verifying which species of edible insect a sample is from near-infrared spectra that stay reliable across production batches",
+   "param": {
+    "q": "verifying which species of edible insect a sample is from near-infrared spectra that stay reliable across production batches"
+   },
+   "expect": [
+    "2606.26757"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_med",
+   "query": "a robot that follows spoken route directions by modelling how its position and heading change over time",
+   "param": {
+    "q": "a robot that follows spoken route directions by modelling how its position and heading change over time"
+   },
+   "expect": [
+    "2611.32218"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_hard",
+   "query": "choosing how to correct hardware noise on the fly while training models on today's error-prone quantum computers",
+   "param": {
+    "q": "choosing how to correct hardware noise on the fly while training models on today's error-prone quantum computers"
+   },
+   "expect": [
+    "2611.13815"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.21
+  },
+  {
+   "kind": "para100_easy",
+   "query": "compiling one small trained language model directly into extra layers of a larger chat model",
+   "param": {
+    "q": "compiling one small trained language model directly into extra layers of a larger chat model"
+   },
+   "expect": [
+    "2611.29577"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.3
+  },
+  {
+   "kind": "para100_med",
+   "query": "inferring which groups of more than two nodes interact in a networked system from noisy dynamics with physics-informed learning",
+   "param": {
+    "q": "inferring which groups of more than two nodes interact in a networked system from noisy dynamics with physics-informed learning"
+   },
+   "expect": [
+    "2611.21935"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.15
+  },
+  {
+   "kind": "para100_hard",
+   "query": "generating outputs whose size is not fixed in advance, like page layouts with any number of boxes",
+   "param": {
+    "q": "generating outputs whose size is not fixed in advance, like page layouts with any number of boxes"
+   },
+   "expect": [
+    "2611.23684"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_easy",
+   "query": "can multimodal models understand where people are in a scene by actively looking around rather than from one fixed view?",
+   "param": {
+    "q": "can multimodal models understand where people are in a scene by actively looking around rather than from one fixed view?"
+   },
+   "expect": [
+    "2610.34149"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_med",
+   "query": "do self-driving models that read images and output actions actually react when something suddenly appears in their path?",
+   "param": {
+    "q": "do self-driving models that read images and output actions actually react when something suddenly appears in their path?"
+   },
+   "expect": [
+    "2611.20011"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.31
+  },
+  {
+   "kind": "para100_hard",
+   "query": "can a language model write a complete Chinese court decision that applies the right statutes and gets the penalty right?",
+   "param": {
+    "q": "can a language model write a complete Chinese court decision that applies the right statutes and gets the penalty right?"
+   },
+   "expect": [
+    "2611.15639"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_easy",
+   "query": "shaping rewards differently for different phases of reasoning so language model answers get shorter",
+   "param": {
+    "q": "shaping rewards differently for different phases of reasoning so language model answers get shorter"
+   },
+   "expect": [
+    "2611.11024"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.17
+  },
+  {
+   "kind": "para100_med",
+   "query": "spotting abnormal nodes in graphs with many node and edge types using spectral filters",
+   "param": {
+    "q": "spotting abnormal nodes in graphs with many node and edge types using spectral filters"
+   },
+   "expect": [
+    "2505.18934"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_hard",
+   "query": "improving non-autoregressive text generators by letting them supervise themselves along their own denoising path",
+   "param": {
+    "q": "improving non-autoregressive text generators by letting them supervise themselves along their own denoising path"
+   },
+   "expect": [
+    "2610.37115"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_easy",
+   "query": "robot manipulation policies that predict 3D rigid-body motion so what they see and how they act share one geometry",
+   "param": {
+    "q": "robot manipulation policies that predict 3D rigid-body motion so what they see and how they act share one geometry"
+   },
+   "expect": [
+    "2605.25829"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_med",
+   "query": "small models produce the right answer among several attempts but then fail to pick it",
+   "param": {
+    "q": "small models produce the right answer among several attempts but then fail to pick it"
+   },
+   "expect": [
+    "2610.32235"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.09
+  },
+  {
+   "kind": "para100_hard",
+   "query": "how good are AI systems at designing and running their own teams of helper agents as executable programs?",
+   "param": {
+    "q": "how good are AI systems at designing and running their own teams of helper agents as executable programs?"
+   },
+   "expect": [
+    "2611.12856"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.18
+  },
+  {
+   "kind": "para100_easy",
+   "query": "is it easier for language models to learn to hide messages in text than to hide their actual reasoning?",
+   "param": {
+    "q": "is it easier for language models to learn to hide messages in text than to hide their actual reasoning?"
+   },
+   "expect": [
+    "2609.39838"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.11
+  },
+  {
+   "kind": "para100_med",
+   "query": "noticing while driving that the alignment between a car's laser scanner and its cameras has drifted",
+   "param": {
+    "q": "noticing while driving that the alignment between a car's laser scanner and its cameras has drifted"
+   },
+   "expect": [
+    "2611.04912"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_hard",
+   "query": "testing and training shopping assistants on how useful a whole set of suggestions is, not each item alone",
+   "param": {
+    "q": "testing and training shopping assistants on how useful a whole set of suggestions is, not each item alone"
+   },
+   "expect": [
+    "2605.18805"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.09
+  },
+  {
+   "kind": "para100_easy",
+   "query": "a single promptable controller for whole-body humanoid motion that accepts partial goals",
+   "param": {
+    "q": "a single promptable controller for whole-body humanoid motion that accepts partial goals"
+   },
+   "expect": [
+    "2610.38027"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.3
+  },
+  {
+   "kind": "para100_med",
+   "query": "which parts of the rally history and which properties of a stroke matter for forecasting a tennis player's next shot",
+   "param": {
+    "q": "which parts of the rally history and which properties of a stroke matter for forecasting a tennis player's next shot"
+   },
+   "expect": [
+    "2611.35059"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.25
+  },
+  {
+   "kind": "para100_hard",
+   "query": "can you tell before it tries that a task will defeat a chatbot, just from how the task's requirements interlock?",
+   "param": {
+    "q": "can you tell before it tries that a task will defeat a chatbot, just from how the task's requirements interlock?"
+   },
+   "expect": [
+    "2610.41089"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_easy",
+   "query": "accountability gaps when AI automates actions in security monitoring and incident response tools",
+   "param": {
+    "q": "accountability gaps when AI automates actions in security monitoring and incident response tools"
+   },
+   "expect": [
+    "2612.01969"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.3
+  },
+  {
+   "kind": "para100_med",
+   "query": "in forecasting transformers, which part builds the temporal features, the mixing across time steps or the per-step layers, and how does chunking the series change that?",
+   "param": {
+    "q": "in forecasting transformers, which part builds the temporal features, the mixing across time steps or the per-step layers, and how does chunking the series change that?"
+   },
+   "expect": [
+    "2611.31730"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.19
+  },
+  {
+   "kind": "para100_hard",
+   "query": "can an AI programmer ask a freelance client the right questions about a vague project brief and still ship the whole app?",
+   "param": {
+    "q": "can an AI programmer ask a freelance client the right questions about a vague project brief and still ship the whole app?"
+   },
+   "expect": [
+    "2610.31854"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.07
+  },
+  {
+   "kind": "para100_easy",
+   "query": "a physics-informed neural operator that solves reach-avoid pursuit games",
+   "param": {
+    "q": "a physics-informed neural operator that solves reach-avoid pursuit games"
+   },
+   "expect": [
+    "2611.38428"
+   ],
+   "max_shared_ngram": 5,
+   "title_word_overlap": 0.78
+  },
+  {
+   "kind": "para100_med",
+   "query": "certifying robustness cheaply by letting a fast stand-in replace thousands of noisy forward passes, with a statistical guarantee",
+   "param": {
+    "q": "certifying robustness cheaply by letting a fast stand-in replace thousands of noisy forward passes, with a statistical guarantee"
+   },
+   "expect": [
+    "2611.08035"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_hard",
+   "query": "generating editable graphic designs as stacks of transparent layers, each kept small whatever the canvas size",
+   "param": {
+    "q": "generating editable graphic designs as stacks of transparent layers, each kept small whatever the canvas size"
+   },
+   "expect": [
+    "2611.26586"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_easy",
+   "query": "predicting the wireless channel in a learned latent space from only a few pilot signals",
+   "param": {
+    "q": "predicting the wireless channel in a learned latent space from only a few pilot signals"
+   },
+   "expect": [
+    "2610.37391"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.33
+  },
+  {
+   "kind": "para100_med",
+   "query": "a stronger model fixes a small vision-language model that loops forever in thinking mode by editing its parameters directly",
+   "param": {
+    "q": "a stronger model fixes a small vision-language model that loops forever in thinking mode by editing its parameters directly"
+   },
+   "expect": [
+    "2611.25257"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.23
+  },
+  {
+   "kind": "para100_hard",
+   "query": "how could a web service work out which underlying chatbot is driving an automated assistant that calls it?",
+   "param": {
+    "q": "how could a web service work out which underlying chatbot is driving an automated assistant that calls it?"
+   },
+   "expect": [
+    "2611.32686"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_easy",
+   "query": "using brain-signal foundation models on new decoding tasks without fine-tuning, through examples given in context",
+   "param": {
+    "q": "using brain-signal foundation models on new decoding tasks without fine-tuning, through examples given in context"
+   },
+   "expect": [
+    "2611.31171"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.33
+  },
+  {
+   "kind": "para100_med",
+   "query": "handing out unpleasant tasks to people as they arrive while letting earlier ones be swapped for easier ones, keeping envy low",
+   "param": {
+    "q": "handing out unpleasant tasks to people as they arrive while letting earlier ones be swapped for easier ones, keeping envy low"
+   },
+   "expect": [
+    "2611.00432"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_hard",
+   "query": "one combined, time-aligned set of labelled events from fusion reactor shots, merging many earlier labelling efforts",
+   "param": {
+    "q": "one combined, time-aligned set of labelled events from fusion reactor shots, merging many earlier labelling efforts"
+   },
+   "expect": [
+    "2610.32264"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_easy",
+   "query": "fast learned checking of the actions proposed by a frozen vision-language-action robot policy",
+   "param": {
+    "q": "fast learned checking of the actions proposed by a frozen vision-language-action robot policy"
+   },
+   "expect": [
+    "2611.14834"
+   ],
+   "max_shared_ngram": 4,
+   "title_word_overlap": 0.36
+  },
+  {
+   "kind": "para100_med",
+   "query": "reading the heart's pumping fraction from how the boundary between blood and heart wall moves through each beat in ultrasound video",
+   "param": {
+    "q": "reading the heart's pumping fraction from how the boundary between blood and heart wall moves through each beat in ultrasound video"
+   },
+   "expect": [
+    "2611.40665"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.2
+  },
+  {
+   "kind": "para100_hard",
+   "query": "one model trained from scratch whose picture and text representations serve both describing and creating, with no borrowed pretrained parts",
+   "param": {
+    "q": "one model trained from scratch whose picture and text representations serve both describing and creating, with no borrowed pretrained parts"
+   },
+   "expect": [
+    "2611.31397"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.07
+  },
+  {
+   "kind": "para100_easy",
+   "query": "machine-checked proofs in Lean for results in system identification",
+   "param": {
+    "q": "machine-checked proofs in Lean for results in system identification"
+   },
+   "expect": [
+    "2611.18220"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.86
+  },
+  {
+   "kind": "para100_med",
+   "query": "instead of only fitting formulas to data, develop and test the scientific hypotheses behind them",
+   "param": {
+    "q": "instead of only fitting formulas to data, develop and test the scientific hypotheses behind them"
+   },
+   "expect": [
+    "2610.18938"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_hard",
+   "query": "checking uploaded clips for policy violations cheaply, saving careful reasoning for the few tricky ones",
+   "param": {
+    "q": "checking uploaded clips for policy violations cheaply, saving careful reasoning for the few tricky ones"
+   },
+   "expect": [
+    "2605.17610"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_easy",
+   "query": "a cheap offline field device combining plant images and soil sensors to detect crop stress early",
+   "param": {
+    "q": "a cheap offline field device combining plant images and soil sensors to detect crop stress early"
+   },
+   "expect": [
+    "2610.34861"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.31
+  },
+  {
+   "kind": "para100_med",
+   "query": "language models asked to produce synthetic table rows from examples in the prompt fail to reproduce category frequencies",
+   "param": {
+    "q": "language models asked to produce synthetic table rows from examples in the prompt fail to reproduce category frequencies"
+   },
+   "expect": [
+    "2606.11961"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_hard",
+   "query": "predicting congestion on road networks with a language model that remembers places and times so noisy sensors do not throw it off",
+   "param": {
+    "q": "predicting congestion on road networks with a language model that remembers places and times so noisy sensors do not throw it off"
+   },
+   "expect": [
+    "2611.30148"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_easy",
+   "query": "the log-linear shape of language model output scores when sorted by rank",
+   "param": {
+    "q": "the log-linear shape of language model output scores when sorted by rank"
+   },
+   "expect": [
+    "2610.18520"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.22
+  },
+  {
+   "kind": "para100_med",
+   "query": "can multimodal models connect radio-frequency circuit layouts with their electromagnetic behaviour? a simulator-based dataset",
+   "param": {
+    "q": "can multimodal models connect radio-frequency circuit layouts with their electromagnetic behaviour? a simulator-based dataset"
+   },
+   "expect": [
+    "2611.23410"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.17
+  },
+  {
+   "kind": "para100_hard",
+   "query": "do models that score the given options directly still favour whichever answer is shown first?",
+   "param": {
+    "q": "do models that score the given options directly still favour whichever answer is shown first?"
+   },
+   "expect": [
+    "2610.35826"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.09
+  },
+  {
+   "kind": "para100_easy",
+   "query": "dynamic oriented bounding boxes for multi-robot collision avoidance with uncertain states",
+   "param": {
+    "q": "dynamic oriented bounding boxes for multi-robot collision avoidance with uncertain states"
+   },
+   "expect": [
+    "2611.13142"
+   ],
+   "max_shared_ngram": 6,
+   "title_word_overlap": 0.7
+  },
+  {
+   "kind": "para100_med",
+   "query": "how fast can a yes/no classifier learn when its guarantees may depend on how inputs are spread but must cover every way of labelling them?",
+   "param": {
+    "q": "how fast can a yes/no classifier learn when its guarantees may depend on how inputs are spread but must cover every way of labelling them?"
+   },
+   "expect": [
+    "2611.12694"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_hard",
+   "query": "when a language model writes several candidate probabilistic models for a problem and none is exactly right, how should their predictions be combined?",
+   "param": {
+    "q": "when a language model writes several candidate probabilistic models for a problem and none is exactly right, how should their predictions be combined?"
+   },
+   "expect": [
+    "2611.03966"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.07
+  },
+  {
+   "kind": "para100_easy",
+   "query": "patient-specific clinical explanations backed by proofs from knowledge-graph reasoning",
+   "param": {
+    "q": "patient-specific clinical explanations backed by proofs from knowledge-graph reasoning"
+   },
+   "expect": [
+    "2610.06549"
+   ],
+   "max_shared_ngram": 4,
+   "title_word_overlap": 0.78
+  },
+  {
+   "kind": "para100_med",
+   "query": "repeatedly magnifying a picture with an upscaling network while staying faithful to the last real photograph",
+   "param": {
+    "q": "repeatedly magnifying a picture with an upscaling network while staying faithful to the last real photograph"
+   },
+   "expect": [
+    "2609.06490"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_hard",
+   "query": "why reward-based tuning makes video question answering models lean on guesses from the text instead of watching",
+   "param": {
+    "q": "why reward-based tuning makes video question answering models lean on guesses from the text instead of watching"
+   },
+   "expect": [
+    "2610.37211"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_easy",
+   "query": "decision trees that mix feature-threshold splits with splits based on similarity to example cases",
+   "param": {
+    "q": "decision trees that mix feature-threshold splits with splits based on similarity to example cases"
+   },
+   "expect": [
+    "2611.34887"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.4
+  },
+  {
+   "kind": "para100_med",
+   "query": "do AI agents deliberately act more alike than humans do when matching each other is rewarded?",
+   "param": {
+    "q": "do AI agents deliberately act more alike than humans do when matching each other is rewarded?"
+   },
+   "expect": [
+    "2604.09502"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_hard",
+   "query": "when screening candidates through cheap and then expensive tests, which one should go forward next and when should you stop?",
+   "param": {
+    "q": "when screening candidates through cheap and then expensive tests, which one should go forward next and when should you stop?"
+   },
+   "expect": [
+    "2611.02722"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_easy",
+   "query": "how much of a world model's evaluation score is matched by just repeating the last frame",
+   "param": {
+    "q": "how much of a world model's evaluation score is matched by just repeating the last frame"
+   },
+   "expect": [
+    "2611.39709"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.45
+  },
+  {
+   "kind": "para100_med",
+   "query": "an overview of how grounding language model answers in looked-up documents is changing now that models act as agents",
+   "param": {
+    "q": "an overview of how grounding language model answers in looked-up documents is changing now that models act as agents"
+   },
+   "expect": [
+    "2611.30181"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_hard",
+   "query": "making lots of realistic robot training videos with correct motion labels by having coding assistants script scenes and a generator render them",
+   "param": {
+    "q": "making lots of realistic robot training videos with correct motion labels by having coding assistants script scenes and a generator render them"
+   },
+   "expect": [
+    "2611.34671"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.12
+  },
+  {
+   "kind": "para100_easy",
+   "query": "using past search experience to guide LLM-driven algorithm discovery for combinatorial optimization",
+   "param": {
+    "q": "using past search experience to guide LLM-driven algorithm discovery for combinatorial optimization"
+   },
+   "expect": [
+    "2610.36618"
+   ],
+   "max_shared_ngram": 5,
+   "title_word_overlap": 0.45
+  },
+  {
+   "kind": "para100_med",
+   "query": "an embodied agent stores what it saw and did as files it can browse later, instead of summaries that lose visual detail",
+   "param": {
+    "q": "an embodied agent stores what it saw and did as files it can browse later, instead of summaries that lose visual detail"
+   },
+   "expect": [
+    "2610.22686"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_hard",
+   "query": "can AI programmers find bugs that only show up when many machines talk to each other?",
+   "param": {
+    "q": "can AI programmers find bugs that only show up when many machines talk to each other?"
+   },
+   "expect": [
+    "2608.14863"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.0
+  },
+  {
+   "kind": "para100_easy",
+   "query": "a typed knowledge store that records who established each claim and how, built on constructive type theory",
+   "param": {
+    "q": "a typed knowledge store that records who established each claim and how, built on constructive type theory"
+   },
+   "expect": [
+    "2611.07432"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.25
+  },
+  {
+   "kind": "para100_med",
+   "query": "how many image patches does a vision-language model really need, and how should a fixed budget of them be spent as models grow?",
+   "param": {
+    "q": "how many image patches does a vision-language model really need, and how should a fixed budget of them be spent as models grow?"
+   },
+   "expect": [
+    "2605.16359"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.29
+  },
+  {
+   "kind": "para100_hard",
+   "query": "combining a few expensive and many cheap simulations to predict how a material responds, with honest error bars",
+   "param": {
+    "q": "combining a few expensive and many cheap simulations to predict how a material responds, with honest error bars"
+   },
+   "expect": [
+    "2611.10429"
+   ],
+   "max_shared_ngram": 1,
+   "title_word_overlap": 0.08
+  },
+  {
+   "kind": "para100_easy",
+   "query": "hierarchical joint-embedding world models trained end to end for visual planning",
+   "param": {
+    "q": "hierarchical joint-embedding world models trained end to end for visual planning"
+   },
+   "expect": [
+    "2610.06805"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.67
+  },
+  {
+   "kind": "para100_med",
+   "query": "networks whose parameters have fewer informative directions on average generalize better, a PAC-Bayes argument",
+   "param": {
+    "q": "networks whose parameters have fewer informative directions on average generalize better, a PAC-Bayes argument"
+   },
+   "expect": [
+    "2610.33208"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.15
+  },
+  {
+   "kind": "para100_hard",
+   "query": "judging extraction systems not only on labels but on whether each value is attached to the right instance",
+   "param": {
+    "q": "judging extraction systems not only on labels but on whether each value is attached to the right instance"
+   },
+   "expect": [
+    "2610.34343"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.1
+  },
+  {
+   "kind": "para100_easy",
+   "query": "realistic adversarial robustness evaluation for models trained on tabular data",
+   "param": {
+    "q": "realistic adversarial robustness evaluation for models trained on tabular data"
+   },
+   "expect": [
+    "2611.26818"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.75
+  },
+  {
+   "kind": "para100_med",
+   "query": "choosing each next experiment adaptively can stop you from discovering that your model is wrong",
+   "param": {
+    "q": "choosing each next experiment adaptively can stop you from discovering that your model is wrong"
+   },
+   "expect": [
+    "2611.07529"
+   ],
+   "max_shared_ngram": 3,
+   "title_word_overlap": 0.09
+  },
+  {
+   "kind": "para100_hard",
+   "query": "making tool-using assistants and robots stop repeating failures by remembering only runs that an outside check confirmed",
+   "param": {
+    "q": "making tool-using assistants and robots stop repeating failures by remembering only runs that an outside check confirmed"
+   },
+   "expect": [
+    "2611.20230"
+   ],
+   "max_shared_ngram": 2,
+   "title_word_overlap": 0.23
+  },
+  {
+   "kind": "para100_easy",
+   "query": "projected gradient methods for nonconvex stochastic optimization with automatically chosen step sizes",
+   "param": {
+    "q": "projected gradient methods for nonconvex stochastic optimization with automatically chosen step sizes"
+   },
+   "expect": [
+    "2412.14291"
+   ],
+   "max_shared_ngram": 5,
+   "title_word_overlap": 0.6
+  }
+ ]
+}
