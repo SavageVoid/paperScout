@@ -23,6 +23,8 @@
 #   DOCPULSE_STATE        state file (default /tmp/docpulse-watchdog.state)
 #   DOCPULSE_BACKUP_HOURS oldest acceptable finished backup, hours (default 26)
 #   DOCPULSE_DRILL_HOURS  oldest acceptable finished restore drill, hours (default 192)
+#   DOCPULSE_DAG_HOURS    oldest acceptable successful run of the ingest DAG, hours
+#                         (default 50: daily at 00:00 UTC, plus a late start)
 #   DOCPULSE_PG_USER      database user (default docpulse)
 #   DOCPULSE_PG_DB        database (default docpulse_embed)
 #   compose files and project name come from compose.env
@@ -45,6 +47,8 @@ STALE_HOURS=${DOCPULSE_STALE_HOURS:-3}
 TIMER_MIN=${DOCPULSE_TIMER_MIN:-90}
 BACKUP_HOURS=${DOCPULSE_BACKUP_HOURS:-26}
 DRILL_HOURS=${DOCPULSE_DRILL_HOURS:-192}
+DAG_HOURS=${DOCPULSE_DAG_HOURS:-50}
+DAG_ID=${DOCPULSE_DAG_ID:-arxiv_bronze_ingest}
 STATE=${DOCPULSE_STATE:-/tmp/docpulse-watchdog.state}
 LOG=${DOCPULSE_WATCHDOG_LOG:-logs/watchdog.log}
 mkdir -p "$(dirname -- "$LOG")" 2>/dev/null
@@ -155,6 +159,35 @@ check_job() {  # check_job <name> <status file> <max age hours>: "<utc> rc=<code
     fi
 }
 
+check_dag() {
+    # papers == vectors says nothing when *both* stop growing: from 2026-11-22 the
+    # ingest DAG failed ten scheduled runs in a row and every other check stayed green.
+    # Airflow's own run table is the truth about whether new papers are arriving.
+    local out last_state n_failed ok_age_s
+    out=$(docker compose exec -T postgres psql -U "${DOCPULSE_PG_USER:-docpulse}" -d airflow -tAc "
+        with r as (select state, start_date from dag_run
+                    where dag_id = '$DAG_ID' and run_type = 'scheduled'),
+             ok as (select max(end_date) t from dag_run
+                     where dag_id = '$DAG_ID' and state = 'success')
+        select coalesce((select state from r order by start_date desc limit 1), 'none')
+             , (select count(*) from r where state = 'failed'
+                  and start_date > coalesce((select t from ok), '-infinity'))
+             , coalesce(extract(epoch from now() - (select t from ok))::bigint, -1);" 2>/dev/null)
+    if [ -z "$out" ]; then
+        problems+=("dag-unreadable: could not read $DAG_ID runs from the airflow database")
+        return
+    fi
+    IFS='|' read -r last_state n_failed ok_age_s <<<"$out"
+    local ok_age_h=$(( ok_age_s < 0 ? -1 : ok_age_s / 3600 ))
+    facts+=("dag_last=$last_state" "dag_failed_since_ok=$n_failed" "dag_ok_age_h=$ok_age_h")
+    if [ "$last_state" = "failed" ]; then
+        problems+=("dag-failing: the last scheduled $DAG_ID run failed; $n_failed failed since the last success (airflow UI: task logs)")
+    fi
+    if [ "$ok_age_h" -lt 0 ] || [ "$ok_age_h" -ge "$DAG_HOURS" ]; then
+        problems+=("dag-stale: no successful $DAG_ID run for ${ok_age_h}h (limit ${DAG_HOURS}h); no new papers are arriving")
+    fi
+}
+
 check_backups() {
     check_job backup "${DOCPULSE_BACKUP_STATUS:-logs/backup.status}" "$BACKUP_HOURS"
     check_job restore_drill "${DOCPULSE_DRILL_STATUS:-logs/restore_drill.status}" "$DRILL_HOURS"
@@ -179,6 +212,7 @@ run_checks() {
     check_health
     check_counts
     check_timer
+    check_dag
     check_backups
     check_containers
 }
