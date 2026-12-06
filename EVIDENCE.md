@@ -85,7 +85,7 @@ identical). That is the intended trade-off, not an oversight.
 
 | claim | value | status |
 |---|---|---|
-| Test suite | **441 passed, 6 skipped** (the 6 need `DOCPULSE_TEST_PG_DSN`), 3.8 s, run in the `docpulse-embedder:local` image | **Verified** |
+| Test suite | **471 passed, 0 skipped** with `DOCPULSE_TEST_PG_DSN` set (throwaway pgvector, the CI setup); 465 passed, 6 skipped without it. ~1.4 s, no torch needed | **Verified** |
 | Lint | `ruff check src scripts dags tests` clean | **Verified** |
 | DB tests | 6 embedding + 10 keyword tests run against `docpulse_test` | **Verified** |
 
