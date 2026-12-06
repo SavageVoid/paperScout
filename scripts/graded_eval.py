@@ -81,15 +81,16 @@ def report(rows: list[dict], modes, k: int, provisional: bool) -> str:
     out = []
     head = "PROVISIONAL: scored with proposed grades nobody has checked" if provisional else "all grades confirmed"
     out.append(f"graded eval, k={k} ({head})\n")
-    out.append(f"{'kind':<11}{'mode':<9}{'n':>4}{'nDCG@' + str(k):>10}{'P@' + str(k):>8}{'judged':>8}")
     kinds = sorted({r["kind"] for r in rows}) + ["ALL"]
+    w = max(map(len, kinds)) + 2
+    out.append(f"{'kind':<{w}}{'mode':<9}{'n':>4}{'nDCG@' + str(k):>10}{'P@' + str(k):>8}{'judged':>8}")
     for kind in kinds:
         for mode in modes:
             rs = [r for r in rows if r["mode"] == mode and (kind == "ALL" or r["kind"] == kind)]
             if not rs:
                 continue
             nd, p, j = (sum(r[key] for r in rs) / len(rs) for key in ("ndcg", "p", "judged"))
-            out.append(f"{kind:<11}{mode:<9}{len(rs):>4}{nd:>10.3f}{p:>8.3f}{j:>8.2f}")
+            out.append(f"{kind:<{w}}{mode:<9}{len(rs):>4}{nd:>10.3f}{p:>8.3f}{j:>8.2f}")
     out.append("\npaired on nDCG, same queries (wins-losses-ties, exact sign test):")
     by = {(r["query"], r["mode"]): r["ndcg"] for r in rows}
     queries = sorted({r["query"] for r in rows})

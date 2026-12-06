@@ -171,45 +171,64 @@ a 95% interval of ±0.18. The tier *pattern* is trustworthy; the individual numb
 
 ## Graded relevance: nDCG@10 and P@10 (PROVISIONAL)
 
-**Not yet evidence.** 661 of the 691 grades below were *proposed* (by Claude, from titles) and
-have not been checked by a person; only the 30 source papers are certain. Confirm them with
+**Not yet evidence.** 2,731 of the 2,861 grades below were *proposed* (by Claude, from titles)
+and have not been checked by a person; only the 130 source papers are certain. Confirm them with
 `python3 scripts/grade_eval.py`, then re-run `python3 scripts/graded_eval.py`: the header
 loses the word PROVISIONAL only when every grade it used is confirmed.
 
-Queries: the 30 hand-written paraphrases of `eval/paraphrase30.json`, i.e. topical queries
-where papers other than the source can be relevant. (`eval/paraphrase.json` is the same 10
-texts as `para_hard`, so it adds nothing; the verbatim phrase set is not used because its
-queries are abstract fragments with no relevant paper but their source.) Pool: union of the
-top 10 of vector, keyword and hybrid, 691 candidates, all graded, so judged@10 = 1.00.
-Grades: 2 source paper, 1 relevant, 0 not; 100 proposed 1s.
+Queries: 130 topical queries, where papers other than the source can be relevant: the 30
+hand-written paraphrases of `eval/paraphrase30.json` and the 100 of `eval/paraphrase100.json`
+(P2-5). (`eval/paraphrase.json` is the same 10 texts as `para_hard`, so it adds nothing; the
+verbatim phrase set is not used because its queries are abstract fragments with no relevant
+paper but their source.) Pool: union of the top 10 of vector, keyword and hybrid, 2,861
+candidates, all graded, so judged@10 = 1.00 (0.95 for keyword on easy: results that drifted
+in after pooling count as 0). Grades: 2 source paper, 1 relevant, 0 not; 100 proposed 1s on
+the 30 (15% of their candidates), 193 1s and one 2 (a duplicate record of the source paper)
+on the 100 (9%).
 
 ```
 graded eval, k=10, 2026-12-06, 23,161 papers (PROVISIONAL: proposed grades)
 
-kind       mode        n   nDCG@10    P@10  judged
-para_easy  vector     10     0.692   0.290    1.00
-para_easy  keyword    10     0.311   0.110    1.00
-para_easy  hybrid     10     0.518   0.200    1.00
-para_med   vector     10     0.228   0.170    1.00
-para_med   keyword    10     0.213   0.100    1.00
-para_med   hybrid     10     0.247   0.200    1.00
-para_hard  vector     10     0.184   0.150    1.00
-para_hard  keyword    10     0.179   0.090    1.00
-para_hard  hybrid     10     0.222   0.170    1.00
-ALL        vector     30     0.368   0.203    1.00
-ALL        keyword    30     0.234   0.100    1.00
-ALL        hybrid     30     0.329   0.190    1.00
-
-paired on nDCG (wins-losses-ties, exact sign test):
-  vector vs keyword: 19-7-4,  p = 0.029
-  vector vs hybrid:  15-9-6,  p = 0.31
-  keyword vs hybrid: 5-20-5,  p = 0.004
+kind           mode        n   nDCG@10    P@10  judged
+para_easy      vector     10     0.692   0.290    1.00
+para_easy      keyword    10     0.311   0.110    1.00
+para_easy      hybrid     10     0.518   0.200    1.00
+para_med       vector     10     0.228   0.170    1.00
+para_med       keyword    10     0.213   0.100    1.00
+para_med       hybrid     10     0.247   0.200    1.00
+para_hard      vector     10     0.184   0.150    1.00
+para_hard      keyword    10     0.179   0.090    1.00
+para_hard      hybrid     10     0.222   0.170    1.00
+para100_easy   vector     34     0.802   0.250    1.00
+para100_easy   keyword    34     0.687   0.197    0.95
+para100_easy   hybrid     34     0.819   0.256    1.00
+para100_med    vector     33     0.565   0.209    1.00
+para100_med    keyword    33     0.388   0.118    1.00
+para100_med    hybrid     33     0.524   0.173    1.00
+para100_hard   vector     33     0.422   0.170    1.00
+para100_hard   keyword    33     0.290   0.097    1.00
+para100_hard   hybrid     33     0.430   0.155    1.00
+ALL            vector    130     0.545   0.208    1.00
+ALL            keyword   130     0.406   0.129    0.99
+ALL            hybrid    130     0.532   0.194    1.00
 ```
 
-Read with care: n = 30 is half the plan's 60 (the rest comes with the n >= 100 paraphrase tier,
-P2-5), and a P@10 of 0.2 means about two useful papers in ten *by proposed grades*. What it
-already suggests, pending confirmation: vector beats keyword on topical queries (19-7), hybrid
-does not beat vector (15-9, p = 0.31), and the easy tier is where vector's lead is.
+Paired on nDCG@10, same queries (wins-losses-ties, exact two-sided sign test):
+
+| comparison | the 30 | the 100 | all 130 |
+|---|---|---|---|
+| vector vs keyword | 19-7-4, p = 0.029 | 60-31-9, p = 0.003 | **79-38-13, p = 0.0002** |
+| vector vs hybrid | 15-9-6, p = 0.31 | 38-43-19, p = 0.66 | **53-52-25, p = 1** |
+| keyword vs hybrid | 5-20-5, p = 0.004 | 14-63-23, p < 0.001 | 19-83-28, p < 0.001 |
+
+Read with care. Compare modes *within* a query set, not nDCG *across* sets: the 30 and the 100
+were graded at different densities (15% vs 9% of candidates marked relevant), and fewer
+relevant papers per query makes the ideal ranking easier to approach, so the 100's higher
+nDCG (vector 0.598 vs 0.368) is partly an artefact of grading. Both sets say the same thing:
+**vector beats keyword on topical queries, and hybrid ties vector** (53-52 over 130). That
+matches found@10 on the 100 (vector 0.750, hybrid 0.720) and E1. The 100 carry the
+LLM-written-query caveat of the next sections; P@10 of about 0.2 means two useful papers in
+ten *by proposed grades*.
 
 ## E1: should hybrid be the default? (pre-registered, 2026-12-06)
 

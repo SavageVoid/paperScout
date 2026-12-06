@@ -2,7 +2,7 @@
 """Build judgment pools for graded relevance (P2-4): the union of every mode's top-k for
 each query, so nDCG@k is computed over results someone actually looked at.
 
-    python3 scripts/eval_pool.py --golden eval/paraphrase30.json eval/paraphrase.json
+    python3 scripts/eval_pool.py      # paraphrase30 + paraphrase + paraphrase100
 
 Each candidate records which modes returned it and at what rank. The golden set's expected
 paper is always included and pre-graded 2; everything else starts ungraded (null). Grades
@@ -65,7 +65,7 @@ def build(golden: list[dict], kinds: set[str], base: str, k: int, timeout: float
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--golden", nargs="+", default=["eval/paraphrase30.json", "eval/paraphrase.json"],
+    ap.add_argument("--golden", nargs="+", default=["eval/paraphrase30.json", "eval/paraphrase.json", "eval/paraphrase100.json"],
                     help="query files (golden format); topical queries, not verbatim fragments")
     ap.add_argument("--kinds", default="", help="comma-separated kinds to keep (default: all with q=)")
     ap.add_argument("--base", default="http://localhost:8090")

@@ -217,7 +217,7 @@ Nobody touched anything between the first line and the last. The gap in the midd
 
 1. **No RAG, no generation.** Retrieval only; nothing writes an answer.
 2. **Semantic retrieval is weak on abstract-level and oblique queries** — 0.400 and 0.200 recall@10. Measured, published, and attributed to two known causes.
-3. **Precision is measured only provisionally.** nDCG@10 / P@10 exist for 30 topical queries ([EVAL.md](EVAL.md#graded-relevance-ndcg10-and-p10-provisional)), but 661 of 691 grades are proposed and unconfirmed by a person, and n = 30.
+3. **Precision is measured only provisionally.** nDCG@10 / P@10 exist for 130 topical queries ([EVAL.md](EVAL.md#graded-relevance-ndcg10-and-p10-provisional)), but 2,731 of 2,861 grades are proposed and unconfirmed by a person, and 100 of the queries were written by an LLM.
 4. **CI is defined but has not run on GitHub yet.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml): ruff; all 496 tests including the database tests against a throwaway pgvector, failing if any test is skipped; compose config, script syntax and the watchdog self-test. Rehearsed locally; it runs once `main` is pushed.
 5. **Quarantine has never fired on real data.** 0 of 13,000 entries were bad. It fires in `make chaos` (see [Chaos suite](#chaos-suite)), through the real build — not yet on anything arXiv sent.
 6. **Backfilled days lack revisions.** arXiv stops paging at 10,000 results (~2 weeks), so an older day is re-fetched by submission date, one query per day: every new paper, but not revisions made that day to older papers. The partition's manifest says `"mode": "submitted_by_day"` when this happened (Nov 16–18 2026 so far).
