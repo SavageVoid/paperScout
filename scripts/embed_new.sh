@@ -31,8 +31,10 @@ set -uo pipefail
 REPO_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$REPO_ROOT" || exit 2
 
-# `dc` is a shell alias and aliases do not exist in cron, so the chain is spelled out.
-COMPOSE_CMD=${DOCPULSE_COMPOSE:-"docker compose -f docker-compose.yml -f docker-compose.day3.yml -f docker-compose.day4.yml"}
+# `dc` is a shell alias and aliases do not exist in cron; the file list lives in compose.env.
+# shellcheck source=scripts/compose_env.sh
+. scripts/compose_env.sh || exit 2
+COMPOSE_CMD=${DOCPULSE_COMPOSE:-"docker compose"}
 read -r -a COMPOSE <<< "$COMPOSE_CMD"
 
 LOG=${DOCPULSE_EMBED_LOG:-$REPO_ROOT/logs/embed_new.log}

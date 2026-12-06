@@ -8,7 +8,9 @@
 # so this can be wired into CI or run by hand after a compose edit.
 set -uo pipefail
 
-export COMPOSE_FILE=${COMPOSE_FILE:-docker-compose.yml:docker/compose/docker-compose.day3.yml:docker/compose/docker-compose.day4.yml}
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.." || exit 2
+# shellcheck source=scripts/compose_env.sh
+. scripts/compose_env.sh || exit 2
 
 RESTART_TEST=0
 [ "${1:-}" = "--restart-test" ] && RESTART_TEST=1
@@ -30,31 +32,41 @@ if [ "$n_services" -ge 7 ]; then
     ok "$n_services services visible (expect >=7: base+day3+day4)"
 else
     bad "only $n_services services - COMPOSE_FILE is probably not picking up day3/day4"
-    note "export COMPOSE_FILE=docker-compose.yml:docker/compose/docker-compose.day3.yml:docker/compose/docker-compose.day4.yml"
+    note "COMPOSE_FILE=$COMPOSE_FILE (from compose.env unless exported)"
 fi
 
+# Containers are found by compose service, not by generated name ("docpulse-postgres-1"),
+# which changes with the project name or a scale.
+cid() { docker compose ps -q "$1" 2>/dev/null | head -1; }
+state_of() { docker inspect -f '{{.State.Status}}{{if .State.Health}}/{{.State.Health.Status}}{{end}}' "$1" 2>/dev/null; }
+
 echo "== containers"
-running=$(docker ps --format '{{.Names}}' 2>/dev/null | wc -l)
-[ "$running" -ge 6 ] && ok "$running containers running" || bad "only $running containers running - 'docker compose up -d'"
-for c in docpulse-postgres-1 docpulse-searchapi-1; do
-    st=$(docker inspect -f '{{.State.Status}}{{if .State.Health}}/{{.State.Health.Status}}{{end}}' "$c" 2>/dev/null)
+# The long-lived services; airflow-init and embedder are one-shot and exit by design.
+LONG_LIVED="postgres objectstore airflow-scheduler airflow-webserver searchapi"
+n_long=$(wc -w <<<"$LONG_LIVED")
+running=$(docker compose ps --status running --services 2>/dev/null | grep -cxF -f <(tr ' ' '\n' <<<"$LONG_LIVED"))
+[ "$running" -eq "$n_long" ] && ok "$running/$n_long long-lived services running" \
+    || bad "only $running/$n_long long-lived services running ($LONG_LIVED) - 'docker compose up -d'"
+for svc in postgres searchapi; do
+    st=$(state_of "$(cid "$svc")")
     case "$st" in
-        running/healthy) ok "$c $st" ;;
-        "")              bad "$c not found" ;;
-        *)               bad "$c $st" ;;
+        running/healthy) ok "$svc $st" ;;
+        "")              bad "$svc not found" ;;
+        *)               bad "$svc $st" ;;
     esac
 done
 
 echo "== healthcheck + privileges"
-hc=$(docker inspect -f '{{if .Config.Healthcheck}}yes{{else}}no{{end}}' docpulse-searchapi-1 2>/dev/null)
+api=$(cid searchapi)
+hc=$(docker inspect -f '{{if .Config.Healthcheck}}yes{{else}}no{{end}}' "$api" 2>/dev/null)
 [ "$hc" = "yes" ] && ok "searchapi declares a healthcheck" || bad "searchapi has no healthcheck"
-uid=$(docker exec docpulse-searchapi-1 id -u 2>/dev/null)
+uid=$(docker exec "$api" id -u 2>/dev/null)
 [ "${uid:-0}" != "0" ] && ok "searchapi runs as uid $uid (not root)" || bad "searchapi runs as root"
 
 echo "== log rotation"
-for c in docpulse-postgres-1 docpulse-searchapi-1 docpulse-airflow-scheduler-1; do
-    max=$(docker inspect -f '{{index .HostConfig.LogConfig.Config "max-size"}}' "$c" 2>/dev/null)
-    [ -n "$max" ] && ok "$c logs capped at $max" || bad "$c logs uncapped (would grow without limit)"
+for svc in postgres searchapi airflow-scheduler; do
+    max=$(docker inspect -f '{{index .HostConfig.LogConfig.Config "max-size"}}' "$(cid "$svc")" 2>/dev/null)
+    [ -n "$max" ] && ok "$svc logs capped at $max" || bad "$svc logs uncapped (would grow without limit)"
 done
 
 echo "== api"
@@ -72,9 +84,9 @@ hits=$(curl -sS --max-time 20 'localhost:8090/search?q=graph+neural+networks&mod
 if [ "$RESTART_TEST" -eq 1 ]; then
     echo "== dependency ordering (the point of depends_on)"
     note "restarting postgres; the API should come back on its own"
-    docker restart docpulse-postgres-1 >/dev/null 2>&1
+    docker compose restart postgres >/dev/null 2>&1
     sleep 10
-    st=$(docker inspect -f '{{.State.Status}}{{if .State.Health}}/{{.State.Health.Status}}{{end}}' docpulse-postgres-1 2>/dev/null)
+    st=$(state_of "$(cid postgres)")
     [ "$st" = "running/healthy" ] && ok "postgres came back $st" || bad "postgres $st"
     if curl -sS --max-time 10 localhost:8090/health 2>/dev/null | grep -q '"ok"[[:space:]]*:[[:space:]]*true'; then
         ok "API recovered without intervention"

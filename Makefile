@@ -1,6 +1,9 @@
 .PHONY: init up down reset logs ps test lint fmt smoke trigger backfill digest silver-dry silver silver-verify
 
 COMPOSE ?= docker compose
+# Same compose files and project as the scripts; see compose.env.
+include compose.env
+export COMPOSE_PROJECT_NAME COMPOSE_FILE
 DATE ?= $(shell python3 -c "from datetime import date,timedelta;print(date.today()-timedelta(days=1))")
 
 .env:

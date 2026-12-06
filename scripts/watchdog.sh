@@ -21,11 +21,16 @@
 #   DOCPULSE_STALE_HOURS  oldest acceptable age of the newest vector (default 3)
 #   DOCPULSE_TIMER_MIN    oldest acceptable finished timer run, minutes (default 90)
 #   DOCPULSE_STATE        state file (default /tmp/docpulse-watchdog.state)
+#   DOCPULSE_PG_USER      database user (default docpulse)
+#   DOCPULSE_PG_DB        database (default docpulse_embed)
+#   compose files and project name come from compose.env
 #   DOCPULSE_ALERT_CMD    shell command; the message arrives on stdin
 #   DOCPULSE_WEBHOOK      URL; the message is POSTed as {"text": ...}
 set -uo pipefail
 
 cd "$(dirname -- "${BASH_SOURCE[0]}")/.." || exit 2
+# shellcheck source=scripts/compose_env.sh
+. scripts/compose_env.sh || exit 2
 
 HEALTH_URL=${DOCPULSE_HEALTH_URL:-http://localhost:8090/health}
 EMBED_STATUS=${DOCPULSE_EMBED_STATUS:-logs/embed_new.status}
@@ -71,7 +76,7 @@ print("vectors=%s" % d.get("n_vectors"), file=sys.stderr)
 
 check_counts() {
     local out papers vectors newest
-    out=$(docker exec docpulse-postgres-1 psql -U docpulse -d docpulse_embed -tAc "
+    out=$(docker compose exec -T postgres psql -U "${DOCPULSE_PG_USER:-docpulse}" -d "${DOCPULSE_PG_DB:-docpulse_embed}" -tAc "
         select (select count(*) from paper_meta)
              , (select count(*) from paper_embeddings)
              , coalesce(extract(epoch from now() - max(embedded_at)), 1e12)::bigint
@@ -114,12 +119,13 @@ check_timer() {
 }
 
 check_containers() {
-    local state
-    state=$(docker inspect -f '{{.State.Status}}{{if .State.Health}}/{{.State.Health.Status}}{{end}}' docpulse-searchapi-1 2>/dev/null)
-    case "$state" in
+    local id state
+    id=$(docker compose ps -q searchapi 2>/dev/null | head -1)
+    [ -n "$id" ] && state=$(docker inspect -f '{{.State.Status}}{{if .State.Health}}/{{.State.Health.Status}}{{end}}' "$id" 2>/dev/null)
+    case "${state:-}" in
         running/healthy) : ;;
-        "")              problems+=("container-missing: docpulse-searchapi-1 not found") ;;
-        *)               problems+=("container-unhealthy: docpulse-searchapi-1 is $state") ;;
+        "")              problems+=("container-missing: no searchapi container in project $COMPOSE_PROJECT_NAME") ;;
+        *)               problems+=("container-unhealthy: searchapi is $state") ;;
     esac
 }
 
