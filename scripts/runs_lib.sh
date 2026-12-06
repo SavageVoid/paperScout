@@ -18,6 +18,7 @@ runs_psql() {  # runs_psql <psql args...>, against the ledger database
 
 ensure_runs_table() {
     runs_psql -c "
+set client_min_messages = warning;
 create table if not exists pipeline_runs (
     job               text        not null,
     run_key           text        not null,
