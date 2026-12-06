@@ -98,6 +98,10 @@ identical). That is the intended trade-off, not an oversight.
 | Corpus after the 6 Nov scheduled ingest | **8,274 papers, 8,274 embeddings** | **Verified** |
 | Backup | `docpulse_embed_2026-11-04.dump`, 11 MB, `pg_dump -Fc` (old machine, 8,937 papers) | **Verified** |
 | Backup restores | `backup.sh`: 55.6 MB dump of 15,485 papers in ~6 s, counts read before and after under the embed lock. `restore_drill.sh`: restored in 5 s into a scratch database, `papers=15485 vectors=15485`, fingerprint `7e978d0139627414`, nearest-neighbour probe passes, scratch dropped. Refusals exercised: corrupted byte (rc 3, checksum), sidecar off by one paper (rc 1), truncated dump with a matching checksum (rc 4, pg_restore), missing sidecar (rc 2) | **Verified** |
+| Run ledger | `pipeline_runs` in `docpulse_embed`: one row per run of `ingest_dag` (from Airflow `dag_run`, with corpus size from the `check_meta` XCom and papers added), `embed` (from `embedding_runs`, with `est_seconds_saved` = skipped rows x seconds per embedded row), `backup`, `restore_drill`, and failed `embed_timer` ticks. First sync: 23 DAG runs, 6 embed builds | `scripts/runs_sync.sh`, `select * from pipeline_runs order by started_at desc limit 5` | **Verified** |
+| Cost ledger, embed | the four incremental passes skipped 4,271 / 4,206 / 8,247 / 8,740 rows, est. **283 / 310 / 629 / 449 s** saved. The 283 s for the unchanged rerun uses the pooled MiniLM rate and overstates the measured 243.9 s: a run that embeds nothing has no rate of its own | `pipeline_runs.est_seconds_saved` | **Verified** |
+| Ingest DAG success rate | scheduled runs only: **7 of 17 (41.2 %)** all time, runs 2026-11-01 to 2026-12-06; **5 of 15 (33.3 %)** in the last 30 days; **now 8 failed in a row since 2026-11-23**. Window and denominator always printed with the rate | `scripts/success_rate.sh` | **Verified** |
+| Ingest outage | every scheduled run since 2026-11-23 failed in `ingest_to_bronze`: `CERTIFICATE_VERIFY_FAILED: self-signed certificate in certificate chain` for `export.arxiv.org`, retries exhausted. A handshake on 2026-12-06 13:36 UTC verified cleanly (Certainly / Starfield chain) from host and container, so the interception is intermittent and network-side. The corpus stayed at 15,485 for 14 days with every watchdog check green; `check_dag` now alerts on it. Two runs also hung ~3.5 days before failing | Airflow task log, `openssl s_client`, `watchdog.sh` | **Verified** |
 | Disk | 92% used, 4.8 GB free after `docker builder prune` | **Verified** |
 | Deployment | dev-grade only: unauthenticated object store, default Airflow creds | **Verified** |
 
@@ -183,7 +187,7 @@ gated; the timer guarantees each one receives a vector.
 | "Chaos suite" | Not built — fault injection exists only inside unit tests |
 | "CI pipeline" | Not built |
 | "RAG / generation" | Not built. Retrieval is the substrate; nothing generates text |
-| "Pipeline success rate" | No measured series; early runs failed for bugs now fixed |
+| "Pipeline success rate" (bare) | Measured now, but only with its window: 41.2 % all time and 33.3 % over 30 days are both true, and both are dominated by an ongoing network outage. Quote the window, or quote nothing |
 | "The DAG produces embeddings" | It deliberately stops at `check_meta`; vectors come from `make embed` in the embedder image |
 | "Streamlit dashboard" | Serving layer is FastAPI + `/docs` |
 

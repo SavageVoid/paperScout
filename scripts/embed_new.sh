@@ -34,6 +34,9 @@ cd "$REPO_ROOT" || exit 2
 # `dc` is a shell alias and aliases do not exist in cron; the file list lives in compose.env.
 # shellcheck source=scripts/compose_env.sh
 . scripts/compose_env.sh || exit 2
+# shellcheck source=scripts/runs_lib.sh
+. scripts/runs_lib.sh
+STARTED=$(date +%s)
 COMPOSE_CMD=${DOCPULSE_COMPOSE:-"docker compose"}
 read -r -a COMPOSE <<< "$COMPOSE_CMD"
 
@@ -57,6 +60,16 @@ write_status() {
     local rc=$?
     printf '%s rc=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$rc" > "$STATUS.tmp" \
         && mv -f "$STATUS.tmp" "$STATUS"
+    # A failed tick goes in the ledger: a refusal before the embedder starts (the
+    # 26-day model-guard block) never reaches embedding_runs, so without this row the
+    # embed success rate would read 100 % through the worst outage the project had.
+    # Successful builds are already there via embedding_runs; no-op ticks are not runs.
+    if [ "$rc" -ne 0 ]; then
+        record_run embed_timer "$(date -u -d "@$STARTED" '+%Y%m%dT%H%M%SZ')" "$STARTED" \
+            failed "$rc" "${papers:-}" '{"source": "embed_new.sh"}' >/dev/null 2>&1 \
+            || log "warning: could not record the failed tick in pipeline_runs"
+    fi
+    return "$rc"
 }
 trap write_status EXIT
 

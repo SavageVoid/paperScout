@@ -23,6 +23,9 @@ set -uo pipefail
 cd "$(dirname -- "${BASH_SOURCE[0]}")/.." || exit 2
 # shellcheck source=scripts/compose_env.sh
 . scripts/compose_env.sh || exit 2
+# shellcheck source=scripts/runs_lib.sh
+. scripts/runs_lib.sh
+STARTED=$(date +%s)
 
 DIR=${DOCPULSE_BACKUP_DIR:-$HOME/docpulse-backups}
 SCRATCH=${DOCPULSE_DRILL_DB:-docpulse_restore_drill}
@@ -50,6 +53,12 @@ finish() {
     local rc=$?
     drop_scratch
     printf '%s rc=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$rc" > "$STATUS.tmp" && mv -f "$STATUS.tmp" "$STATUS"
+    # Ledger row, best effort: the drill's exit code never depends on it.
+    record_run restore_drill "$(date -u -d "@$STARTED" '+%Y%m%dT%H%M%SZ')" "$STARTED" \
+        "$([ "$rc" -eq 0 ] && echo success || echo failed)" "$rc" "${papers:-}" \
+        "{\"dump\": \"$(basename -- "${dump:-none}")\", \"restore_seconds\": ${took:-null}}" >/dev/null 2>&1 \
+        || log "warning: could not record the run in pipeline_runs"
+    return "$rc"
 }
 trap finish EXIT
 

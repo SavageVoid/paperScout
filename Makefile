@@ -1,4 +1,4 @@
-.PHONY: init up down reset logs ps test lint fmt smoke trigger backfill digest silver-dry silver silver-verify backup restore-drill
+.PHONY: init up down reset logs ps test lint fmt smoke trigger backfill digest silver-dry silver silver-verify backup restore-drill runs success-rate
 
 COMPOSE ?= docker compose
 # Same compose files and project as the scripts; see compose.env.
@@ -40,6 +40,12 @@ backup:  ## pg_dump the corpus to ~/docpulse-backups with a .meta sidecar, keep 
 
 restore-drill:  ## restore the newest backup into a scratch db and check it against its sidecar
 	bash scripts/restore_drill.sh
+
+runs:  ## sync Airflow and embedder run history into pipeline_runs
+	bash scripts/runs_sync.sh
+
+success-rate:  ## success rate per job, with its window: make success-rate SINCE=2026-12-06
+	bash scripts/success_rate.sh --sync $(if $(SINCE),--since $(SINCE))
 
 digest:  ## fingerprint of one bronze partition: make digest DATE=2026-10-28
 	$(COMPOSE) exec -T airflow-scheduler python - $(DATE) < scripts/bronze_digest.py

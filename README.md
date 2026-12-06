@@ -254,6 +254,12 @@ alerts when either is stale or failing. Both live on the same disk as the databa
 protect against mistakes, not against losing the disk. The object store (bronze XML, silver
 Parquet) is not covered; it can be re-harvested, at arXiv's politeness rate.
 
+**Every run is in one ledger.** `pipeline_runs` holds the DAG's runs (synced hourly from
+Airflow, with papers added), embedder builds (with estimated seconds saved by skipping),
+backups, drills and failed timer ticks. `scripts/success_rate.sh` prints the success rate per
+job, and refuses to print it without its window and denominator. The watchdog also reads the
+DAG's run history directly, because papers == vectors stays true when both stop growing.
+
 </details>
 
 ## Repository map
