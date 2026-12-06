@@ -55,7 +55,7 @@ every number below has a command behind it in [`EVIDENCE.md`](EVIDENCE.md).
 |---|---|---|
 | **Airflow DAG** | 7 tasks, `@daily` 00:00 UTC, `catchup=False`, ends at an integrity gate | ingest is long and network-bound; it belongs in something with retries and history |
 | **Host cron** | every 30 min: compare counts, embed only what is missing | the Airflow image has no torch; the embedder image owns the model |
-| **FastAPI** | `/search`, `/health`, `/docs` | `/health` probes Postgres *and* compares model fingerprints |
+| **FastAPI** | `/search`, `/health`, `/status`, `/docs` | `/health` probes Postgres *and* compares model fingerprints |
 
 <!-- Optional: if you capture the Swagger page, save it as docs/img/swagger.png and uncomment:
 <p align="center"><img src="docs/img/swagger.png" width="80%" alt="Interactive API docs"/></p>
