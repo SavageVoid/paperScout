@@ -10,4 +10,6 @@ select
     sum(est_seconds_saved)                                as est_seconds_saved,
     job || '|' || coalesce(finished_at, started_at)::date as job_day
 from {{ source('corpus', 'pipeline_runs') }}
+-- a queued run has no start yet and belongs to no day
+where coalesce(finished_at, started_at) is not null
 group by 1, 2

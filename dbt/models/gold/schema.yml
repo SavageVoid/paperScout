@@ -16,7 +16,8 @@ models:
         tests:
           - unique
           - not_null
-          - relationships: {to: "source('corpus', 'paper_meta')", field: arxiv_id}
+          - relationships:
+              arguments: {to: "source('corpus', 'paper_meta')", field: arxiv_id}
       - name: novelty
         tests: [not_null]
   - name: gold_run_metrics
@@ -26,4 +27,5 @@ models:
       - name: job
         tests:
           - accepted_values:
-              values: [ingest_dag, embed, embed_timer, backup, restore_drill]
+              arguments:
+                values: [ingest_dag, embed, embed_timer, backup, restore_drill]
