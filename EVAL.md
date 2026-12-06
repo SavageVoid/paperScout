@@ -218,3 +218,26 @@ result appended after it. Hybrid loses 2 phrase queries net to keyword (the rule
 `vector` stays the default; ask for `keyword` for literal phrases and `vector` for topical queries.
 Against vector alone, hybrid would win 34-0 on phrase and lose 4-3 on paraphrase, at 7x the
 latency on long queries; whether that makes it the better default is a separate experiment.
+
+## Paraphrase tier, n = 100 (P2-5, 2026-12-06)
+
+[`eval/paraphrase100.json`](eval/paraphrase100.json): 100 papers drawn by a fixed hash, one
+question-shaped query each, tier fixed by position before writing, med/hard sharing at most 3
+consecutive words with the source; committed (35c39f7) before it was scored. 23,161 papers.
+
+| tier | n | vector | hybrid | keyword | vector MRR | latency vector / hybrid |
+|---|---|---|---|---|---|---|
+| easy | 34 | **1.000** | 0.971 | 0.882 | 0.848 | 31 / 198 ms |
+| med | 33 | 0.636 | **0.697** | 0.606 | 0.472 | 31 / 234 ms |
+| hard | 33 | **0.606** | 0.485 | 0.424 | 0.331 | 31 / 219 ms |
+| all | 100 | **0.750** | 0.720 | 0.640 | | |
+
+Paired (found@10, all 100): vector vs hybrid **8 vs 5** queries found by only one (a tie,
+p ~ 0.58); vector vs keyword **17 vs 6** (p ~ 0.035). On topical queries vector is the mode
+to use; hybrid buys nothing and costs ~7x the latency. This is consistent with E1.
+
+**Caveat that matters more than the decimals:** these queries were written by Claude, an LLM,
+and the retriever is an embedding model; LLM-phrased paraphrases may sit closer to an
+embedding's notion of meaning than a human's would. The hard tier scoring 0.606 here against
+0.100 on the older 10-query `para_hard` set (different papers, n = 10, CI +/-0.18) is a
+warning sign, not a contradiction. A human-written subset of even 30 queries would test it.
