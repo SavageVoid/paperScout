@@ -263,7 +263,8 @@ contracts/            the YAML contract for silver
 docker/               airflow and embed images
 eval/                 golden question sets (JSON, corpus-derived)
 docs/                 architecture diagram, results chart
-scripts/              entry points, the embed timer, evaluation, one-off migrations
+scripts/              the embed timer, watchdog, stack check, evaluation, schema tools
+scripts/history/      one-shot patch appliers, kept as a record
 EVIDENCE.md           every claim, with the command behind it
 EVAL.md               retrieval quality per query type, including the failures
 docs/journal/         day-by-day narratives and checkpoints
