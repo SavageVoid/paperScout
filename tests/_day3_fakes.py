@@ -78,6 +78,9 @@ class FakeDb:
     def model_fingerprints(self) -> dict[str, dict]:
         return dict(self.models)
 
+    def live_model_fingerprints(self) -> set[str]:
+        return {v[2] for v in self.rows.values()}
+
     # -- state -----------------------------------------------------------
     def fetch_state(self) -> dict[str, tuple[str, str]]:
         return {pid: (v[1], v[2]) for pid, v in self.rows.items()}
