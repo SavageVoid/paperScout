@@ -6,6 +6,7 @@
 #   embed          embedder builds, from embedding_runs  (synced by runs_sync.sh)
 #   backup         scripts/backup.sh                     (recorded directly)
 #   restore_drill  scripts/restore_drill.sh              (recorded directly)
+#   gold           scripts/gold_build.sh                 (recorded directly)
 #
 # Callers must have sourced scripts/compose_env.sh. Recording is best effort: a
 # job's own exit code never depends on whether its ledger row was written.

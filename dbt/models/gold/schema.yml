@@ -10,6 +10,10 @@ models:
     columns:
       - name: term
         tests: [unique, not_null]
+      - name: z
+        tests: [not_null]
+      - name: example_title
+        tests: [not_null]
   - name: gold_novelty
     columns:
       - name: arxiv_id
@@ -28,4 +32,4 @@ models:
         tests:
           - accepted_values:
               arguments:
-                values: [ingest_dag, embed, embed_timer, backup, restore_drill]
+                values: [ingest_dag, embed, embed_timer, backup, restore_drill, gold]
