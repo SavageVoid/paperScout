@@ -18,13 +18,24 @@ Response parsing is deliberately tolerant about the array key and the id field, 
 scorer that silently scores zero because of a renamed field is worse than no scorer.
 
     python3 scripts/day8_eval.py --golden eval/golden.json --write EVAL.md
+
+For a paired comparison, keep the per-query results and compare two runs:
+
+    DOCPULSE_EVAL_PREFIX=on  python3 scripts/day8_eval.py --json a.json
+    DOCPULSE_EVAL_PREFIX=off python3 scripts/day8_eval.py --json b.json
+    python3 scripts/compare_eval.py a.json b.json
+
+`--modes vector,hybrid` replaces the modes run for every non-author kind, so two
+modes can be compared on identical queries.
 """
 
 from __future__ import annotations
 
 import argparse
-import os
+import datetime as dt
+import hashlib
 import json
+import os
 import statistics
 import sys
 import time
@@ -113,8 +124,36 @@ def score(ids: list[str], expect: list[str], k: int) -> tuple[float, float, int]
     return recall, rr, rank
 
 
-def run(goldens: list[dict], base: str, k: int, timeout: float) -> dict:
+def modes_for(kind: str, override: tuple[str, ...] | None) -> tuple[str, ...]:
+    """The modes a kind is scored in. Author kinds are never overridden: they have
+    no `q=` to send to another mode."""
+    default = MODE_FOR_KIND.get(kind, ("keyword",))
+    if override and default != ("author",):
+        return override
+    return default
+
+
+def prefix_applied(payload: dict) -> bool | None:
+    """What the API says it did with the query instruction on this request.
+
+    The echo, not the request flag, is the evidence: a run whose flag never reached
+    the encoder once produced bit-identical tables and looked like "no effect".
+    """
+    echo = payload.get("query_prefix")
+    if isinstance(echo, dict) and isinstance(echo.get("applied"), bool):
+        return echo["applied"]
+    return None
+
+
+def run(
+    goldens: list[dict],
+    base: str,
+    k: int,
+    timeout: float,
+    modes: tuple[str, ...] | None = None,
+) -> dict:
     results: dict[tuple[str, str], dict] = {}
+    rows: list[dict] = []
     try:  # one discarded request, so the first timed query is not the cold start
         fetch(f"{base.rstrip('/')}/search?mode=vector&q=warmup&limit=1", timeout)
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
@@ -125,7 +164,7 @@ def run(goldens: list[dict], base: str, k: int, timeout: float) -> dict:
     for item in goldens:
         kind = item.get("kind", "title")
         expect = item.get("expect") or []
-        for mode in MODE_FOR_KIND.get(kind, ("keyword",)):
+        for mode in modes_for(kind, modes):
             url = build_url(base, item, mode, k)
             key = (kind, mode)
             bucket = results.setdefault(
@@ -138,6 +177,11 @@ def run(goldens: list[dict], base: str, k: int, timeout: float) -> dict:
                 continue
             ids = [row_id(row) for row in hits(payload)]
             recall, rr, rank = score(ids, expect, k)
+            rows.append(
+                {"kind": kind, "mode": mode, "query": item["query"], "expect": expect,
+                 "ids": ids[:k], "rank": rank, "rr": rr, "recall": recall,
+                 "ms": round(ms, 2), "prefix_applied": prefix_applied(payload)}
+            )
             bucket["n"] += 1
             bucket["hit1"] += 1 if rank == 1 else 0
             bucket["recall"].append(recall)
@@ -150,7 +194,34 @@ def run(goldens: list[dict], base: str, k: int, timeout: float) -> dict:
                     {"kind": kind, "mode": mode, "query": item["query"],
                      "expect": expect, "got": ids[:5]}
                 )
-    return {"results": results, "misses": misses, "errors": errors}
+    return {"results": results, "misses": misses, "errors": errors, "rows": rows}
+
+
+def run_header(path: Path, base: str, k: int, timeout: float, modes) -> dict:
+    """The conditions a run was made under, so two files can be checked for
+    comparability before anything is compared."""
+    header = {
+        "golden": str(path),
+        "golden_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "k": k,
+        "base": base,
+        "prefix": {True: "on", False: "off", None: "api-default"}[PREFIX],
+        "modes_override": list(modes) if modes else None,
+        "started_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    try:
+        health, _ = fetch(f"{base.rstrip('/')}/health", timeout)
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        header["health_error"] = str(exc)
+        return header
+    model = health.get("model") or {}
+    header.update(
+        n_meta=health.get("n_meta"),
+        n_vectors=health.get("n_vectors"),
+        model_id=model.get("model_id"),
+        model_fingerprint=model.get("fingerprint"),
+    )
+    return header
 
 
 def table(results: dict) -> str:
@@ -177,7 +248,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--k", type=int, default=10)
     parser.add_argument("--timeout", type=float, default=30.0)
     parser.add_argument("--write", default="", help="markdown file to write, e.g. EVAL.md")
+    parser.add_argument("--json", default="", help="per-query results for compare_eval.py")
+    parser.add_argument(
+        "--modes", default="",
+        help="comma list replacing the modes of every non-author kind, e.g. vector,hybrid",
+    )
     args = parser.parse_args(argv)
+    modes = tuple(m.strip() for m in args.modes.split(",") if m.strip()) or None
 
     path = Path(args.golden)
     if not path.is_file():
@@ -187,7 +264,8 @@ def main(argv: list[str] | None = None) -> int:
     if not goldens:
         raise SystemExit(f"{path} contains no items")
 
-    run_out = run(goldens, args.base, args.k, args.timeout)
+    header = run_header(path, args.base, args.k, args.timeout, modes)
+    run_out = run(goldens, args.base, args.k, args.timeout, modes)
     report = table(run_out["results"])
     print(report)
 
@@ -199,6 +277,13 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(run_out['misses'])} queries with recall 0 at k={args.k}")
     for miss in run_out["misses"][:5]:
         print(f"  [{miss['mode']}] {miss['query'][:60]} → expected {miss['expect'][0]}")
+
+    if args.json:
+        out = Path(args.json)
+        doc = {**header, "n_rows": len(run_out["rows"]), "errors": run_out["errors"],
+               "rows": run_out["rows"]}
+        out.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        print(f"wrote {out} ({len(run_out['rows'])} rows)")
 
     if args.write:
         out = Path(args.write)
