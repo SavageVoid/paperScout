@@ -100,7 +100,7 @@ the paper); `eval/paraphrase30.json` measures **concept** retrieval (shared mean
 Full tables, the misses, and the instrument faults found on the way: [`EVAL.md`](EVAL.md).
 
 **Literal set, `eval/golden.json`** — 180 queries, current corpus of **15,485** papers
-([`EVAL_PREFIX_ON.md`](EVAL_PREFIX_ON.md)):
+(the generated baseline in [`EVAL.md`](EVAL.md)):
 
 | query kind | mode | recall@10 | MRR | mean latency |
 |---|---|:---:|:---:|:---:|

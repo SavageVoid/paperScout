@@ -165,5 +165,31 @@ class EvalRowTests(unittest.TestCase):
         self.assertEqual(ev.modes_for("title", None), ("keyword", "vector"))
 
 
+class WriteReportTests(unittest.TestCase):
+    def test_new_file_is_written_whole_with_markers(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d) / "new.md"
+            ev.write_report(out, "TABLE\n")
+            text = out.read_text(encoding="utf-8")
+            self.assertIn(ev.BEGIN_MARK + "\nTABLE\n" + ev.END_MARK, text)
+
+    def test_only_the_block_is_replaced(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d) / "EVAL.md"
+            out.write_text(f"intro\n{ev.BEGIN_MARK}\nold\n{ev.END_MARK}\nanalysis\n",
+                           encoding="utf-8")
+            ev.write_report(out, "new\n")
+            self.assertEqual(out.read_text(encoding="utf-8"),
+                             f"intro\n{ev.BEGIN_MARK}\nnew\n{ev.END_MARK}\nanalysis\n")
+
+    def test_existing_file_without_markers_is_refused_and_untouched(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d) / "EVAL.md"
+            out.write_text("hand-written analysis\n", encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                ev.write_report(out, "new\n")
+            self.assertEqual(out.read_text(encoding="utf-8"), "hand-written analysis\n")
+
+
 if __name__ == "__main__":
     unittest.main()
