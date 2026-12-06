@@ -16,12 +16,12 @@ Harvest → silver → Postgres → embeddings → three retrieval modes, each o
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/8%2C937-PAPERS-0969da?style=for-the-badge" alt="8,937 papers"/>
-  <img src="https://img.shields.io/badge/8%2C937-VECTORS-0969da?style=for-the-badge" alt="8,937 vectors"/>
+  <img src="https://img.shields.io/badge/15%2C485-PAPERS-0969da?style=for-the-badge" alt="15,485 papers"/>
+  <img src="https://img.shields.io/badge/15%2C485-VECTORS-0969da?style=for-the-badge" alt="15,485 vectors"/>
   <img src="https://img.shields.io/badge/60-MONTHS-bf8700?style=for-the-badge" alt="60 months"/>
-  <img src="https://img.shields.io/badge/426-TESTS_PASSING-1a7f37?style=for-the-badge" alt="426 tests passing"/>
+  <img src="https://img.shields.io/badge/441-TESTS_PASSING-1a7f37?style=for-the-badge" alt="441 tests passing"/>
   <img src="https://img.shields.io/badge/MRR_1.000-EXACT_TITLES-8250df?style=for-the-badge" alt="MRR 1.000 on exact titles"/>
-  <img src="https://img.shields.io/badge/0-QUARANTINED-57606a?style=for-the-badge" alt="0 quarantined"/>
+  <a href="#known-limits"><img src="https://img.shields.io/badge/0-QUARANTINED-57606a?style=for-the-badge" alt="0 quarantined: the gate has never fired on real data"/></a>
 </p>
 
 <p>
@@ -40,7 +40,7 @@ Harvest → silver → Postgres → embeddings → three retrieval modes, each o
 
 > **The claim, in three lines.**
 > A paper arXiv announces tonight is searchable tomorrow, with no human in the loop.
-> Only papers whose title or abstract actually changed are re-embedded — **99.4 % skipped** on a live pass.
+> Only papers whose title or abstract actually changed are re-embedded — **92.3 % skipped** on a live pass (8,247 of 8,937); an unchanged rerun drops from 245.3 s to 1.4 s (99.4 % of the time, 175×).
 > Exact-match and author retrieval are solved; semantic retrieval is **measured**, and weak on hard queries. [`EVAL.md`](EVAL.md) says exactly where.
 
 **Not in scope, and not claimed:** there is no LLM and no RAG answer layer. Retrieval is the
@@ -94,22 +94,29 @@ Interactive docs at **`localhost:8090/docs`**, schema at `/openapi.json`.
 
 ## Retrieval results
 
-Two golden sets, both grounded in the corpus rather than written from memory. Full tables, the
-misses, and the two instrument faults found on the way: [`EVAL.md`](EVAL.md).
+Two golden sets, both grounded in the corpus rather than written from memory, and they answer
+different questions: `eval/golden.json` measures **literal** retrieval (the query's words are in
+the paper); `eval/paraphrase30.json` measures **concept** retrieval (shared meaning, not words).
+Full tables, the misses, and the instrument faults found on the way: [`EVAL.md`](EVAL.md).
 
-**Queries whose words appear in the paper** — 180 queries:
+**Literal set, `eval/golden.json`** — 180 queries, current corpus of **15,485** papers
+([`EVAL_PREFIX_ON.md`](EVAL_PREFIX_ON.md)):
 
 | query kind | mode | recall@10 | MRR | mean latency |
 |---|---|:---:|:---:|:---:|
-| exact title | keyword | 1.000 | **1.000** | 4.5 ms |
-| 8 consecutive words | keyword | 1.000 | 0.983 | 4.2 ms |
-| exact title | vector | 1.000 | 0.969 | 35 ms |
-| 8 consecutive words | vector | 0.617 | 0.455 | 35 ms |
-| full author name | author | 1.000 | **0.913** | 3.3 ms |
+| exact title | keyword | 1.000 | **1.000** | 5.9 ms |
+| 8 consecutive words | keyword | 0.983 | 0.958 | 4.5 ms |
+| exact title | vector | 1.000 | **1.000** | 17.1 ms |
+| 8 consecutive words | vector | 0.400 | 0.290 | 17.5 ms |
+| full author name | author | 0.983 | 0.813 | 0.8 ms |
+
+On the earlier 8,937-paper corpus the same set gave 0.617 / 0.455 for 8 words via vector: a
+larger corpus means more near neighbours to outrank the target. Latency is quoted from single
+runs and moves by ±50 % between identical runs; the quality columns are deterministic.
 
 <img src="docs/results_recall.svg" alt="Recall@10 by query difficulty: vector wins easy queries 0.90 against 0.60, keyword wins med 0.50 against 0.40 and hard 0.30 against 0.20" width="100%"/>
 
-**Queries that share meaning but not words** — 30 queries, same 10 papers in each tier:
+**Concept set, `eval/paraphrase30.json`** — 30 queries, same 10 papers in each tier, measured on the 8,937-paper corpus:
 
 | difficulty | example | keyword | vector |
 |---|---|:---:|:---:|
@@ -123,15 +130,18 @@ misses, and the two instrument faults found on the way: [`EVAL.md`](EVAL.md).
 want, and **both fail on riddles**. Vector latency is ~52 ms warm and flat; keyword ranges from
 4.5 ms on a title to 120–168 ms on a nine-word question, because Postgres widens the scan.
 
-**Where the misses actually live**, measured at `limit=500` of 8,937:
+**Where the misses actually live**, searched 100 deep (`limit` is capped at 100) of 8,937:
 
 | missed paper | under MiniLM | under bge | diagnosis |
 |---|:---:|:---:|---|
 | 2611.04805 | rank 83 | **rank 42** | retrievable but outranked — a **ranking** problem |
-| 2611.05277 | absent | **absent** | never in the top 500 — a **representation** problem |
+| 2611.05277 | absent | **absent** | never in the top 100 — a **representation** problem |
 
-A reranker fixes the first class. Only chunking fixes the second, at a measured 40 minutes of
-re-embedding per attempt. Building either before this measurement would have been guesswork.
+The obvious fix for the first class was a reranker, and it was built and measured: a
+cross-encoder moved the target from rank 16 to **41** at +1.75 s, so it ships **off**. RRF fusion
+with the keyword arm was also built and measured (rank 16 → 18), and ships as `mode=hybrid`,
+not the default. Chunking, the candidate fix for the second class, is not built (40 minutes of
+re-embedding per attempt). Details and the numbers: [`EVIDENCE.md`](EVIDENCE.md).
 
 ## How it stays correct
 
@@ -187,9 +197,9 @@ Nobody touched anything between the first line and the last. The gap in the midd
 1. **No RAG, no generation.** Retrieval only; nothing writes an answer.
 2. **Semantic retrieval is weak on abstract-level and oblique queries** — 0.400 and 0.200 recall@10. Measured, published, and attributed to two known causes.
 3. **Precision is unmeasured.** The golden sets expect one paper; whether the other nine results were any good is not evaluated.
-4. **No CI.** 426 tests pass locally; nothing runs them on push, and the eval scripts are not yet under `pytest`.
+4. **No CI.** 441 tests pass locally; nothing runs them on push, and the eval scripts are not yet under `pytest`.
 5. **Quarantine has never fired on real data.** 0 of 13,000 entries were bad — the mechanism is proven by tests only.
-6. **HNSW is opt-in** and its presence has never been confirmed by `EXPLAIN`, so published latency is exact-search latency.
+6. **No ANN index, by design.** `paper_embeddings` has only its primary key and a `model_fp` btree, so every vector query is an exact scan (~50 ms at 15,485 rows). Right at this size; not at a million.
 7. **Accents are not folded:** `Herve Panetto` will not find `Hervé Panetto`. **Homonyms are unresolvable** — arXiv ships no author identifiers.
 8. **No authentication.** Dev-grade: unauthenticated object store, default Airflow credentials, single node.
 
@@ -212,8 +222,8 @@ Nobody touched anything between the first line and the last. The gap in the midd
 | bge-small over MiniLM | MiniLM's 256-token window silently discarded ~33 % of every abstract; bge covers it at 512 tokens, same 384 dims |
 | Query instruction on the query side only | bge is trained that way; documents must never receive it, so it is applied at one call site |
 | Query prefix kept out of the fingerprint | it changes nothing in the table; including it would force a pointless full re-embed |
-| No RRF / hybrid fusion | measured first: the modes win on different query types, which is more useful than averaging them |
-| Reranker and chunking not built yet | each fixes a *different* measured failure; building either first would have been guessing |
+| RRF fusion built, not the default | `mode=hybrid` measured neutral-to-negative (rank 16 → 18): the strict-AND keyword arm returns ~2 rows on long queries, too few to fuse |
+| Reranker built, off by default; chunking not built | the cross-encoder demoted the target (16 → 41, +1.75 s); chunking addresses a different failure and is unmeasured |
 
 </details>
 
@@ -256,8 +266,7 @@ docs/                 architecture diagram, results chart
 scripts/              entry points, the embed timer, evaluation, one-off migrations
 EVIDENCE.md           every claim, with the command behind it
 EVAL.md               retrieval quality per query type, including the failures
-PLAN_DAY9.md          costed plan for the two known retrieval fixes
-README_DAY7.md        the Day-7 narrative: how the pipeline became unattended
+docs/journal/         day-by-day narratives and checkpoints
 ```
 
 </details>
@@ -265,7 +274,7 @@ README_DAY7.md        the Day-7 narrative: how the pipeline became unattended
 ## Tests
 
 ```bash
-PYTHONPATH=src python3 -m pytest -q      # 426 passing
+PYTHONPATH=src python3 -m pytest -q      # 441 passing
 ruff check src scripts dags tests        # clean
 ```
 

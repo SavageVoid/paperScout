@@ -1,7 +1,10 @@
 # DocPulse — evidence ledger
 
 Every number below was **seen on the running system**, with the command that reproduces
-it. Anything not on this page is not a claim we make. Last updated 8 November 2026.
+it. Anything not on this page is not a claim we make. Dates come from git (`git log -- EVIDENCE.md`).
+
+This is the **ledger**: one row per number. `EVAL.md` holds the retrieval tables and the
+README the overview; both quote from here. When a number changes, it changes here first.
 
 Labels: **Verified** = output seen on the box. **Reported** = from a checkpoint, not
 re-observed in this pass. **Unverified** = no measurement exists; do not quote it.
@@ -82,7 +85,7 @@ identical). That is the intended trade-off, not an oversight.
 
 | claim | value | status |
 |---|---|---|
-| Test suite | **426 passed, 1 warning**, 3.74 s | **Verified** |
+| Test suite | **441 passed, 6 skipped** (the 6 need `DOCPULSE_TEST_PG_DSN`), 3.8 s, run in the `docpulse-embedder:local` image | **Verified** |
 | Lint | `ruff check src scripts dags tests` clean | **Verified** |
 | DB tests | 6 embedding + 10 keyword tests run against `docpulse_test` | **Verified** |
 
@@ -131,7 +134,7 @@ chain was observed.
 | Author contract | `mode=author` is rejected: **422** `mode must be one of vector, keyword`; author mode is inferred from `author=`. A **full** first-author name gives recall@10 **1.000** / MRR 0.913 at 3.3 ms; a bare surname returns other people | curl probes + `EVAL.md` | **Verified** |
 | Query instruction | bge instruction applied to queries only, visible as `query_prefix` in `/health`; paraphrase results unchanged within noise, keyword rows byte-identical (the control) | `EVAL_PARAPHRASE_INSTR.md` | **Verified** |
 | Semantic retrieval, measured | easy tier vector **0.900** recall@10 vs keyword 0.600 (MRR 0.800 vs 0.420); med 0.400 vs 0.500; hard 0.200 vs 0.300 — n=10 per tier, ±0.18 | `EVAL.md` | **Verified** |
-| Retrieval probes | a missed paper sits at **rank 42** of 8,937 (rank 83 under MiniLM, so the model swap halved it); a second miss is **absent from the top 500 under both models** — rankable and unretrievable failures need different fixes | curl at limit=500 | **Verified** |
+| Retrieval probes | a missed paper sits at **rank 42** of 8,937 (rank 83 under MiniLM, so the model swap halved it); a second miss is **absent from the top 100 under both models** (originally written "top 500"; `limit` is capped at 100, see "Search depth was overstated") — rankable and unretrievable failures need different fixes | curl at limit=500 | **Verified** |
 | Corpus migrated to new hardware | `pg_dumpall` (42 MB gz) + object-store tar (51 MB) restored on a second machine; `paper_meta` and `paper_embeddings` both **15,485** afterwards, single fingerprint `7e978d0139627414` | count query, `/health` | **Verified** |
 | Corpus grew 73% unnoticed | `paper_meta` went **8,937 → 15,485** over 26 days while `paper_embeddings` stayed at 8,937; the DAG was working, the vectoriser was not | `select count(*)` on both tables | **Verified** |
 | The model-change guard blocked every run | `model_fingerprints()` read `embedding_models` - a registry that keeps every model *ever registered*, including spaces dropped by a sanctioned swap - so `ModelChangeError` fired on every build after the bge change. The timer exited 1 every 30 minutes for 26 days | `src/docpulse/embed/build.py:70`, `db.py:171` | **Verified** |
@@ -170,8 +173,8 @@ gated; the timer guarantees each one receives a vector.
 | tempting claim | why not |
 |---|---|
 | "Quarantined N bad records" | N is **zero**. The mechanism exists; it has never fired on real data |
-| "HNSW index" | Presence never checked. `EXPLAIN` on the vector path has not been run |
-| "Vector search latency" | Never measured — 1.02 ms is the **keyword** path |
+| "HNSW index" | Checked: there is **no** ANN index (see "No ANN index"). Every vector query is an exact scan |
+| "Vector search latency" | Only as eval means that move between identical runs (17.5 / 25.9 / 26.4 ms) and ~50 ms in probes; no load test. 1.02 ms is the **keyword** path |
 | "Hybrid / RRF search" | Built (`mode=hybrid`), measured, and **not** a selling point: RRF returns the target 1-2 places worse than vector alone because the keyword arm is nearly empty on this corpus. Saying "hybrid search" without that number would be the same mistake the reranker made |
 | "dbt gold layer" | Not built |
 | "Chaos suite" | Not built — fault injection exists only inside unit tests |

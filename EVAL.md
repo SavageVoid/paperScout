@@ -1,6 +1,12 @@
 # Retrieval evaluation
 
-Golden set: 180 queries, k=10, base `http://localhost:8090`.
+> **Corpus generation.** The first table below was measured on the **8,937-paper** corpus
+> (November 2026). The same command on today's **15,485-paper** corpus gives phrase · vector
+> recall@10 **0.400**, MRR 0.290; that run is [`EVAL_PREFIX_ON.md`](EVAL_PREFIX_ON.md), with the
+> instruction-off control in [`EVAL_PREFIX_OFF.md`](EVAL_PREFIX_OFF.md). Re-running the command
+> below overwrites this file with the current corpus. Re-baselining here is planned (P1-2).
+
+Golden set (`eval/golden.json`, literal retrieval): 180 queries, k=10, base `http://localhost:8090`, **8,937 papers**.
 
 | kind | mode | n | hit@1 | recall@k | MRR | mean ms | empty |
 |---|---|---|---|---|---|---|---|
@@ -44,7 +50,7 @@ The table above is the verbatim-vocabulary set: exact titles, eight consecutive 
 from an abstract, and full first-author names. Full-text search cannot lose that set, so it is
 the floor, not the ceiling. The interesting question is what happens when a query shares
 *meaning* with a paper but not words — measured separately, in three tiers over the same ten
-papers:
+papers (`eval/paraphrase30.json`, concept retrieval, 8,937 papers):
 
 | tier | mode | n | hit@1 | recall@10 | MRR | mean ms |
 |---|---|---|---|---|---|---|
@@ -74,15 +80,18 @@ from `author=`.
 
 ## How the failures differ, which decides what to build
 
-Measured at `limit=500` of 8,937:
+Searched 100 deep of 8,937 (`limit` is capped at 100; earlier drafts said 500, which the API never searched):
 
 | missed paper | MiniLM rank | bge-small rank | diagnosis |
 |---|---|---|---|
 | 2611.04805 | 83 | **42** | retrievable but outranked → a **ranking** problem |
 | 2611.05277 | absent | **absent** | not represented → a **representation** problem |
 
-A reranker over the candidate pool fixes the first and cannot touch the second; chunking the
-abstracts addresses the second at a measured cost of 40 minutes of re-embedding per attempt.
+The plan was a reranker for the first and chunking for the second. The reranker was built and
+**falsified**: a cross-encoder over 100 candidates moved 2611.04805 from rank 16 to **41** at
++1.75 s, so it ships off. RRF fusion was also built and is neutral-to-negative (16 → 18). Chunking
+is not built; it remains the candidate for the representation failure, at a measured 40 minutes
+of re-embedding per attempt. Numbers and commands: [`EVIDENCE.md`](EVIDENCE.md).
 
 ## Two negatives worth keeping
 
@@ -91,9 +100,15 @@ defect — MiniLM's 256-token window silently discarded ~33% of every 1,493-char
 and it halved a miss rank (83 → 42). But the headline barely moved, and that was predicted
 wrong before it was measured.
 
-**The query instruction changed nothing.** Applied to queries only, confirmed live in
-`/health`, with every keyword row byte-identical as the control. bge v1.5 exists partly to
-make that instruction unnecessary, and the measurement agreed with the release notes.
+**The query instruction changed nothing on the concept set.** Applied to queries only,
+confirmed live in `/health`, with every keyword row byte-identical as the control (n=10 per tier).
+
+**On the literal set it helps, slightly.** Over the 60 phrase queries on 15,485 papers, recall@10
+is 0.400 with the instruction and 0.333 without; zero-recall queries 38 vs 43 of 300; the title
+tier stays at 1.000 only with it on. The two results do not contradict each other: the bge model
+card recommends the instruction for short queries against passages and says to decide per task by
+measurement. At n=60 the difference is within noise (95 % interval about ±0.17), so the shipped
+default stays on and no effect is claimed either way.
 
 ## What this does not measure
 
