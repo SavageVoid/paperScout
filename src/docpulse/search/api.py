@@ -105,6 +105,12 @@ def create_app(
     def search(
         q: str | None = Query(None, min_length=MIN_QUERY_CHARS, max_length=MAX_QUERY_CHARS),
         author: str | None = Query(None, max_length=200, description="author name"),
+        rerank: bool = Query(
+            False, description="re-score the top candidates with a cross-encoder"
+        ),
+        prefix: bool = Query(
+            True, description="apply the bge query instruction before encoding"
+        ),
         limit: int | None = Query(None, ge=1),
         category: str | None = Query(None, max_length=64),
         since: str | None = Query(None, max_length=32, description="YYYY-MM-DD"),
@@ -147,6 +153,8 @@ def create_app(
         started = time.perf_counter()
         clamped = settings.clamp_limit(limit)
         keyword_info: dict[str, Any] | None = None
+        fusion_info: dict[str, Any] | None = None
+        rerank_info: dict[str, Any] | None = None
 
         author_info: dict[str, Any] | None = None
 
@@ -172,6 +180,51 @@ def create_app(
                 "key": found["key"],
                 "total_matches": found["total_matches"],
             }
+        elif mode == "hybrid":
+            # Two arms, two kinds of miss: the vector arm cannot see an exact
+            # term, the keyword arm cannot see a paraphrase. RRF merges the two
+            # orderings rather than choosing between them, and adds no new
+            # judgement -- so it cannot churn a ranking that was already right.
+            from .modes import fusion_report, rrf_fuse
+
+            try:
+                vector = query_encoder.encode(
+                    f"{QUERY_PREFIX}{text}" if prefix else text
+                )
+            except Exception as exc:  # pragma: no cover - model failure
+                raise HTTPException(
+                    status_code=503, detail=f"encoder failed: {exc}"
+                ) from exc
+            # Both arms get the same width, or one arm simply sees more corpus
+            # and wins by arithmetic rather than by being right.
+            pool_width = candidate_pool(clamped)
+            try:
+                vector_rows = db.search(
+                    vector=vector,
+                    model_fp=encoder.fingerprint,
+                    limit=pool_width,
+                    category=category,
+                    since=since,
+                    until=until,
+                )
+                keyword_rows, keyword_info = db.search_keyword(
+                    query=text,
+                    limit=pool_width,
+                    category=category,
+                    since=since,
+                    until=until,
+                    sort="relevance",
+                )
+            except Exception as exc:
+                raise HTTPException(
+                    status_code=503, detail=f"database unavailable: {exc}"
+                ) from exc
+            rows = rrf_fuse(vector_rows, keyword_rows, limit=clamped)
+            fusion_info = fusion_report(vector_rows, keyword_rows, rows)
+            # No min_score here on purpose: a cosine floor cannot judge a rank
+            # fusion score, and applying one would drop keyword-only hits.
+            if sort == "updated":
+                rows = order_by_updated(rows, clamped)
         elif mode == "keyword":
             # No encoder call: this arm is full text, and asking the model for a
             # vector only to ignore it would add latency and a failure mode.
@@ -190,14 +243,26 @@ def create_app(
                 ) from exc
         else:
             try:
-                vector = query_encoder.encode(f"{QUERY_PREFIX}{text}")
+                vector = query_encoder.encode(
+                    f"{QUERY_PREFIX}{text}" if prefix else text
+                )
             except Exception as exc:  # pragma: no cover - model failure
                 raise HTTPException(
                     status_code=503, detail=f"encoder failed: {exc}"
                 ) from exc
             # sort=updated re-orders the most similar rows; it does not scan the
             # corpus by date, which would ignore the query entirely.
+            # rerank widens the pool: the cross-encoder can only promote rows it
+            # is given, and the miss we measured sat at rank 42 of 8,937.
             pool = clamped if sort == "relevance" else candidate_pool(clamped)
+            if rerank:
+                # Imported inside the branch so an ordinary vector query never
+                # pays to import the reranker, and a missing module breaks only
+                # the flag that asks for it -- not every search.
+                from .crossencoder import MODEL_NAME, get_scorer, unavailable_reason
+                from .rerank import movement, rerank_pool, rerank_rows, should_rerank
+
+                pool = max(pool, rerank_pool(clamped))
             try:
                 rows = db.search(
                     vector=vector,
@@ -211,6 +276,41 @@ def create_app(
                 raise HTTPException(
                     status_code=503, detail=f"database unavailable: {exc}"
                 ) from exc
+            if rerank:
+                scorer = get_scorer()
+                if scorer is None:
+                    # Degrade to plain vector search, and say why. A reranker that
+                    # raises takes the whole endpoint with it; this one cannot.
+                    rerank_info = {"applied": False, "reason": unavailable_reason()}
+                elif not should_rerank(len(rows), enabled=True):
+                    rerank_info = {
+                        "applied": False,
+                        "reason": f"pool of {len(rows)} is too small to re-order",
+                    }
+                else:
+                    # The abstract, because a cross-encoder's advantage is reading
+                    # the document; titles alone throw most of it away.
+                    docs = [
+                        (row.get("abstract") or row.get("title") or "") for row in rows
+                    ]
+                    rerank_started = time.perf_counter()
+                    scores: list[float] = []
+                    try:
+                        scores = scorer(text, docs)
+                    except Exception as exc:  # pragma: no cover - model failure
+                        rerank_info = {"applied": False, "reason": f"scorer failed: {exc}"}
+                    if scores:
+                        n_in = len(rows)
+                        rows = rerank_rows(rows, scores)
+                        rerank_info = {
+                            "applied": True,
+                            "model": MODEL_NAME,
+                            "n_in": n_in,
+                            "took_ms": round(
+                                (time.perf_counter() - rerank_started) * 1000, 1
+                            ),
+                            "movement": movement(rows),
+                        }
             if sort == "updated":
                 rows = order_by_updated(rows, clamped)
             # A cosine floor means nothing to a ts_rank_cd score, so it is applied
@@ -232,6 +332,12 @@ def create_app(
             "limit_requested": limit,
             "filters": {"category": category, "since": since, "until": until},
             "min_score": min_score,
+            "rerank": rerank_info,
+            "fusion": fusion_info,
+            "query_prefix": {
+                "applied": bool(prefix),
+                "text": QUERY_PREFIX if prefix else "",
+            },
             "keyword": keyword_info,
             "author": author_info,
             "n_returned": len(results),

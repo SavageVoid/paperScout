@@ -1,0 +1,4 @@
+{"probe": "truth-topic", "query": "trust among disagreeing models", "target": "2611.04805", "rank_prefix_on": 16, "rank_prefix_off": 2, "limit": 100}
+{"probe": "conformal-topic", "query": "conformal performativity", "target": "2611.05277", "rank_prefix_on": 1, "rank_prefix_off": 1, "limit": 100}
+{"probe": "truth-title", "query": "Where Is the Truth When AI Agents Disagree? Dependence-Aware Belief Propagation for Unsupervised Truth Discovery", "target": "2611.04805", "rank_prefix_on": 1, "rank_prefix_off": 1, "limit": 100}
+{"probe": "conformal-title", "query": "Conformal Prediction at Performative Equilibrium: The Price of Performativity", "target": "2611.05277", "rank_prefix_on": 1, "rank_prefix_off": 1, "limit": 100}

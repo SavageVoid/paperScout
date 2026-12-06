@@ -1,7 +1,7 @@
 # DocPulse — evidence ledger
 
 Every number below was **seen on the running system**, with the command that reproduces
-it. Anything not on this page is not a claim we make. Last updated 7 November 2026.
+it. Anything not on this page is not a claim we make. Last updated 8 November 2026.
 
 Labels: **Verified** = output seen on the box. **Reported** = from a checkpoint, not
 re-observed in this pass. **Unverified** = no measurement exists; do not quote it.
@@ -58,7 +58,7 @@ identical). That is the intended trade-off, not an oversight.
 
 | claim | value | source | status |
 |---|---|---|---|
-| Keyword probe | strict answered **10 of 12**, sizes `[1,1,2,10,10,10,10,10,10,10]`, ≤8 rows in 3/10 | `make -f make/day5.mk keyword-probe` | **Verified** |
+| Keyword probe | strict answered **10 of 12**, sizes `[1,1,2,10,10,10,10,10,10,10]`, ≤8 rows in 3/10 | `make -f day5.mk keyword-probe` | **Verified** |
 | Keyword latency | **1.02 ms mean, 2.28 ms max** (warm container) | same probe | **Verified** |
 | Index use | Bitmap Index Scan on `paper_meta_fts_idx`, seqscan forced on and off | `EXPLAIN` | **Verified** |
 | Author corpus | 23,445 name entries, 19,854 distinct, mean 5.49/paper, median 4, max **559** | `day6_authors_probe.py` | **Verified** |
@@ -108,13 +108,14 @@ chain was observed.
 | claim | value | source | status |
 |---|---|---|---|
 | Schedule | `@daily` (**00:00 UTC**), `start_date` 2026-10-01, `catchup=False`, `max_active_runs=1`, two retries with exponential backoff, `is_paused False` | `dags next-execution` + DAG source | **Verified** |
-| DAG shape | **6 tasks**, ends at `check_meta`; embeddings run as `make embed` in the image that owns the model | `dags/arxiv_bronze_ingest.py` | **Verified** |
+| DAG shape | **7 tasks** (`airflow tasks list`), ends at `check_meta`; embeddings run as `make embed` in the image that owns the model | `airflow tasks list` | **Verified** |
 | Scheduled ingest | **21 pages, 4,200 entries, 4,075 in window, 10,418,609 bytes**, `stop_reason reached_window_start`, `behind_schedule False` | DAG run log | **Verified** |
 | Silver build | 17,200 entries → **4,003 new** papers, 196 revised, **65 text-changed**, **0 quarantined**, 60 months | `build_silver` | **Verified** |
 | Load into Postgres | **8,274 rows written**, 60 months, 8,274 read | `load_meta` → `n_written 8274` | **Verified** |
 | Gate | `papers 8274, null_authors 0, empty_authors 0, missing_ci 0, missing_tsv 0`, `authors_fp c2337d98dce34d6cbf4ae82dc4e7629d` | `run_check_meta`, then `tasks test … check_meta` | **Verified** |
 | Gate in isolation | ran with no upstream XCom and still passed the four integrity counts | `tasks test` | **Verified** |
 | DB driver | one `_connect` tries psycopg 3, falls back to psycopg2, because the Airflow image ships only the latter | `src/docpulse/silver/load.py` | **Verified** |
+| Scheduled run after the fix | `scheduled__2026-11-08T00:00:00` **success**, created and executed by the scheduler at 19:44:27 → 19:46:05 UTC with no human action beyond unpausing | `dags list-runs` | **Verified** |
 | What was already automated | `scheduled__2026-10-29`, `10-30`, `10-31` all **success** — but the chain ended at `verify_silver`, one layer short of the database. This is the gap Day 7 closed, not a claim that scheduling was new | `dags list-runs` | **Verified** |
 | Incremental embedding on new data | `n_new 4,003, n_changed 65, n_unchanged 4,206, n_to_embed 4,068, n_embedded 4,068, n_failed 0`, 6,212,694 chars, **300.22 s**, `embed-83d9b303f78c` | `embedding_runs` | **Verified** |
 | Two counters agree | `n_changed 65` equals silver's `n_text_changed_papers 65` — hash-based skipping, measured against a real announcement rather than a no-op rerun | `embedding_runs` vs `build_silver` | **Verified** |
@@ -124,13 +125,35 @@ chain was observed.
 | Unattended embed on new papers | `n_new 663, n_changed 27, n_to_embed 690, n_embedded 690, n_skipped 8,247`, 1,030,288 chars, **52.653 s**, run `embed-442c2aaf6a5a`, `n_failed 0` | `embedding_runs` | **Verified** |
 | Timer is idempotent | second invocation printed `papers=8937 vectors=8937` then `nothing new: every paper already has a vector` | `scripts/embed_new.sh` | **Verified** |
 | Loop closed | `papers=8937 vectors=8937` — the scheduled run added 663 papers, the timer vectorised them two minutes later, with no human action | count query | **Verified** |
-| Model swap | 8,937 rows re-embedded with `BAAI/bge-small-en-v1.5` @ `5c38ec7c…`; `n_dropped_for_model_change 8937`, new `model_fp 7e978d0139627414`, 13,610,365 chars, **2,433.652 s**, `n_failed 0`, run `embed-06b3da897fc7` | `embedding_runs` | **Verified** |
-| Model-change guard worked | build logged `model change accepted; old spaces dropped: ['2d51d6d165b7d00e']`; `/health` returned **503** until the re-embed finished, so no query ever mixed two vector spaces | `warnings[]`, `/health` | **Verified** |
-| Silent truncation, found | model window **256 tokens** while `EMBED_MAX_CHARS=4000` permits 4,000 chars; mean embedded text 1,493 chars, so **~33% of every abstract never entered its vector** and nothing warned | `max_seq_length` probe | **Verified** |
-| Author contract | `mode=author` → **422** `mode must be one of vector, keyword`; author mode is inferred from `author=`. Full first-author name: recall@10 **1.000**, MRR 0.913, 3.3 ms. Bare surname: other people | curl probes + `EVAL.md` | **Verified** |
-| Query instruction | bge instruction applied to queries only, live as `query_prefix` in `/health`; results unchanged within noise, keyword rows byte-identical (the control) | `docs/eval/EVAL_PARAPHRASE_INSTR.md` | **Verified** |
+| Model swap | 8,937 rows re-embedded with `BAAI/bge-small-en-v1.5` @ `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`; `n_dropped_for_model_change 8937`, new `model_fp 7e978d0139627414`, 13,610,365 chars, **2,433.652 s**, `n_failed 0`, run `embed-06b3da897fc7` | `embedding_runs` | **Verified** |
+| Model-change guard worked | build logged `model change accepted; old spaces dropped: ['2d51d6d165b7d00e']`, and `/health` returned **503** until the re-embed finished, so no query ever mixed two vector spaces | `warnings[]`, `/health` | **Verified** |
+| Silent truncation, found | model window **256 tokens** while `EMBED_MAX_CHARS=4000** permits 4,000 chars; mean embedded text 1,493 chars, so **~33% of every abstract never entered its vector** and nothing warned | `max_seq_length` probe | **Verified** |
+| Author contract | `mode=author` is rejected: **422** `mode must be one of vector, keyword`; author mode is inferred from `author=`. A **full** first-author name gives recall@10 **1.000** / MRR 0.913 at 3.3 ms; a bare surname returns other people | curl probes + `EVAL.md` | **Verified** |
+| Query instruction | bge instruction applied to queries only, visible as `query_prefix` in `/health`; paraphrase results unchanged within noise, keyword rows byte-identical (the control) | `EVAL_PARAPHRASE_INSTR.md` | **Verified** |
 | Semantic retrieval, measured | easy tier vector **0.900** recall@10 vs keyword 0.600 (MRR 0.800 vs 0.420); med 0.400 vs 0.500; hard 0.200 vs 0.300 — n=10 per tier, ±0.18 | `EVAL.md` | **Verified** |
-| Retrieval probes | one miss sits at **rank 42** of 8,937 (83 under MiniLM); another is **absent from the top 500 under both models** — rankable and unretrievable failures need different fixes | curl at limit=500 | **Verified** |
+| Retrieval probes | a missed paper sits at **rank 42** of 8,937 (rank 83 under MiniLM, so the model swap halved it); a second miss is **absent from the top 500 under both models** — rankable and unretrievable failures need different fixes | curl at limit=500 | **Verified** |
+| Corpus migrated to new hardware | `pg_dumpall` (42 MB gz) + object-store tar (51 MB) restored on a second machine; `paper_meta` and `paper_embeddings` both **15,485** afterwards, single fingerprint `7e978d0139627414` | count query, `/health` | **Verified** |
+| Corpus grew 73% unnoticed | `paper_meta` went **8,937 → 15,485** over 26 days while `paper_embeddings` stayed at 8,937; the DAG was working, the vectoriser was not | `select count(*)` on both tables | **Verified** |
+| The model-change guard blocked every run | `model_fingerprints()` read `embedding_models` - a registry that keeps every model *ever registered*, including spaces dropped by a sanctioned swap - so `ModelChangeError` fired on every build after the bge change. The timer exited 1 every 30 minutes for 26 days | `src/docpulse/embed/build.py:70`, `db.py:171` | **Verified** |
+| Guard now asks the rows | `live_model_fingerprints()` = `select distinct model_fp from paper_embeddings`. The 6,548-paper backlog then embedded cleanly: `n_embedded 6,548`, `n_skipped 8,937`, one fingerprint, 15,485 rows | `make -f make/day3.mk embed-status` | **Verified** |
+| API survives a database restart | `connect()` tested only `is None`, so after a postgres restart psycopg's closed handle was reused forever: `OperationalError: the connection is closed`, `/health` 503, container unhealthy until a manual restart. The liveness test is now `.closed/.broken`, guarded for psycopg2. `test_search_db_reconnect` fails on the old code and passes on the new | `pytest tests/test_search_db_reconnect.py` | **Verified** |
+| Compose hardened and verified | logs capped at 10m x 3 on every service, `searchapi` healthchecks `/health` on 8080, `depends_on: postgres: service_healthy`, base images pinned by digest; `verify_docker.sh` reports **12/12** | `docker inspect`, `scripts/verify_docker.sh` | **Verified** |
+| Watchdog alerts on change | starving corpus, stale timer, unhealthy/missing API, `/health` not ok - alerts once when the state changes, once on recovery, silent while it stays bad | `bash scripts/watchdog.sh --self-test` | **Reported** |
+| Cross-encoder reranker built | `ms-marco-MiniLM-L-6-v2` in-process in `searchapi` (torch 2.15.0+cpu already present), query-time only, 100 candidates re-ordered, index untouched; echo reports `applied/model/n_in/took_ms/movement` | `curl '.../search?q=attention&rerank=true'` | **Verified** |
+| **Hypothesis falsified** | a cross-encoder should promote a paper the bi-encoder outranks. Measured on `"trust among disagreeing models"` / 2611.04805: **rank 16 -> 41 (-25 places)** at **+1750 ms**, with 98 of 100 rows re-ordered. The reranker made it worse | `scripts/probe_run.py`, `probe_runs.jsonl` | **Verified** |
+| Churn is not quality | on `"conformal performativity"` / 2611.05277 the target was already **rank 1** and stayed rank 1, while 96 of 100 rows moved (max 81 places). Movement of that size with no gain is noise, not improvement | same probe | **Verified** |
+| Reranker defaults to off | `rerank=false` unless asked; unavailable scorer or a small pool returns `applied:false` with a reason instead of a 500. Ordinary vector search is unaffected by the reranker's presence | 13 unit + 5 wiring tests | **Verified** |
+| Truncation finding, corrected | the day-9 claim was measured under MiniLM (**256 tokens** ~ 1,000 chars). bge-small uses **512 tokens**; re-measured on 15,485 abstracts: 14,302 (92.4%) still exceeded the old window, but only 2,163 exceed 1,800 chars and **3** exceed 2,000. The model swap fixed almost all of it | `m.max_seq_length`, `length(abstract)` | **Verified** |
+| Probe queries recorded | `probes.json` holds every query string; `scripts/probe_run.py` appends `{at, query, target, rank_before, rank_after, model_fp, n_vectors}` to `probe_runs.jsonl` instead of overwriting. Two rounds of this investigation were lost to an unrecorded query, and 2611.05277 is documented "absent from 500" yet ranks 1st for its own title | `probes.json`, `probe_runs.jsonl` | **Verified** |
+| Query instruction costs 14 places | on `"trust among disagreeing models"` / 2611.04805: **rank 16 with `bge`'s instruction, rank 2 without it**, same SQL, same corpus, same pool. The response echoes `query_prefix.applied`, so the two runs are distinguishable by a caller. **One query, and it did not generalise: over 60 phrase queries the instruction is 4 recalls better, not 14 places worse - see the aggregate row below** | `curl '...&prefix=false'` | **Verified** |
+| RRF fusion is neutral-to-negative as built | hybrid returns the target at **18** (prefix on) and **3** (off) where vector alone returns 16 and 2: two strict-AND keyword rows at `1/61, 1/62` outrank a genuine rank-16 vector hit. `n_vector 1000, n_keyword 2, n_in_both 0` — fusion of a nearly-empty arm is a downgrade, and the report says so | `fusion.head`, `probe_runs` | **Verified** |
+| No ANN index | `paper_embeddings` carries only `paper_embeddings_pkey` and a `model_fp` btree; every query is an exact scan of 15,485 x 384 floats (`hnsw.ef_search` unrecognised). That is why ordering is deterministic and why a search costs ~50 ms — honest at 15k papers, not at a million | `\d paper_embeddings`, `/search` timing | **Verified** |
+| Search depth was overstated | `settings.clamp_limit` caps `limit` at **100**, so probes that asked for `limit=500` searched 100 deep. Every "absent from the top 500" in the day-9 rows means "absent from the top 100"; the claims are probably still true but were measured at a shallower depth than stated | `settings.clamp_limit`, probe labels | **Verified** |
+| Three levers, one left standing | cross-encoder: **falsified** (rank 16 -> 41, +1.75 s). Pooling the two arms: **neutral-to-negative** (16 -> 18). Query instruction: **14 places** on one measured miss, but **+4 recalls** on the golden set, so the default shipped in day 9 was already right | the four rows above | **Verified** |
+| Instruction survives the aggregate | 300 golden queries, `DOCPULSE_EVAL_PREFIX` on vs off. phrase/vector **recall@10 0.400 vs 0.333**, hit@1 0.23 vs 0.25, MRR 0.290 vs 0.282, zero-recall **38 vs 43**; title/vector **1.000 vs 0.983**. The instruction finds more papers and the title tier keeps it. **Verdict: no flip - `prefix=true` stays**, because one query at rank 16->2 does not outvote sixty | `day8_eval.py`, `EVAL_PREFIX_ON.md` / `EVAL_PREFIX_OFF.md` | **Verified** |
+| The golden eval is deterministic | the same 300 queries, run repeatedly, gave **every quality metric identical to the digit** (0.67/0.983/0.813, 0.93/0.983/0.958, 0.23/0.400/0.290, 1.00/1.000/1.000). Only `mean ms` moves: phrase/vector **17.5, 25.9, 26.4 ms** for identical work. Any future delta on this set is a real effect; no latency claim may come from a single run | three runs, two of them byte-identical | **Verified** |
+| The phrase class is quote-matching | its queries are verbatim abstract fragments, so on the same 60 the keyword arm scores **0.93 hit@1 / 0.983 recall** and the vector arm **0.23 / 0.400**. The class rewards matching text, not matching meaning, so the vector number there is not a verdict on the encoder - and it is the number the prefix decision was made on | per-kind table, `EVAL.md` | **Verified** |
+| A null from an undelivered treatment | the first on/off run produced **bit-identical tables** because a bracketed-paste artifact ate the patch (`cd: command not found`, no `applied:` lines): same queries, same ranks, different timings. Identical quality columns with drifting latency is the signature of *no treatment*, not of *no effect*. The control that prevents it costs one curl: compare `query_prefix.applied` before spending 600 queries | the two runs, then the `{"applied":true}` / `{"applied":false}` echoes | **Verified** |
 
 Where embeddings run, and why not in the DAG: `build_encoder()` refuses to run
 without `sentence-transformers` rather than write meaningless vectors, and the Airflow
@@ -149,7 +172,7 @@ gated; the timer guarantees each one receives a vector.
 | "Quarantined N bad records" | N is **zero**. The mechanism exists; it has never fired on real data |
 | "HNSW index" | Presence never checked. `EXPLAIN` on the vector path has not been run |
 | "Vector search latency" | Never measured — 1.02 ms is the **keyword** path |
-| "Hybrid / RRF search" | Deliberately not built; evidence-gated out at this corpus size |
+| "Hybrid / RRF search" | Built (`mode=hybrid`), measured, and **not** a selling point: RRF returns the target 1-2 places worse than vector alone because the keyword arm is nearly empty on this corpus. Saying "hybrid search" without that number would be the same mistake the reranker made |
 | "dbt gold layer" | Not built |
 | "Chaos suite" | Not built — fault injection exists only inside unit tests |
 | "CI pipeline" | Not built |
@@ -162,7 +185,7 @@ gated; the timer guarantees each one receives a vector.
 
 ```bash
 PYTHONPATH=src python3 -m pytest -q 2>&1 | tail -2
-make -f make/day5.mk keyword-probe
+make -f day5.mk keyword-probe
 curl -sS 'localhost:8090/search?author=Yann+LeCun' | jq '{mode, n: .n_returned, author}'
 curl -sS -o /dev/null -w 'openapi=%{http_code} docs=%{http_code}\n' localhost:8090/openapi.json localhost:8090/docs
 dc exec -T postgres psql -U docpulse -d docpulse_embed -c "select n_embedded, n_skipped, seconds from embedding_runs order by started_at desc limit 2"

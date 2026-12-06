@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "note": [
+    "Every probe's exact query string. Ranks are meaningless without it: the same",
+    "paper is 'absent from the top 500' for a paraphrase and rank 1 for its own",
+    "title, so a rank recorded without its query cannot be reproduced or compared.",
+    "scripts/probe_run.py appends results to probe_runs.jsonl; this file is the",
+    "input and is the only place a query string is allowed to be invented."
+  ],
+  "probes": [
+    {
+      "id": "truth-discovery-topic",
+      "target": "2611.04805",
+      "query": "trust among disagreeing models",
+      "expect": "outranked",
+      "note": "EVIDENCE.md records rank 42 under bge at 8,937 papers; re-measured 2026-12-05 at 15,485 papers: rank 16 before reranking, rank 41 after."
+    },
+    {
+      "id": "conformal-performativity-topic",
+      "target": "2611.05277",
+      "query": "conformal performativity",
+      "expect": "retrieved",
+      "note": "EVIDENCE.md records 'absent from the top 500' - but that probe's query was never written down, so the claim cannot be reproduced. For this near-title phrase it is rank 1, and the reranker leaves it there while moving 96 of 100 rows."
+    },
+    {
+      "id": "truth-discovery-title",
+      "target": "2611.04805",
+      "query": "Where Is the Truth When AI Agents Disagree? Dependence-Aware Belief Propagation for Unsupervised Truth Discovery",
+      "expect": "retrieved",
+      "note": "Title as query: the easy tier. If a paper cannot be found by its own title, that is a representation failure with no ambiguity about the query."
+    },
+    {
+      "id": "conformal-performativity-title",
+      "target": "2611.05277",
+      "query": "Conformal Prediction at Performative Equilibrium: The Price of Performativity",
+      "expect": "retrieved",
+      "note": "Title as query, same reasoning as above."
+    }
+  ]
+}

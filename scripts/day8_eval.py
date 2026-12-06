@@ -23,6 +23,7 @@ scorer that silently scores zero because of a renamed field is worse than no sco
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import statistics
 import sys
@@ -36,6 +37,22 @@ LIST_KEYS = ("hits", "results", "rows", "items", "papers", "data")
 ID_KEYS = ("arxiv_id", "arxivId", "id", "paper_id")
 
 MODE_FOR_KIND = {"title": ("keyword", "vector"), "phrase": ("vector", "keyword"), "paraphrase": ("vector", "keyword"), "para_easy": ("vector", "keyword"), "para_med": ("vector", "keyword"), "para_hard": ("vector", "keyword"), "author": ("author",)}
+
+
+#: None leaves the API's own default alone; True/False forces the bge query
+#: instruction on or off for every non-author query this run makes. Read from the
+#: environment so the comparison needs no new argparse plumbing -- and so a scorer
+#: run in a loop cannot silently forget the flag.
+def _prefix_from_env() -> bool | None:
+    want = os.environ.get("DOCPULSE_EVAL_PREFIX", "").strip().lower()
+    if want in ("on", "true", "1"):
+        return True
+    if want in ("off", "false", "0"):
+        return False
+    return None
+
+
+PREFIX: bool | None = _prefix_from_env()
 
 
 def build_url(base: str, item: dict, mode: str, k: int) -> str:
@@ -52,6 +69,9 @@ def build_url(base: str, item: dict, mode: str, k: int) -> str:
         params["author"] = param.get("author") or item["query"].split()[0]
     else:
         params["q"] = param.get("q") or item["query"]
+    # Author mode has no encoder, so an instruction there would be a lie.
+    if PREFIX is not None and mode != "author":
+        params["prefix"] = "true" if PREFIX else "false"
     return f"{base.rstrip('/')}/search?" + urllib.parse.urlencode(params)
 
 

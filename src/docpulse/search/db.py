@@ -305,6 +305,11 @@ def rows_to_results(rows: Iterable[dict[str, Any]], *, include_abstract: bool = 
             "authors": row.get("authors") or [],
             "score": round(float(row["score"]), 6),
         }
+        # Fusion annotations must reach the caller: an ordering that cannot be
+        # checked is an assertion, not a measurement.
+        for key in ("rrf_score", "rrf_ranks", "arms"):
+            if key in row:
+                item[key] = row[key]
         if include_abstract:
             item["abstract"] = row.get("abstract")
         out.append(item)

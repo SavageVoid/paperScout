@@ -152,7 +152,7 @@ class ReportTests(unittest.TestCase):
 
 class VocabularyTests(unittest.TestCase):
     def test_public_vocabularies(self):
-        self.assertEqual(MODES, ("vector", "keyword"))
+        self.assertEqual(MODES, ("vector", "keyword", "hybrid"))
         self.assertEqual(SORTS, ("relevance", "updated"))
 
 
