@@ -184,7 +184,7 @@ gated; the timer guarantees each one receives a vector.
 | "HNSW index" | Checked: there is **no** ANN index (see "No ANN index"). Every vector query is an exact scan |
 | "Vector search latency" | Only as eval means that move between identical runs (17.5 / 25.9 / 26.4 ms) and ~50 ms in probes; no load test. 1.02 ms is the **keyword** path |
 | "Hybrid / RRF search" | Built (`mode=hybrid`), measured, and **not** a selling point: RRF returns the target 1-2 places worse than vector alone because the keyword arm is nearly empty on this corpus. Saying "hybrid search" without that number would be the same mistake the reranker made |
-| "dbt gold layer" | Not built |
+| "dbt gold layer" | Built: 4 models in schema `gold` (topic/week 1,702 rows; trending terms; novelty for 10,013 papers in ~60 s, exact scan; run metrics), 17/17 dbt tests pass via `make gold`. Trending terms are compared by share per window because the windows hold 931 vs 10,013 papers; the top terms are still generic (no stop-list, thin prior window), so do not quote "trends" from it yet |
 | "Chaos suite" | Not built — fault injection exists only inside unit tests |
 | "CI pipeline" | Defined (`.github/workflows/ci.yml`: lint, tests with a no-skip gate, ops checks) and rehearsed locally with the same images: **471 passed, 0 skipped**. Not yet run on GitHub: `main` is unpushed. Claim it once the badge is green |
 | "RAG / generation" | Not built. Retrieval is the substrate; nothing generates text |
