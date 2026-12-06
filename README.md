@@ -16,10 +16,10 @@ Harvest → silver → Postgres → embeddings → three retrieval modes, each o
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/15%2C485-PAPERS-0969da?style=for-the-badge" alt="15,485 papers"/>
-  <img src="https://img.shields.io/badge/15%2C485-VECTORS-0969da?style=for-the-badge" alt="15,485 vectors"/>
+  <img src="https://img.shields.io/badge/23%2C161-PAPERS-0969da?style=for-the-badge" alt="23,161 papers"/>
+  <img src="https://img.shields.io/badge/23%2C161-VECTORS-0969da?style=for-the-badge" alt="23,161 vectors"/>
   <img src="https://img.shields.io/badge/60-MONTHS-bf8700?style=for-the-badge" alt="60 months"/>
-  <img src="https://img.shields.io/badge/471-TESTS_PASSING-1a7f37?style=for-the-badge" alt="471 tests passing"/>
+  <img src="https://img.shields.io/badge/496-TESTS_IN_CI-1a7f37?style=for-the-badge" alt="496 tests in CI"/>
   <img src="https://img.shields.io/badge/MRR_1.000-EXACT_TITLES-8250df?style=for-the-badge" alt="MRR 1.000 on exact titles"/>
   <a href="#known-limits"><img src="https://img.shields.io/badge/0-QUARANTINED-57606a?style=for-the-badge" alt="0 quarantined: the gate has never fired on real data; make chaos fires it"/></a>
 </p>
@@ -56,6 +56,44 @@ every number below has a command behind it in [`EVIDENCE.md`](EVIDENCE.md).
 | **Airflow DAG** | 7 tasks, `@daily` 00:00 UTC, `catchup=False`, ends at an integrity gate | ingest is long and network-bound; it belongs in something with retries and history |
 | **Host cron** | every 30 min: compare counts, embed only what is missing | the Airflow image has no torch; the embedder image owns the model |
 | **FastAPI** | `/search`, `/health`, `/status`, `/docs` | `/health` probes Postgres *and* compares model fingerprints |
+
+### The life of one paper
+
+*Diagrams in this README are Mermaid: on GitHub you can drag, zoom and open them full screen.*
+
+```mermaid
+flowchart LR
+    A(["arXiv API"]) --> P{"window deeper<br/>than 10,000?"}
+    P -- no --> R["page by last-updated<br/>new + revised papers"]
+    P -- yes --> B["one query per UTC day<br/>new papers only"]
+    R --> BR[("Bronze<br/>raw XML")]
+    B --> BR
+    BR --> C{"data contract"}
+    C -- "bad row" --> Q[["quarantine"]]
+    C -- "over 5% bad" --> X{{"run fails"}}
+    C -- ok --> S[("Silver<br/>Parquet")]
+    S --> M[("Postgres<br/>paper_meta")]
+    M -- "every 30 min,<br/>changed text only" --> E["embedder<br/>bge-small"]
+    E --> V[("pgvector")]
+    V --> API["FastAPI /search<br/>vector, keyword, hybrid"]
+    M --> API
+    M --> G[("gold tables<br/>dbt, nightly")]
+```
+
+arXiv's API stops paging at 10,000 results, so a window deeper than that (a missed week,
+say) is fetched one submission day at a time: every new paper arrives, revisions of older
+ones that day do not, and the manifest records which mode ran.
+
+**Corpus growth.** Every new paper in the configured categories since late October 2026;
+earlier papers are present only because they were later revised.
+
+```mermaid
+xychart-beta
+    title "New papers per week (week of Nov 30 runs to Dec 3)"
+    x-axis ["Oct 19", "Oct 26", "Nov 2", "Nov 9", "Nov 16", "Nov 23", "Nov 30"]
+    y-axis "papers" 0 --> 3000
+    bar [1376, 2544, 2589, 2079, 2458, 2671, 1968]
+```
 
 <!-- Optional: if you capture the Swagger page, save it as docs/img/swagger.png and uncomment:
 <p align="center"><img src="docs/img/swagger.png" width="80%" alt="Interactive API docs"/></p>
@@ -99,6 +137,51 @@ different questions: `eval/golden.json` measures **literal** retrieval (the quer
 the paper); `eval/paraphrase30.json` measures **concept** retrieval (shared meaning, not words).
 Full tables, the misses, and the instrument faults found on the way: [`EVAL.md`](EVAL.md).
 
+### Latest: 100 new topical queries, 23,161 papers
+
+One question-shaped query per paper for 100 papers drawn by a fixed hash, tiers fixed and the
+file committed before anything was searched ([P2-5](EVAL.md#paraphrase-tier-n--100-p2-5-2026-12-06)).
+
+```mermaid
+xychart-beta
+    title "Recall@10, 100 paraphrase queries (higher is better)"
+    x-axis [vector, hybrid, keyword]
+    y-axis "recall@10" 0 --> 1
+    bar [0.750, 0.720, 0.640]
+```
+
+| tier | n | vector | hybrid | keyword |
+|---|:---:|:---:|:---:|:---:|
+| easy | 34 | **1.000** | 0.971 | 0.882 |
+| med | 33 | 0.636 | **0.697** | 0.606 |
+| hard | 33 | **0.606** | 0.485 | 0.424 |
+
+Head to head on graded relevance (nDCG@10 over 130 queries; grades **provisional**, proposed
+by an LLM and not yet checked by a person, see [EVAL.md](EVAL.md#graded-relevance-ndcg10-and-p10-provisional)):
+
+```mermaid
+pie showData
+    title "vector vs keyword, per query"
+    "vector better" : 79
+    "keyword better" : 38
+    "tie" : 13
+```
+
+```mermaid
+pie showData
+    title "vector vs hybrid, per query"
+    "vector better" : 53
+    "hybrid better" : 52
+    "tie" : 25
+```
+
+**Read plainly:** vector beats keyword on topical queries (79-38, p = 0.0002), and hybrid
+ties vector (53-52) at about 7x the latency, which is why `vector` stays the default
+([E1, pre-registered](eval/E1_PREREG.md)). The queries were written by an LLM, which may
+flatter an embedding model; a human-written set is the open test.
+
+### Earlier baselines
+
 **Literal set, `eval/golden.json`** — 180 queries, current corpus of **15,485** papers
 (the generated baseline in [`EVAL.md`](EVAL.md)):
 
@@ -115,6 +198,11 @@ larger corpus means more near neighbours to outrank the target. Latency is quote
 runs and moves by ±50 % between identical runs; the quality columns are deterministic.
 
 <img src="docs/results_recall.svg" alt="Recall@10 by query difficulty: vector wins easy queries 0.90 against 0.60, keyword wins med 0.50 against 0.40 and hard 0.30 against 0.20" width="100%"/>
+
+<details>
+<summary><b>Concept set and the anatomy of misses</b> (8,937-paper corpus) — click to expand</summary>
+
+<br/>
 
 **Concept set, `eval/paraphrase30.json`** — 30 queries, same 10 papers in each tier, measured on the 8,937-paper corpus:
 
@@ -142,6 +230,8 @@ cross-encoder moved the target from rank 16 to **41** at +1.75 s, so it ships **
 with the keyword arm was also built and measured (rank 16 → 18), and ships as `mode=hybrid`,
 not the default. Chunking, the candidate fix for the second class, is not built (40 minutes of
 re-embedding per attempt). Details and the numbers: [`EVIDENCE.md`](EVIDENCE.md).
+
+</details>
 
 ## How it stays correct
 
@@ -328,5 +418,5 @@ DB-backed suites run against a scratch `docpulse_test` database, so they never t
 ---
 
 <div align="center">
-<sub>Built as a pipeline with a paper trail: <a href="EVIDENCE.md">EVIDENCE.md</a> · <a href="EVAL.md">EVAL.md</a> · numbers measured on 8,937 real arXiv papers</sub>
+<sub>Built as a pipeline with a paper trail: <a href="EVIDENCE.md">EVIDENCE.md</a> · <a href="EVAL.md">EVAL.md</a> · numbers measured on up to 23,161 real arXiv papers</sub>
 </div>
