@@ -282,6 +282,13 @@ backups, drills and failed timer ticks. `scripts/success_rate.sh` prints the suc
 job, and refuses to print it without its window and denominator. The watchdog also reads the
 DAG's run history directly, because papers == vectors stays true when both stop growing.
 
+**Gold tables are rebuilt, not live.** `scripts/gold_build.sh` (or `make gold`) runs `dbt
+build` over the `gold` schema: papers per topic per week, title terms trending between the
+last two fortnights (log-odds z with a Bonferroni flag; on current data no term clears it),
+per-paper novelty and per-day run metrics, then 21 tests. It is cron-ready (`30 4 * * *`,
+after the ingest and embedding) and records job `gold` in the ledger; until it is scheduled
+the tables are as old as their last manual build.
+
 </details>
 
 ## Repository map
@@ -296,6 +303,7 @@ dags/                 the Airflow DAG
 src/docpulse/         bronze, silver, embed, search packages
 tests/                unit and DB-backed tests
 contracts/            the YAML contract for silver
+dbt/                  the gold layer: dbt models, stop-list seed, tests
 docker/               airflow and embed images
 eval/                 golden question sets (JSON, corpus-derived)
 docs/                 architecture diagram, results chart
