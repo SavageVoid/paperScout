@@ -17,9 +17,9 @@
 #
 # Environment:
 #   DOCPULSE_HEALTH_URL   default http://localhost:8090/health
-#   DOCPULSE_EMBED_LOG    default logs/embed_new.log
+#   DOCPULSE_EMBED_STATUS default logs/embed_new.status ("<utc> rc=<code>")
 #   DOCPULSE_STALE_HOURS  oldest acceptable age of the newest vector (default 3)
-#   DOCPULSE_TIMER_MIN    oldest acceptable timer run, minutes (default 90)
+#   DOCPULSE_TIMER_MIN    oldest acceptable finished timer run, minutes (default 90)
 #   DOCPULSE_STATE        state file (default /tmp/docpulse-watchdog.state)
 #   DOCPULSE_ALERT_CMD    shell command; the message arrives on stdin
 #   DOCPULSE_WEBHOOK      URL; the message is POSTed as {"text": ...}
@@ -28,7 +28,7 @@ set -uo pipefail
 cd "$(dirname -- "${BASH_SOURCE[0]}")/.." || exit 2
 
 HEALTH_URL=${DOCPULSE_HEALTH_URL:-http://localhost:8090/health}
-EMBED_LOG=${DOCPULSE_EMBED_LOG:-logs/embed_new.log}
+EMBED_STATUS=${DOCPULSE_EMBED_STATUS:-logs/embed_new.status}
 STALE_HOURS=${DOCPULSE_STALE_HOURS:-3}
 TIMER_MIN=${DOCPULSE_TIMER_MIN:-90}
 STATE=${DOCPULSE_STATE:-/tmp/docpulse-watchdog.state}
@@ -38,7 +38,9 @@ mkdir -p "$(dirname -- "$LOG")" 2>/dev/null
 log() { printf '%s %s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$*" >>"$LOG"; }
 
 # --- facts ----------------------------------------------------------------
-# Each check appends a short problem string, or nothing when healthy.
+# Each check appends a problem string "<code>: <detail>", or nothing when healthy.
+# Only the code is remembered between runs (see problem_key): the detail carries
+# live numbers - ages, lags - that change every tick for one unchanged fault.
 
 problems=()
 facts=()
@@ -91,15 +93,23 @@ check_counts() {
 }
 
 check_timer() {
-    if [ ! -f "$EMBED_LOG" ]; then
-        problems+=("timer-never-ran: $EMBED_LOG does not exist")
+    # The status file, not the log: embed_new.sh logs on failure too, so a log
+    # that is fresh every 30 minutes can belong to a timer failing every 30 minutes.
+    if [ ! -f "$EMBED_STATUS" ]; then
+        problems+=("timer-never-ran: $EMBED_STATUS does not exist")
         return
     fi
-    local age_min
-    age_min=$(( ( $(date +%s) - $(stat -c %Y "$EMBED_LOG") ) / 60 ))
-    facts+=("timer_age_min=$age_min")
+    local age_min rc
+    age_min=$(( ( $(date +%s) - $(stat -c %Y "$EMBED_STATUS") ) / 60 ))
+    rc=$(grep -Eo 'rc=[0-9]+' "$EMBED_STATUS" | tail -1 | cut -d= -f2)
+    facts+=("timer_age_min=$age_min" "timer_rc=${rc:-?}")
     if [ "$age_min" -ge "$TIMER_MIN" ]; then
-        problems+=("timer-stale: last timer write was ${age_min}m ago (limit ${TIMER_MIN}m)")
+        problems+=("timer-stale: last finished timer run was ${age_min}m ago (limit ${TIMER_MIN}m)")
+    fi
+    if [ -z "$rc" ]; then
+        problems+=("timer-status-unreadable: no rc= in $EMBED_STATUS")
+    elif [ "$rc" -ne 0 ]; then
+        problems+=("timer-failing: last timer run exited rc=$rc (see logs/embed_new.log)")
     fi
 }
 
@@ -139,9 +149,13 @@ emit() {   # emit <message>
     fi
 }
 
+problem_key() {   # the codes of the current problems, sorted: "starving;timer-stale;"
+    printf '%s\n' "${problems[@]:-}" | sed '/^$/d; s/:.*//' | sort -u | tr '\n' ';'
+}
+
 decide() {   # decide <previous-state> ; echoes: alert|recovered|quiet|ok
     local prev="$1" now
-    now=$(printf '%s\n' "${problems[@]:-}" | sed '/^$/d' | sort | tr '\n' ';')
+    now=$(problem_key)
     if [ -z "$now" ]; then
         [ -n "$prev" ] && echo "recovered" || echo "ok"
         return
@@ -165,12 +179,16 @@ if [ "${1:-}" = "--self-test" ]; then
         else
             printf '  FAIL  %-28s -> %s (expected %s)\n' "$name" "$got" "$1"; fail=1
         fi
-        st=$(printf '%s\n' "${problems[@]:-}" | sed '/^$/d' | sort | tr '\n' ';')
+        st=$(problem_key)
     }
-    trial "healthy, first run"            --
+    trial "healthy, first run"            -- ok
     trial "goes bad"       "starving: x"  -- alert
     trial "still bad"      "starving: x"  -- quiet
+    trial "same code, new detail" "starving: 6548 papers, 5h old" -- quiet
+    trial "detail changes again"  "starving: 6548 papers, 6h old" -- quiet
     trial "second symptom" "timer-stale"  -- alert
+    trial "timer starts failing" "starving: y" "timer-stale" "timer-failing: rc=1" -- alert
+    trial "failing, ages tick"   "starving: z" "timer-stale: 121m" "timer-failing: rc=1" -- quiet
     trial "heals"                         -- recovered
     trial "healthy again"                 -- ok
     exit "$fail"
@@ -180,7 +198,7 @@ prev=""
 [ -f "$STATE" ] && prev=$(cat "$STATE")
 run_checks
 verdict=$(decide "$prev")
-printf '%s\n' "$(printf '%s\n' "${problems[@]:-}" | sed '/^$/d' | sort | tr '\n' ';')" > "$STATE"
+printf '%s\n' "$(problem_key)" > "$STATE"
 
 case "$verdict" in
     alert)

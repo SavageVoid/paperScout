@@ -18,6 +18,12 @@
 #   3  the embedder ran but its counters could not be parsed
 #   4  the table holds vectors from a different model than the encoder
 #
+# Every run that gets past the lock writes one line to the status file
+# (DOCPULSE_EMBED_STATUS, default logs/embed_new.status): "<utc> rc=<code>".
+# The log is written on failure too, so its mtime says "something ran", not
+# "it worked"; the watchdog reads this file instead. A tick that skips because
+# another run holds the lock writes nothing, so a hung run goes stale.
+#
 # Designed for cron: no aliases, no interactive prompts, one run at a time.
 
 set -uo pipefail
@@ -32,6 +38,8 @@ read -r -a COMPOSE <<< "$COMPOSE_CMD"
 LOG=${DOCPULSE_EMBED_LOG:-$REPO_ROOT/logs/embed_new.log}
 mkdir -p "$(dirname -- "$LOG")" || exit 2
 
+STATUS=${DOCPULSE_EMBED_STATUS:-$REPO_ROOT/logs/embed_new.status}
+
 LOCK=${TMPDIR:-/tmp}/docpulse-embed.lock
 
 log() { printf '%s %s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$*" | tee -a "$LOG"; }
@@ -42,6 +50,13 @@ if ! flock -n 9; then
     log "skip: another run holds $LOCK"
     exit 0
 fi
+
+write_status() {
+    local rc=$?
+    printf '%s rc=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$rc" > "$STATUS.tmp" \
+        && mv -f "$STATUS.tmp" "$STATUS"
+}
+trap write_status EXIT
 
 # A model change is a decision for a human, not for cron. Row counts cannot see one:
 # during the MiniLM -> bge swap this script no-opped because 8,937 == 8,937 while every
