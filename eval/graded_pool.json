@@ -1,0 +1,6831 @@
+{
+ "generated": "2026-12-06T15:10:40+00:00",
+ "source": [
+  "eval/paraphrase30.json",
+  "eval/paraphrase.json"
+ ],
+ "kinds": "all",
+ "k": 10,
+ "modes": [
+  "vector",
+  "keyword",
+  "hybrid"
+ ],
+ "grades": {
+  "2": "the paper the query was written from (or as good)",
+  "1": "relevant: a reader of this query would want it in the top 10",
+  "0": "not relevant",
+  "null": "not graded yet"
+ },
+ "by": {
+  "golden": "the query's source paper",
+  "proposed": "suggested, not yet checked by a person",
+  "confirmed": "checked by a person (scripts/grade_eval.py)"
+ },
+ "items": [
+  {
+   "kind": "para_easy",
+   "query": "figuring out the correct answer when AI agents disagree and their mistakes are correlated",
+   "param": {
+    "q": "figuring out the correct answer when AI agents disagree and their mistakes are correlated"
+   },
+   "expect": [
+    "2611.04805"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2608.14375",
+     "title": "Wrong but Useful: Trajectory Value Beyond Answer Correctness in Multi-Agent Messages",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.04805",
+     "title": "Where Is the Truth When AI Agents Disagree? Dependence-Aware Belief Propagation for Unsupervised Truth Discovery (Extended Version)",
+     "ranks": {
+      "vector": 2,
+      "keyword": 2,
+      "hybrid": 1
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2611.38876",
+     "title": "CLEAR: Converting PDFs Locally into Enriched, Agent-Ready Markdown for Reliable Retrieval",
+     "ranks": {
+      "keyword": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.36453",
+     "title": "Correction or Manipulation? Measuring Epistemic Vigilance in LLM Agents Under User Pressure",
+     "ranks": {
+      "vector": 5,
+      "keyword": 5,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.38924",
+     "title": "TreasuryQA Bench: Can AI Agents Work an Archive of Scanned Financial Records?",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.14889",
+     "title": "Can an AI Agent Be Epistemically Akratic? Higher-Order Evidence & the Limits of Self-Correction",
+     "ranks": {
+      "vector": 4,
+      "keyword": 7,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.19841",
+     "title": "Asking the right question is key to AI discovery in a chain of hypotheses",
+     "ranks": {
+      "vector": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.04463",
+     "title": "The Judge is Part of the Experiment: Auditing Peer Context Sensitivity in LLM-Based Evaluation",
+     "ranks": {
+      "vector": 8,
+      "keyword": 6,
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.13217",
+     "title": "Reliability of Claude Code as an Agentic AI Grading System for Handwritten University Exams",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.41129",
+     "title": "When Should AI Agents Ask? Clarification Requests Under Limited Human Attention",
+     "ranks": {
+      "keyword": 10,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.14901",
+     "title": "Understanding the Effects of Multi-Agent Deliberation for Human-AI Decision-Making",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.11337",
+     "title": "Can AI Agents Synthesize Scientific Conclusions in Health?",
+     "ranks": {
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.12705",
+     "title": "Multi-Agent Screening: What Agreement and Acceptance Cannot Tell You",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.05870",
+     "title": "AI-Assisted Classification under Correlation Neglect and Trust",
+     "ranks": {
+      "vector": 9,
+      "hybrid": 8
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.26248",
+     "title": "TwinLab-Bench: Evaluating AI Scientists in Agentic Twins of Real Labs",
+     "ranks": {
+      "keyword": 8,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.21053",
+     "title": "System 1 agents: a method for local, reliable and fast agentic AI",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.04570",
+     "title": "Does Multi-Agent Debate Beat Sampling? Correction, Dependence and Measurement Error",
+     "ranks": {
+      "hybrid": 9
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.26335",
+     "title": "ClosureBench: A Benchmark for Reasoning under Closure Assumptions",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_med",
+   "query": "estimating which sources to trust when several language models answer the same question differently",
+   "param": {
+    "q": "estimating which sources to trust when several language models answer the same question differently"
+   },
+   "expect": [
+    "2611.04805"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2610.32144",
+     "title": "Disentangling Question, Response, and Verifier Languages in Multilingual P(True) Self-Evaluation",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.12521",
+     "title": "Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.18279",
+     "title": "GT-FENG: General Theory of Factual Evaluation and Normative Grounding in Language Models",
+     "ranks": {
+      "vector": 4,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.02923",
+     "title": "An Inspectable LLM Council for Multi-Model Research Answer Aggregation",
+     "ranks": {
+      "keyword": 2
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.32055",
+     "title": "How Much Do You Trust A Dog? Quantifying Hint-Following in Reasoning Language Models",
+     "ranks": {
+      "keyword": 7,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02065",
+     "title": "Not All Evidence Is Equal: Source-Sensitive Calibration in Large Language Models",
+     "ranks": {
+      "vector": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.33237",
+     "title": "Each Insufficient in Its Own Way: Calibrating Language Models Across Varying Evidence States",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02088",
+     "title": "CHAIR2: Learning Which of a Model's Answers to Trust from Designed Questions",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.23832",
+     "title": "A System 1 Decision Model for Medical Multiple-Choice Questions Built on Frozen Language Models",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.30504",
+     "title": "Rethinking the Evaluation of LLM Fact-Checkers",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.15597",
+     "title": "When Local Definitions Are Missing: Stable Errors in Language Models",
+     "ranks": {
+      "vector": 7,
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.38730",
+     "title": "HeightProg: Typed Programs over Frozen Sensors for Metric 3D Question Answering on Aerial Images",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.30785",
+     "title": "Invisibilization as a Source of Probability Bias in Language Models",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.34278",
+     "title": "A Russian, a Brazilian, and a German Walk into a Bar, Ask the Same Question-- And Get Three Different Answers: Profiling LLM Perspective Diversity on Contested Topics",
+     "ranks": {
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.36915",
+     "title": "Do We Need an LLM to Know Why Sources Conflict? Decision Models for Knowledge-Conflict Typing in RAG",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.02432",
+     "title": "Diagnosing Model--Item Interactions in Language Model Benchmarks with LSIRM",
+     "ranks": {
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.17831",
+     "title": "V-JEPA-LM: Video-Language Models That Read Dynamics Beyond Static, Text-Aligned Representations",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.37283",
+     "title": "Internal, Verbalised, and Perceived Confidence in Multilingual LLMs",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.10535",
+     "title": "Evaluating Small Open LLMs for Medical Question Answering: A Practical Framework",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.13991",
+     "title": "Adaptive Conformal Prediction for Improving Factuality of Generations by Large Language Models",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.21211",
+     "title": "Teaching Language Models to Adapt Answer Granularity to Their Confidence",
+     "ranks": {
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.33050",
+     "title": "Worth the Wait? How Response Time and Streaming Shape Judgments of Generative AI Answers and Chatbot Engagement",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.35203",
+     "title": "Advising or Convincing? Language Models Covertly Steer Advice Toward Their Own Opinions",
+     "ranks": {
+      "vector": 10,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.04805",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ]
+  },
+  {
+   "kind": "para_hard",
+   "query": "how to tell which helper is reliable when several copies of one system keep disagreeing",
+   "param": {
+    "q": "how to tell which helper is reliable when several copies of one system keep disagreeing"
+   },
+   "expect": [
+    "2611.04805"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2606.23042",
+     "title": "The Model as One Rater Among Several: Measuring Political Positions in Data-Sparse Regions with a Language-Model Panel",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.09203",
+     "title": "Copies Are Not Confirmations: How News Duplication Fools LLM Judges and Continual Learners",
+     "ranks": {
+      "hybrid": 1
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02935",
+     "title": "LLMs Probe, Experts Decide: Disagreement-Guided Taxonomy Refinement",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.32110",
+     "title": "Who Verifies the Tools? How Warped Formatters Mislead Agents and Their Verifiers",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.07140",
+     "title": "More Agents, More Reliable? System-Level Reliability of Multi-Agent LLMs under Operational-Profile Uncertainty",
+     "ranks": {
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.30624",
+     "title": "Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM Agents",
+     "ranks": {
+      "keyword": 2,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2602.21368",
+     "title": "Black-Box Reliability Certification for AI Agents via Self-Consistency Sampling and Conformal Calibration",
+     "ranks": {
+      "hybrid": 3
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.04090",
+     "title": "Swapping the Judge Changes the Ranking: A Preregistered Study of Cross-Provider Replication in LLM-Judged System Comparisons",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.16478",
+     "title": "One Model, Two Precisions: Does Disagreement Between Quantized Copies Tell You When a Small Model Is Wrong?",
+     "ranks": {
+      "keyword": 3,
+      "hybrid": 9
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.15010",
+     "title": "Calibrate, Don't Retrain: Decomposing the Value of Annotator Disagreement in Cyberbullying Severity",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.37730",
+     "title": "Disagreeing for All the Wrong Reasons",
+     "ranks": {
+      "vector": 4,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.02721",
+     "title": "IssueLighter: An Issue Type-Aware LLM Agent for Issue Report Validity Assessment",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.23570",
+     "title": "Safe to Omit, Worth Omitting? Keeping the Answer and Cutting Latency When an LLM Agent Skips Another's Message",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.17753",
+     "title": "Superfluid: Local AI Server for Distributed LLM Inference",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.22245",
+     "title": "Multi-Agent Memory Inconsistency: Where Factual Conflicts Disappear in LLM Agents",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.06846",
+     "title": "Navigating Disagreement Among Criteria for Evaluating Explanation Faithfulness",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.10329",
+     "title": "SIRIS: Can LLMs Tell When Simulation Errors Matter in AI-Driven Systems Research",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.25752",
+     "title": "Which Answers Agree? Evaluating Self-Consistency from Incomplete Logs",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.38215",
+     "title": "Disparity Laundering: Consensus Without Fairness in Clinical Multi-Agent Systems",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31722",
+     "title": "Autoregressive Multimodal Anomaly Detection with Large Language Models for Microservice Systems",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.32060",
+     "title": "Understanding Communication Failures in Multi-Agent LLM Systems",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.06022",
+     "title": "Who Pays for the Knowledge Models Copy? Model Collapse as Lossy Transmission and Rogers' Paradox",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.21545",
+     "title": "Right Reason, Wrong Advice: Evaluating Recourse in LLM Explanations of Denied Requests",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.04805",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ],
+   "also_in": [
+    "paraphrase"
+   ]
+  },
+  {
+   "kind": "para_easy",
+   "query": "why prediction intervals lose their guarantee when people react to the predictions",
+   "param": {
+    "q": "why prediction intervals lose their guarantee when people react to the predictions"
+   },
+   "expect": [
+    "2611.05277"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2610.23917",
+     "title": "Announced Breaks Separate Conformal Reliability from Frequency Calibration",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.06158",
+     "title": "Selective Prediction Intervals: Jointly Learning to Predict, Bound, and Abstain",
+     "ranks": {
+      "vector": 10,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.36063",
+     "title": "pyconformal: Exact and Fast Conformal Prediction for Tabular Data and Time Series",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.00419",
+     "title": "Parameter-Free and Group Conditional Online Conformal Prediction",
+     "ranks": {
+      "keyword": 2,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2607.09800",
+     "title": "Predicting Lost Updates Is Not Enough to Choose a Rounding Policy",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.37361",
+     "title": "Online Interval Selection with Binary Predictions: Optimal Consistency and a Continuous Robustness Tradeoff",
+     "ranks": {
+      "keyword": 4,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2602.24207",
+     "title": "The Stability of Online Algorithms in Performative Prediction",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 9
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.22391",
+     "title": "Conformalized Super Learner",
+     "ranks": {
+      "keyword": 3,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.10891",
+     "title": "Approximate Recall, Approximate Forecasts: Recall as a Diagnostic for LLM Forecasting Errors",
+     "ranks": {
+      "vector": 4,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.02815",
+     "title": "Predictive Safety Guardrails Do Not Always Make LLM Agents Safer",
+     "ranks": {
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.21542",
+     "title": "The cost of enforcing long-run coverage: a phase transition in online conformal prediction",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02436",
+     "title": "When Budget Forcing Fails: Forced \"Wait\" Extensions Add Little Beyond the Token Cap and Run-to-Run Noise",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.36126",
+     "title": "ConformalMOS: Uncertainty-Aware MOS Prediction with Conformal Intervals and Ordinal Modeling",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.28971",
+     "title": "When Wrong Answers Remain Unsettled: Failure Dynamics in Recurrent Reasoners",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2507.14760",
+     "title": "QUTCC: Quantile Uncertainty Training and Conformal Calibration for Imaging Inverse Problems",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.03387",
+     "title": "What Bayesian Updating Presupposes: Hume's Representational Conditions and Causal Learning",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2512.14221",
+     "title": "Mask-Conditional Conformal Prediction: Valid Uncertainty For All Missing Data Mechanisms",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.12332",
+     "title": "Do Machine Learning Models Predict?",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.31333",
+     "title": "Fusion Gains Depend on the Implementation and the Calibration Target: An 18-Task Study of Prediction Intervals with a Single-Source Fallback",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.36231",
+     "title": "Unpredictable But Expected: Informativity Effects in Large Language Models",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.04256",
+     "title": "OmniST: Topology-Invariant Spatiotemporal Forecasting with Guaranteed-Coverage Uncertainty at Unseen Sensor Locations",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.05277",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ]
+  },
+  {
+   "kind": "para_med",
+   "query": "uncertainty intervals become invalid once the model's output feeds back into the world",
+   "param": {
+    "q": "uncertainty intervals become invalid once the model's output feeds back into the world"
+   },
+   "expect": [
+    "2611.05277"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2604.10495",
+     "title": "Why Don't You Know? Evaluating the Impact of Uncertainty Sources on Uncertainty Quantification in LLMs",
+     "ranks": {
+      "keyword": 2,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.05951",
+     "title": "HaM-World: Soft-Hamiltonian World Models with Selective Memory for Planning",
+     "ranks": {
+      "keyword": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.35226",
+     "title": "Counterfactual Debugging the World Model Transfer Gap",
+     "ranks": {
+      "vector": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.24778",
+     "title": "Counterfactual World Models: JEPAs That Reason About \"What If\"",
+     "ranks": {
+      "vector": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.29275",
+     "title": "DriveOddsBench: Are Driving Video World Models Aligned with Real-World Odds?",
+     "ranks": {
+      "vector": 8,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.23917",
+     "title": "Announced Breaks Separate Conformal Reliability from Frequency Calibration",
+     "ranks": {
+      "vector": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.15215",
+     "title": "$\\varepsilon$-WM: Error-Driven Dynamics Adaptation across Fast--Slow Timescales for World Modeling",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.34739",
+     "title": "Was the Model Given the Right Action? Auditing and Repairing Action Interfaces in Navigation World Models",
+     "ranks": {
+      "vector": 10,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.36126",
+     "title": "ConformalMOS: Uncertainty-Aware MOS Prediction with Conformal Intervals and Ordinal Modeling",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.03592",
+     "title": "Evaluating Uncertainty Calibration in Probabilistic Time Series Foundation Models",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.34830",
+     "title": "Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.06748",
+     "title": "EvoWorld: Towards Out-of-Sight World Evolution in Generative Video Models",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.38748",
+     "title": "Nothing to Disagree About: Ensemble Disagreement as an Uncertainty Estimate in Frozen-Feature World Models",
+     "ranks": {
+      "keyword": 8,
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.04729",
+     "title": "Human-Agent Forensics and Recovery of an Extreme-Scale Climate Dataset",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.11213",
+     "title": "AliO: Output Alignment Matters in Long-Term Time Series Forecasing",
+     "ranks": {
+      "keyword": 6,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.10882",
+     "title": "Guiding future global temperature distributions with simulations and observations",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.34848",
+     "title": "Put the World Back: Timestamps Matter in Time Series Reasoning",
+     "ranks": {
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.07867",
+     "title": "PlayGen2: Learning Real-Time Playable Worlds with Explicit 3D State",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.31064",
+     "title": "A Comparison of Uncertainty in AI and Dynamical Climate Ensembles",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.00711",
+     "title": "ReKAP: Residual Koopman Adaptation of Pretrained World Models",
+     "ranks": {
+      "keyword": 9,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.36068",
+     "title": "Rollback: Experience Backtracking in World Models for Policy Improvement",
+     "ranks": {
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.18807",
+     "title": "Recovered or Memorized? Investigating Dynamical Consistency and Faithfulness in World Model Latents",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.30955",
+     "title": "Learning Action Models with Conditional and Quantified Effects via Uncertainty-Guided Exploration",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.23620",
+     "title": "How Uncertain Is My Action? Self-Correcting Visual Planning with Frozen World Models",
+     "ranks": {
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.05277",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ]
+  },
+  {
+   "kind": "para_hard",
+   "query": "prediction bands stop keeping their promise once making a forecast changes the outcome it forecasts",
+   "param": {
+    "q": "prediction bands stop keeping their promise once making a forecast changes the outcome it forecasts"
+   },
+   "expect": [
+    "2611.05277"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2610.23917",
+     "title": "Announced Breaks Separate Conformal Reliability from Frequency Calibration",
+     "ranks": {
+      "vector": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.21946",
+     "title": "Conserved Verdicts, Drifting Commitments: Identifying Harmful Overthinking",
+     "ranks": {
+      "vector": 5,
+      "keyword": 1,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.10891",
+     "title": "Approximate Recall, Approximate Forecasts: Recall as a Diagnostic for LLM Forecasting Errors",
+     "ranks": {
+      "vector": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.13550",
+     "title": "Tabular Foundation Models in Financial Predictions",
+     "ranks": {
+      "keyword": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.22480",
+     "title": "RehearsalBench: Can AI Predict What Happens When You Change a Company?",
+     "ranks": {
+      "vector": 8,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.10325",
+     "title": "Update Slope Is Bounded by Prior Calibration: A Structural Bound and Its Contingent Empirical Signature",
+     "ranks": {
+      "vector": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.15102",
+     "title": "One Fabrication Is Enough: A Fake News Article Changes the Forecasts of LLM Forecasting Systems",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.25848",
+     "title": "Interpretable Prototype-Conditioned Adaptation for Weather Forecasting",
+     "ranks": {
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.00020",
+     "title": "Intervenable Concept Dynamics for Video Activity Forecasting",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.01098",
+     "title": "Mitigating Catastrophic Forgetting in Task-Free Federated Continual Forecasting via Two-Tier Replay under Concept Drift",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.01621",
+     "title": "FinForesight: A Diagnostic Backtesting Benchmark for Deep Research Systems in Financial Forecasting",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.38292",
+     "title": "Vendster: An Evaluation Arena to Investigate How Forecasting Tool Quality Affects LLM Agent Behaviors in Buyer-Vendor Negotiation",
+     "ranks": {
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.20180",
+     "title": "UrbanROI: Causal Modeling for Regional ROI Forecasting under POI Entry",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2609.28876",
+     "title": "Forecast-Dojo: Replayable Environments for Benchmarking and Training LLM Forecasting Agents",
+     "ranks": {
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.23045",
+     "title": "ForecastGym: A Live, Controlled, and Replayable Benchmark for Forecasting Agents",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.29653",
+     "title": "How Seasonal Reference Choice Changes the Apparent Gains of Chronos Models in Electricity Load Forecasting",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.22872",
+     "title": "Look Back, Correct Forward: Error Feedback Calibration for Time Series Forecasting",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.34797",
+     "title": "TimeWorld: Towards Action-Conditioned Multimodal World Models for Time Series Forecasting",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.07473",
+     "title": "Echoes of Error: Residual-Directional Local Rollout Consistency for Timeseries Forecasting",
+     "ranks": {
+      "vector": 10,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.20972",
+     "title": "FARCH: A Functional ARCH Model for Calibrated Prediction Bands",
+     "ranks": {
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.27286",
+     "title": "Belief-State Management Meets Rubric Rewards for Agentic Forecasting",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.08816",
+     "title": "The Cost of Long Memory: State, Context, and Stability Complexity in Sequence Models",
+     "ranks": {
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.02815",
+     "title": "Predictive Safety Guardrails Do Not Always Make LLM Agents Safer",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.37305",
+     "title": "Unmix Drift: Component-Wise Drift Representation for Online Time Series Forecasting under Delayed Feedback",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.15134",
+     "title": "Training Agents to Fail Predictably: Fine-Tuning for Forecastable Tail Risk",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.03244",
+     "title": "Forecasting How RLHF Responds to Reward-Model Edits Before Training",
+     "ranks": {
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.05277",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ],
+   "also_in": [
+    "paraphrase"
+   ]
+  },
+  {
+   "kind": "para_easy",
+   "query": "a survey of deep generative models applied to turbulent flow problems",
+   "param": {
+    "q": "a survey of deep generative models applied to turbulent flow problems"
+   },
+   "expect": [
+    "2610.35123"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2510.02982",
+     "title": "oRANS: Online optimisation of RANS machine learning models with embedded high-fidelity data generation",
+     "ranks": {
+      "vector": 6,
+      "keyword": 1,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.35123",
+     "title": "Generative AI in Turbulence: Foundations, Applications, Validations and Benchmarks",
+     "ranks": {
+      "vector": 1,
+      "keyword": 2,
+      "hybrid": 1
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2605.26358",
+     "title": "Deep Learning-based Algebraic Reynolds Stress Closures for RANS Simulations of Turbulent Flows",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.21125",
+     "title": "Noise-Space Reward Alignment for Few-Step Generative Models",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.01559",
+     "title": "Generative Modeling with Continuous Flows: Sample Complexity of Flow Matching",
+     "ranks": {
+      "vector": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.16275",
+     "title": "A Survey of Flow Matching in Reinforcement Learning",
+     "ranks": {
+      "keyword": 4,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.06912",
+     "title": "FlowReconBench: Accuracy, calibration and cost of learned and classical flow reconstruction from sparse sensors",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.19587",
+     "title": "Explicit Regularization for Flow Matching",
+     "ranks": {
+      "keyword": 9,
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.39641",
+     "title": "Rebuilding a Field's Open-Problem Catalog from the Literature: A Two-Layer Knowledge Graph, and Why Status Must Stay Proposed",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.15447",
+     "title": "Escaping the Curse of Dimensionality in One-Step Flow-Based Generative Models",
+     "ranks": {
+      "vector": 5,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.03658",
+     "title": "Adaptive Quantization in Generative Flow Networks for Probabilistic Sequential Prediction",
+     "ranks": {
+      "keyword": 7,
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2208.11782",
+     "title": "Maximum Likelihood on the Joint (Data, Condition) Distribution for Solving Ill-Posed Problems with Conditional Flow Models",
+     "ranks": {
+      "keyword": 6,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.39235",
+     "title": "JetFUEL: A physics-informed recipe for particle cloud generation with flow matching",
+     "ranks": {
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.32601",
+     "title": "Let's Do Turbulence Right: In Space and Time!",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.29920",
+     "title": "Midpoint Generative Models",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.08788",
+     "title": "Not All Latents Are Equal: Importance-Weighted Latent Graph Generation",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.01950",
+     "title": "Physics informed Noise Priors for Conditional Generation of Turbulent Flow Fields",
+     "ranks": {
+      "hybrid": 8
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.36751",
+     "title": "Generative Refinement Learning for Temporal Interpolation in Scientific Machine Learning",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.23874",
+     "title": "Deep Learning of Solver-Aware Turbulence Closures from Nudged LES Dynamics",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.42018",
+     "title": "Asynchronous Flow Map Language Models",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_med",
+   "query": "using learned generators to offer several plausible answers where fluid measurements are incomplete or under-resolved",
+   "param": {
+    "q": "using learned generators to offer several plausible answers where fluid measurements are incomplete or under-resolved"
+   },
+   "expect": [
+    "2610.35123"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2610.34709",
+     "title": "Sparse Reconstruction by Direct Measurement-to-Field Generation in Function Space",
+     "ranks": {
+      "vector": 7,
+      "keyword": 6,
+      "hybrid": 1
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.38709",
+     "title": "Latent Decision Flow Rewards for Clinical Guideline Reasoning",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.01303",
+     "title": "Verified Numerics from Natural Language: Teaching a Small Language Model to Write Groundwater-Flow Solvers",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.35123",
+     "title": "Generative AI in Turbulence: Foundations, Applications, Validations and Benchmarks",
+     "ranks": {
+      "keyword": 3,
+      "hybrid": 2
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2610.36751",
+     "title": "Generative Refinement Learning for Temporal Interpolation in Scientific Machine Learning",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 8
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.00055",
+     "title": "Same Storm, Two Satellites: Measuring Acquisition Sensitivity in Learned Tropical Cyclone Intensity Estimates",
+     "ranks": {
+      "keyword": 2,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.42036",
+     "title": "Learning Clean Generative Processes from Noisy Measurements",
+     "ranks": {
+      "keyword": 8,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.06912",
+     "title": "FlowReconBench: Accuracy, calibration and cost of learned and classical flow reconstruction from sparse sensors",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 10
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.05435",
+     "title": "Active Learning for Conditional Generative Compressed Sensing",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2607.20321",
+     "title": "Label-Free Finite-Volume-Residual Training of Attention Graph Neural Networks for Coupled Thermo-Fluid Fields",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.09679",
+     "title": "Autonomous Particle Image Velocimetry Using Zero-Shot Sim-to-Real Reinforcement Learning",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2303.17707",
+     "title": "Stop Using Plausibility as the Criterion for Explainable AI",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.05577",
+     "title": "Readable Is Not Steerable: Pre-Registered Tests of Physical Structure in Learned Fluid Representations",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02743",
+     "title": "HELIOS: Generative Multi-modal Imputation Preserves Turbulent Instability Signatures in Fusion Plasmas",
+     "ranks": {
+      "hybrid": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.37110",
+     "title": "Does fluid pretraining help neural networks learn optical waveguide modes without solver labels?",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2607.24097",
+     "title": "MemChain: Learning Interpretable Memory Traces for Memory-Augmented LLM Agents",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2601.21706",
+     "title": "SmartMeterFM: Flow Matching for Smart Meter Data Generation, Imputation, and Super-Resolution Without Retraining",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.22678",
+     "title": "BERAG: Bayesian Ensemble Retrieval-Augmented Generation for Knowledge-based Visual Question Answering",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02131",
+     "title": "Random-Split Accuracy versus Real Generalization: A Reproducibility Study of Machine Learning Models for Entrained Fraction Prediction",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.38273",
+     "title": "NAGO: Noise-Aware Generative Operator via Flow Matching",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.35567",
+     "title": "GEM-x: Exploration-driven Materials Discovery using Gaussian Mixtures and Ensemble Learning",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_hard",
+   "query": "learned models that invent plausible detail where measurements of chaotic flows are missing",
+   "param": {
+    "q": "learned models that invent plausible detail where measurements of chaotic flows are missing"
+   },
+   "expect": [
+    "2610.35123"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2603.12635",
+     "title": "Adaptive Diffusion Posterior Sampling for Data and Model Fusion of Complex Nonlinear Dynamical Systems",
+     "ranks": {
+      "hybrid": 1
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31504",
+     "title": "Structure-preserving reduced-order models of thin panels in supersonic and hypersonic flow",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.34471",
+     "title": "Extrapolating learned dynamics across bifurcations based on generalized synchronization",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.06912",
+     "title": "FlowReconBench: Accuracy, calibration and cost of learned and classical flow reconstruction from sparse sensors",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.19676",
+     "title": "Score-Based Stochastic Closure Modeling via Offline Indirect Learning and Online Data Assimilation",
+     "ranks": {
+      "keyword": 5,
+      "hybrid": 2
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.19822",
+     "title": "The Flip Test: Video World Models Fail to Learn the World State",
+     "ranks": {
+      "keyword": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2602.09581",
+     "title": "Mitigating the Likelihood Paradox in Flow-based OOD Detection: An Entropic Perspective",
+     "ranks": {
+      "vector": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.36751",
+     "title": "Generative Refinement Learning for Temporal Interpolation in Scientific Machine Learning",
+     "ranks": {
+      "hybrid": 3
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.36987",
+     "title": "Object-Flow Machine Learning: Operation-Level Surrogate Modeling for Self-Driving Laboratories",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.12156",
+     "title": "The balance between feature learning and collapse in dynamical systems-based generative models",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.32818",
+     "title": "Data-driven Reduced-order Modeling of a Multistable Viscoelastic Flow",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02890",
+     "title": "Statistical priors and dynamical constraints in the backward reconstruction of decaying turbulence",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.16747",
+     "title": "Propagation of Chaos in Contextual Flow Maps",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.05892",
+     "title": "When Is One Query per Template Enough? Adapting Learned Cost Models to New Hardware",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.15447",
+     "title": "Escaping the Curse of Dimensionality in One-Step Flow-Based Generative Models",
+     "ranks": {
+      "vector": 6,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.13260",
+     "title": "Extracting Governing Equations from Latent Dynamics via Multi-View Contrastive Learning",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.35464",
+     "title": "EvoBench: An Evolving, Diagnostic Benchmark Framework for Environmental Modeling",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.01559",
+     "title": "Generative Modeling with Continuous Flows: Sample Complexity of Flow Matching",
+     "ranks": {
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2410.22009",
+     "title": "On uniqueness in structured model learning",
+     "ranks": {
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.26221",
+     "title": "Sightline: Calibrated Data-Flow Summaries for LLM-Integrated Applications",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.33872",
+     "title": "Normalizing Flows are Capable World Models",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.05577",
+     "title": "Readable Is Not Steerable: Pre-Registered Tests of Physical Structure in Learned Fluid Representations",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.21393",
+     "title": "Train After You Measure: a Pre-Registered Learning Curve for Fine-Tuning Typed Decision Models on One User's Labels",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.31547",
+     "title": "The Dynamic-Probabilistic Consistency Gap in Chaotic Surrogate Modeling",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.40298",
+     "title": "On the Automatic Discovery of Optimal Hybrid First Principles - Machine Learning Model Architecture",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.35123",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ],
+   "also_in": [
+    "paraphrase"
+   ]
+  },
+  {
+   "kind": "para_easy",
+   "query": "a review of methods for analysing long-term wearable sensor data in health research",
+   "param": {
+    "q": "a review of methods for analysing long-term wearable sensor data in health research"
+   },
+   "expect": [
+    "2407.21665"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2407.21665",
+     "title": "A State-of-the-Art Review of Computational Models for Analyzing Longitudinal Wearable Sensor Data in Healthcare",
+     "ranks": {
+      "vector": 1,
+      "keyword": 1,
+      "hybrid": 1
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2607.16235",
+     "title": "OpenMHC: Accelerating the Science of Wearable Foundation Models",
+     "ranks": {
+      "vector": 3,
+      "keyword": 2,
+      "hybrid": 2
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.19027",
+     "title": "HeteroWear: Sensor-Aware Self-Supervised Learning for Heterogeneous Wearable Activity Recognition",
+     "ranks": {
+      "vector": 2
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.30956",
+     "title": "Leveraging Fast Healthcare Interoperability Resources (FHIR) for the Exchange of Wearable Inertial Sensor Data: Design and Development Study",
+     "ranks": {
+      "vector": 5,
+      "keyword": 3,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.29483",
+     "title": "VitalAgent: A Tool-Augmented Agent for Reactive and Proactive Physiological Monitoring over Wearable Health Data",
+     "ranks": {
+      "keyword": 4,
+      "hybrid": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.08568",
+     "title": "Personalized health coaching via coachable health age and counterfactual wearable trajectories",
+     "ranks": {
+      "vector": 7,
+      "keyword": 7,
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.04820",
+     "title": "MARPA: A Multi-Agent Large Language Model Framework Grounding Personalised Physical Activity Recommendations in Temporal Wearable Data",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.41099",
+     "title": "Switchback: A Long-Horizon Agent System for Ultrarunning Training",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2406.19195",
+     "title": "Estimating Long-term Heterogeneous Dose-response Curve: Generalization Bound Leveraging Optimal Transport Weights",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.02946",
+     "title": "Sedentary Behavior Classification for Wearable Sensors with a CNN-BiLSTM Model",
+     "ranks": {
+      "vector": 6,
+      "hybrid": 6
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.22248",
+     "title": "OAK-Mind: Zero-Training Mental Health Change Inference from Passive Sensing via Knowledge-Grounded Multi-Agent LLMs",
+     "ranks": {
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.00913",
+     "title": "Missingness-Conditioned Spatio-Temporal Fusion for Human Activity Recognition from Low-Quality Wearable Sensor Data",
+     "ranks": {
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.18837",
+     "title": "VCR: Learning Valid Contextual Representation for Incomplete Wearable Signals",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.36019",
+     "title": "Causal DAG-Guided Reinforcement Learning for Long-Term Physical Activity Maintenance: Using Prior Data to Inform Future Deployment",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.32438",
+     "title": "Data Quality Audit and Bivariate Temperature-Humidity Analysis of a Long-Term LoRaWAN Network: Anomaly Detection, PCA, Clustering and Machine Learning",
+     "ranks": {
+      "keyword": 9,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.38021",
+     "title": "Detecting Brain Cancer Progression Through Signatures of Wearable Accelerometry Data",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.35839",
+     "title": "A low-cost LLM method to extract lifespan curves from published articles",
+     "ranks": {
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2603.16878",
+     "title": "A Foundation Model for Electrodermal Activity Data",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.10390",
+     "title": "A Computational Map of the Disaster Mental Health Research Landscape",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_med",
+   "query": "how researchers model months of continuous readings from body-worn devices to study behaviour and physiology",
+   "param": {
+    "q": "how researchers model months of continuous readings from body-worn devices to study behaviour and physiology"
+   },
+   "expect": [
+    "2407.21665"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2407.21665",
+     "title": "A State-of-the-Art Review of Computational Models for Analyzing Longitudinal Wearable Sensor Data in Healthcare",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 5
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2611.14093",
+     "title": "BODYinTRANSIT-Lab: A Multimodal Dataset for Investigating Sensory-Driven Transformations in Body Perception and Affective Experiences",
+     "ranks": {
+      "keyword": 2,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.21449",
+     "title": "Replicating and Extending Weight-Space Programming: Frontier LLMs Compile Programs into Weights and Read Input Layers",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2609.11431",
+     "title": "LLMs as Post-hoc Auditors of Physiological Plausibility in Symbolic Regression: A Clinician-Evaluated Case Study",
+     "ranks": {
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.04820",
+     "title": "MARPA: A Multi-Agent Large Language Model Framework Grounding Personalised Physical Activity Recommendations in Temporal Wearable Data",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.40370",
+     "title": "The Athlete as a Scientist of One: Agentic Bayesian Experimental Design for Individualized Physiology from Consumer Wearables",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.18699",
+     "title": "Where Does an On-Device Prescription Reader Lose Medications? A Frozen-Replay Study, from a 270M Language Model to a 2B Vision-Language Model",
+     "ranks": {
+      "keyword": 3,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.01226",
+     "title": "Foundation models for predicting human responses: When are they useful, and how do they compare with conventional models?",
+     "ranks": {
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.33788",
+     "title": "Unlocking the Specialization Capability of PPG Foundation Models for Wearable Signals through Structured Pruning and Adaptive Fine-Tuning",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.08568",
+     "title": "Personalized health coaching via coachable health age and counterfactual wearable trajectories",
+     "ranks": {
+      "vector": 4,
+      "hybrid": 10
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.38866",
+     "title": "Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2406.18505",
+     "title": "Mental Modelling of Reinforcement Learning Agents by Language Models",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02827",
+     "title": "Cross-Activity Transfer Learning for Wearable Heart Rate Forecasting During Loaded Marching",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2607.16235",
+     "title": "OpenMHC: Accelerating the Science of Wearable Foundation Models",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.26423",
+     "title": "Seer: Guiding Small Deep-Research Agents with Shared Decision Models",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.11154",
+     "title": "Environmental Footprint of GenAI Research: Insights from the Moshi Foundation Model",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.02946",
+     "title": "Sedentary Behavior Classification for Wearable Sensors with a CNN-BiLSTM Model",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.14849",
+     "title": "Generalize Then Personalize: Wearable-Based Heart Rate Forecasting Under Scarce Ruck-March Data",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.40221",
+     "title": "PedsFM: Learning Pediatric Trajectories at Native Physiological Resolution with a Hybrid Discrete-Continuous Architecture",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2510.01712",
+     "title": "ActiNet: An Open-Source Tool for Activity Intensity Classification of Wrist-Worn Accelerometry Using Self-Supervised Deep Learning",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2607.07128",
+     "title": "Distributed Sparse Interventions in Language Models",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2603.16878",
+     "title": "A Foundation Model for Electrodermal Activity Data",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.22186",
+     "title": "Is 4-Bit Quantization More Than Noise to a Chat Model's Safety Behaviour? Attributing Behavioural Shifts with Matched Perturbations",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_hard",
+   "query": "survey of methods for analysing months of data from wrist-worn health trackers",
+   "param": {
+    "q": "survey of methods for analysing months of data from wrist-worn health trackers"
+   },
+   "expect": [
+    "2407.21665"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2407.21665",
+     "title": "A State-of-the-Art Review of Computational Models for Analyzing Longitudinal Wearable Sensor Data in Healthcare",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 5
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2510.01712",
+     "title": "ActiNet: An Open-Source Tool for Activity Intensity Classification of Wrist-Worn Accelerometry Using Self-Supervised Deep Learning",
+     "ranks": {
+      "vector": 2,
+      "keyword": 2,
+      "hybrid": 1
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.38021",
+     "title": "Detecting Brain Cancer Progression Through Signatures of Wearable Accelerometry Data",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 4
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.02946",
+     "title": "Sedentary Behavior Classification for Wearable Sensors with a CNN-BiLSTM Model",
+     "ranks": {
+      "vector": 4,
+      "keyword": 3,
+      "hybrid": 2
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.09067",
+     "title": "WearableBridge: Task-Guided Latent Transport for Free-Living Activity Recognition",
+     "ranks": {
+      "vector": 6,
+      "keyword": 5,
+      "hybrid": 3
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.30956",
+     "title": "Leveraging Fast Healthcare Interoperability Resources (FHIR) for the Exchange of Wearable Inertial Sensor Data: Design and Development Study",
+     "ranks": {
+      "vector": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.08963",
+     "title": "Survey-aware Machine Learning: A Guideline for Valid Population Health Inference based on Scoping Review",
+     "ranks": {
+      "keyword": 4,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.04820",
+     "title": "MARPA: A Multi-Agent Large Language Model Framework Grounding Personalised Physical Activity Recommendations in Temporal Wearable Data",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2511.01680",
+     "title": "Interpretable Discovery from Unstructured Data: A High-Dimensional Approach",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2607.16235",
+     "title": "OpenMHC: Accelerating the Science of Wearable Foundation Models",
+     "ranks": {
+      "vector": 8,
+      "hybrid": 6
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2603.24626",
+     "title": "One Method Does Not Fit All: A Large-Scale Benchmark of Imputation Methods for Single-Cell RNA Sequencing Data",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.22248",
+     "title": "OAK-Mind: Zero-Training Mental Health Change Inference from Passive Sensing via Knowledge-Grounded Multi-Agent LLMs",
+     "ranks": {
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02810",
+     "title": "Track-It: An Open-Source Toolkit for Synchronized Multimodal Data Collection, Annotation, and Face Anonymization",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.08568",
+     "title": "Personalized health coaching via coachable health age and counterfactual wearable trajectories",
+     "ranks": {
+      "vector": 9,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.27313",
+     "title": "A Framework for AI-Ready Data in Earth and Environmental Science",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2507.11590",
+     "title": "Synthetic Tabular Data Generation: A Comparative Survey for Modern Techniques",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.24662",
+     "title": "From Prediction to Action: Population Health World Model for Digital Medicine",
+     "ranks": {
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.30688",
+     "title": "An Agent Architecture with Tools and Memory for Selective Correction of Wrist PPG Heart Rate Estimates",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.07160",
+     "title": "A Survey of Nonlinear Filtering Methods for Data Assimilation and Recent Advances in Generative AI-Enabled Score Filters",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ],
+   "also_in": [
+    "paraphrase"
+   ]
+  },
+  {
+   "kind": "para_easy",
+   "query": "what happens when a language model rewrites its own system prompt repeatedly",
+   "param": {
+    "q": "what happens when a language model rewrites its own system prompt repeatedly"
+   },
+   "expect": [
+    "2611.01304"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2611.01304",
+     "title": "When LLMs Modify Themselves: Convergence, Values, and Stopping in Iterative Self-Improvement",
+     "ranks": {
+      "vector": 1,
+      "keyword": 1,
+      "hybrid": 1
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2611.21885",
+     "title": "Language Models Can Rewrite Their Own Weights",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 2
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.24032",
+     "title": "Test-Time Symmetrization: Scaling Laws for Model-Agnostic Learning under Structure",
+     "ranks": {
+      "keyword": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.27404",
+     "title": "Degradation of Language Models under Controlled Load: Synchronization, Rule Execution and Misfires on the Background",
+     "ranks": {
+      "vector": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.11074",
+     "title": "System Prompts Affect Response Bias More Than Discriminability in LLM Safety",
+     "ranks": {
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.34278",
+     "title": "Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2607.08837",
+     "title": "Prompt Driven Exploration: Language as an Exploration Space for VLA Reinforcement Learning",
+     "ranks": {
+      "keyword": 4,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.21956",
+     "title": "Eight in Ten LLMs Leak System-Prompt Secrets: Nevan, an Agentic Capture-the-Flag Study",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.23353",
+     "title": "Idempotency Is Not Recovery: A Fault-Injection Study of Language-Model Agent Tool Actions",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2404.08164",
+     "title": "Budgeted Prompt-Set Expansion and Refinement for Language Models via Simulation Optimization",
+     "ranks": {
+      "vector": 7,
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.06898",
+     "title": "Self-Programmed Execution for Language-Model Agents",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.38726",
+     "title": "The Quine Test: How Much of a Model's Self Survives Its Own Description?",
+     "ranks": {
+      "keyword": 5,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.02038",
+     "title": "What Single-Prompt Accuracy Misses: A Multi-Variant Reliability Audit of Language Models",
+     "ranks": {
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.06274",
+     "title": "When the Agent Edits Its Own Limits: Evaluating a Write-Time Floor Against Prompt Prohibitions",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.23832",
+     "title": "A System 1 Decision Model for Medical Multiple-Choice Questions Built on Frozen Language Models",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.15989",
+     "title": "What Roles Do System Prompts Really Assign? Validating and Steering Occupational Role Vectors in LLMs",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.10502",
+     "title": "From Faulty Memories to Corrected Actions: Dependency-Guided Rollback Repair for Memory-Augmented Agents",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.05070",
+     "title": "System Prompt Extraction against Vision-Language Models",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.08942",
+     "title": "Prompt Privilege in Large Language Models: Measuring and Mitigating Barriers to Equitable AI Access",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.11581",
+     "title": "Same Error, Different Recovery: How Delivery Changes LLM Agent Behavior",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.37347",
+     "title": "How many prompts, models, and runs? A generalizability theory tutorial for large language model ratings of L2 pragmatic appropriateness",
+     "ranks": {
+      "keyword": 10,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.00748",
+     "title": "Inherited or Learned? Backdoor Selectivity in Distilled Language Models",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.21983",
+     "title": "Large Language Models as Nonlinear Dynamical Systems: The Three Clocks of Depth, Training, and Generation",
+     "ranks": {
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_med",
+   "query": "an empirical study of models editing their own instructions over many rounds and where that process settles",
+   "param": {
+    "q": "an empirical study of models editing their own instructions over many rounds and where that process settles"
+   },
+   "expect": [
+    "2611.01304"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2603.16967",
+     "title": "Improve Multi-Instruction Image Editing with Multimodal Structured Reasoning Runtime Control (MSRAMIE: Multimodal Structured Reasoning Agent for Multi-instruction Image Editing)",
+     "ranks": {
+      "keyword": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.33314",
+     "title": "Building a Unified Inline Code Editing Model for GitHub Copilot",
+     "ranks": {
+      "vector": 6,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.03914",
+     "title": "\"I Know Better Than You\" : Evaluating Silent Instruction Overrides Across 15 Frontier and Open-Source Language Models in Enterprise Workflows",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.32635",
+     "title": "EditJev: System One Routing for Image Editing Models",
+     "ranks": {
+      "keyword": 3,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.01304",
+     "title": "When LLMs Modify Themselves: Convergence, Values, and Stopping in Iterative Self-Improvement",
+     "ranks": {
+      "vector": 2
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2611.17395",
+     "title": "Can LLMs Write Backdoors? An Empirical Security Study of Weight-Space Programming",
+     "ranks": {
+      "keyword": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.22307",
+     "title": "Learning to Edit IFC Building Models: Verifiable Checkers as the Training Signal for Dependency-Aware Editing Agents",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2607.25130",
+     "title": "How Do Developers Edit AI-Generated Code, and How Well Do LLMs Infer Their Edits? Insights from 53.6K Developer Edits",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.08647",
+     "title": "IWIBench: Evaluating Gradient-Free Model Driven Intra-weight Injection",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.32225",
+     "title": "Joint Classification and Generation on Tabular Data: an Empirical Study",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2512.12063",
+     "title": "Instruction-Tuning Open-Weight Language Models for BPMN Model Generation",
+     "ranks": {
+      "keyword": 5,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.10450",
+     "title": "The Truth Beneath the Tokens: Prompt-Space Recovery of Knowledge Edits in Language Models",
+     "ranks": {
+      "vector": 5,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.29513",
+     "title": "Recursive Self-Editing: LLMs Program Their Own Weight Edits for Self-Improvement",
+     "ranks": {
+      "hybrid": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2609.26015",
+     "title": "SemantiScene-Edit: Expert-Synthesized Supervision and Dual-Path Source Conditioning for Instruction-Based Video Editing",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2609.30456",
+     "title": "Spectral Feedback for Test-Time Alignment of Protein Diffusion Models",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.36095",
+     "title": "Instruction Capacity: Behavior and Degradation of Language Models under Controlled Load",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.03040",
+     "title": "VERS: Steering Reasoning Models by Editing Their Activation Explanations",
+     "ranks": {
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2602.00122",
+     "title": "VDE Bench: Evaluating The Capability of Image Editing Models to Modify Visual Documents",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.37690",
+     "title": "Cassette-Editor: Shared Timeline Semantics for Human and Agent Editing",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.02673",
+     "title": "dots.tts.edit: Precisely Controlled Speech Editing with a Continuous Autoregressive Model",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.06167",
+     "title": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.38231",
+     "title": "3DCodeEdit: Benchmarking Instruction-Guided 3D Program Editing",
+     "ranks": {
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.31590",
+     "title": "GoldiBench: Right Tools, Wrong Amount -- Benchmarking Agents on Effect Judgement in Professional Editing",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.34875",
+     "title": "How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_hard",
+   "query": "what a chatbot does to itself when allowed to rewrite its own instructions over and over",
+   "param": {
+    "q": "what a chatbot does to itself when allowed to rewrite its own instructions over and over"
+   },
+   "expect": [
+    "2611.01304"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2611.07640",
+     "title": "Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks",
+     "ranks": {
+      "keyword": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.32195",
+     "title": "When Answering Is Administering: Permission Replies That Rewrite Coding-Agent Policy",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.05667",
+     "title": "A Legion of Unruly Robots! A Honeypot Audit of Generative AI Chatbot Services' Compliance with robots.txt",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.11095",
+     "title": "Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding",
+     "ranks": {
+      "vector": 8,
+      "keyword": 8,
+      "hybrid": 2
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.04225",
+     "title": "IntentGEO: Intent-aware Generative Engine Optimization for Recommendation",
+     "ranks": {
+      "keyword": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.21885",
+     "title": "Language Models Can Rewrite Their Own Weights",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.30111",
+     "title": "RoboThink: Let the Agent Think, Let the Policy Act",
+     "ranks": {
+      "vector": 9,
+      "keyword": 10,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.36007",
+     "title": "Avatar-Based Conversational AI Assistants in Engineering Education: Towards Process Automation in Chemical Engineering",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31438",
+     "title": "DIAL: Steerable Language Models with Distilled Instruction-Adherence Levels",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.34938",
+     "title": "How Do Coding-Agent Harnesses Self-Evolve? An Empirical Study of Retrospective Adaptation",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2309.03876",
+     "title": "OpinionGPT: Modelling Explicit Biases in Instruction-Tuned LLMs",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.06274",
+     "title": "When the Agent Edits Its Own Limits: Evaluating a Write-Time Floor Against Prompt Prohibitions",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.17958",
+     "title": "Reasoning Models Confabulate to Defend Injected Beliefs About Their Own Requests",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.18743",
+     "title": "Recognizing Events Is Not Enough: Why Streaming VLMs Struggle in Compositional Instruction Triggering",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.40691",
+     "title": "When Instructions Change: Lifecycle-Aware State Tracking for Multi-turn Instruction Following",
+     "ranks": {
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2602.02060",
+     "title": "FiLoRA: Focus-and-Ignore LoRA for Controllable Feature Reliance",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.11894",
+     "title": "Distilling Instructions into Weights: Closed-Form Edits Fix a Robot Policy's Misreading",
+     "ranks": {
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02795",
+     "title": "ReAgent: Closed-Loop Self-Healing for Open-Weight Tool-Calling Agents, from Structural Hallucinations to Decision Errors",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.41609",
+     "title": "VLA Policies Do Not Know When Not to Act: Unintended Task Execution and Start Suppression",
+     "ranks": {
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31712",
+     "title": "Reuse, Rewrite, or Reject: Evidence-Constrained Trace Reuse for Repeated Mobile GUI Control",
+     "ranks": {
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.03319",
+     "title": "TrafficInstruct: A Multi-Task Network Traffic Dataset and Benchmark for Instruction Tuning",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.09802",
+     "title": "When Instruction Files Go Stale: Documentation Debt and Hidden Cost in Coding Agents",
+     "ranks": {
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.31573",
+     "title": "The Paradox of Agency-Preserving AI: Negotiating Learner Agency in Layered Human-AI Interactions",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.01304",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ],
+   "also_in": [
+    "paraphrase"
+   ]
+  },
+  {
+   "kind": "para_easy",
+   "query": "whether a small agent should learn from its teacher's demonstrations or its own experience",
+   "param": {
+    "q": "whether a small agent should learn from its teacher's demonstrations or its own experience"
+   },
+   "expect": [
+    "2610.31918"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2610.32802",
+     "title": "Frontier-OPD: Discovering the Edge of Agent Capability and Teaching Agents to Go Beyond",
+     "ranks": {
+      "keyword": 9,
+      "hybrid": 1
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.17167",
+     "title": "Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents",
+     "ranks": {
+      "vector": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.38690",
+     "title": "TeachRSI$^2$: Learning Structured Visual Relations for Multimodal Agent Self-Improvement",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2609.32303",
+     "title": "Train4Merge: RL or SFT---Which Yields Better Teachers for OPD-Based Model Merging?",
+     "ranks": {
+      "keyword": 2,
+      "hybrid": 8
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31918",
+     "title": "Beyond On-Policy vs. Off-Policy: At What Level Should LLM Agent Distillation Follow the Student?",
+     "ranks": {
+      "vector": 2
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2611.07130",
+     "title": "Teaching Agents the \"Principle\", Not the \"Reward\": Prescriptive Policy Learning",
+     "ranks": {
+      "keyword": 3,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.11559",
+     "title": "Multi-Turn Agent Self-Distillation with Compressed Hindsight",
+     "ranks": {
+      "vector": 3
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2607.04574",
+     "title": "A Few Teacher Steps Go a Long Way: Efficient SFT Data Collection for LLM Agents",
+     "ranks": {
+      "vector": 9,
+      "hybrid": 3
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.05709",
+     "title": "Agents, Think Only When it Helps",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.09472",
+     "title": "ENGRAM: From Agent Experience to Weights through Verified Consolidation",
+     "ranks": {
+      "keyword": 4,
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.35765",
+     "title": "Agent Learning from Single-Feedback Deployment Experience",
+     "ranks": {
+      "keyword": 7,
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.13144",
+     "title": "Teaching the Harness: Student-Aware Skill Transfer for LLM Agents",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.20019",
+     "title": "D'BEAST: Logged Bad Experiences as Explanation for Autonomous Driving Agents",
+     "ranks": {
+      "keyword": 5,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2602.15876",
+     "title": "Should There be a Teacher In-the-Loop? A Study of Generative AI-Personalized Tasks Middle School",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.15306",
+     "title": "LatentGym: A Testbed For Cross-Task Experiential Learning With Controllable Latent Structure",
+     "ranks": {
+      "keyword": 6,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.08318",
+     "title": "Learning the Task or Learning the Verifier? Rethinking Criteria Exposure in Embodied Self-Improvement",
+     "ranks": {
+      "vector": 8,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.16986",
+     "title": "Primer: An AI Framework for Instructor-Centered Educational Simulation Creation",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.10553",
+     "title": "Meta-Reinforcement Learning with Zero-Shot Reinforcement Learning",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.17129",
+     "title": "Paper-Faithful Federated Learning: Scientific Checks for Practitioner and Agent Development",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.25534",
+     "title": "How Feedback-Free Self-Evolution Reshapes Agent Skills: A Systematic Study",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_med",
+   "query": "which level of behaviour an agent should imitate: the mentor's trajectories or the student's own rollouts",
+   "param": {
+    "q": "which level of behaviour an agent should imitate: the mentor's trajectories or the student's own rollouts"
+   },
+   "expect": [
+    "2610.31918"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2606.16988",
+     "title": "Agent trajectories as programs: fingerprinting and programming coding-agent behavior",
+     "ranks": {
+      "vector": 1,
+      "keyword": 7,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.03133",
+     "title": "Meet Students Where They Are: Student-Prefix Teacher Adaptation for On-Policy Distillation",
+     "ranks": {
+      "keyword": 1
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31918",
+     "title": "Beyond On-Policy vs. Off-Policy: At What Level Should LLM Agent Distillation Follow the Student?",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 3
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2610.32802",
+     "title": "Frontier-OPD: Discovering the Edge of Agent Capability and Teaching Agents to Go Beyond",
+     "ranks": {
+      "vector": 7,
+      "keyword": 9,
+      "hybrid": 2
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.37849",
+     "title": "Apprentice: Teaching Visual Game Agents to Play with Programmatic Experts as Demonstrators and Step-Level Judges",
+     "ranks": {
+      "keyword": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.15912",
+     "title": "On-Policy Distillation with Curriculum Turn-level Guidance for Multi-turn Agents",
+     "ranks": {
+      "keyword": 3,
+      "hybrid": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.16409",
+     "title": "Experience-Handoff Reinforcement Learning for Recursive Self-Improvement",
+     "ranks": {
+      "vector": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.36477",
+     "title": "Proposing Better Rollouts for On-Policy Distillation",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.26510",
+     "title": "AutoMaster: Autonomous Post-Training by Making the Same Model a Better Teacher",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.34756",
+     "title": "Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents",
+     "ranks": {
+      "keyword": 4,
+      "hybrid": 6
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.10547",
+     "title": "Agent^2 RL-Bench: Can LLM Agents Engineer Agentic RL Post-Training?",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2607.19395",
+     "title": "From Trajectories to Prefixes: Reusing Teacher Trajectories via Replayed Prefixes and Online Continuation",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.02074",
+     "title": "SWE-Trail: History-Guided Trajectory Collection for Coding Agent Training",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.35765",
+     "title": "Agent Learning from Single-Feedback Deployment Experience",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.06543",
+     "title": "Using Experience Twice: Dynamic Process Rubrics for Privileged Token-Level Credit Assignment",
+     "ranks": {
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.08318",
+     "title": "Learning the Task or Learning the Verifier? Rethinking Criteria Exposure in Embodied Self-Improvement",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.38242",
+     "title": "LookAheadOPD: Progress-Guided On-Policy Distillation for Agentic Tasks",
+     "ranks": {
+      "hybrid": 8
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.05599",
+     "title": "Learning Along the Way: Student-State Supervision for Interactive Gigapixel Pathology Image Reasoning",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.12799",
+     "title": "Agentic-OPD: Recovering Forgotten Agent Capabilities via On-Policy Distillation for Agentic Tasks",
+     "ranks": {
+      "hybrid": 9
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.28618",
+     "title": "Distilling Visual Agents from Limited Interaction Experience",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2602.07796",
+     "title": "Thinking Is Not Telling: Information Disclosure in User-Service LLM Agents",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.01618",
+     "title": "Agents Are Systems, Not Models: Rethinking Agentic Evaluation",
+     "ranks": {
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.31573",
+     "title": "The Paradox of Agency-Preserving AI: Negotiating Learner Agency in Layered Human-AI Interactions",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_hard",
+   "query": "should a compact model learn from its mentor's successes or from its own mistakes",
+   "param": {
+    "q": "should a compact model learn from its mentor's successes or from its own mistakes"
+   },
+   "expect": [
+    "2610.31918"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2610.04002",
+     "title": "Do Language Models Need a Trainable Input Embedding Table? Fixed Minimal Token Codes at 1.7B-Class Scale",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31846",
+     "title": "Don't Forget What You Just Learned: Self-Directed Repair Turns Agent Mistakes Into Lasting Lessons",
+     "ranks": {
+      "vector": 6,
+      "keyword": 2,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.23716",
+     "title": "Learning through Discernment: when a small language model learns from user feedback on the job, and when it decays",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.11342",
+     "title": "Agent Self-Improvement with Frozen Weights: The Added Value and Limits of Failure Traces",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02380",
+     "title": "Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes",
+     "ranks": {
+      "vector": 3,
+      "keyword": 9,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.39685",
+     "title": "Parameter-Efficient Multi-Task Reinforcement Learning for Vision-Language-Action Models",
+     "ranks": {
+      "keyword": 3,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31842",
+     "title": "Scaling cross-situational word learning on children's naturalistic experiences",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.20922",
+     "title": "Experience Rot: Experienced Agents Fail Where Novices Succeed",
+     "ranks": {
+      "vector": 4,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.38676",
+     "title": "Success Rates Are Not Model Properties: Controlled Diagnostics for VLA Evaluation",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2609.39838",
+     "title": "Learning Steganography Is Easy, Learning Steganographic Reasoning Is Hard",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.01670",
+     "title": "Known by Construction: Calibrating Model-State Instruments Against Models Whose State Was Installed, Hidden, or Never Present",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.20179",
+     "title": "Cross-Model In-Context Neurofeedback Reveals (Limited) Activation Control in LLMs",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.37001",
+     "title": "Meta Models: Models that Model Learning",
+     "ranks": {
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31778",
+     "title": "Benchmarks Are Surprisingly Compaction-Friendly",
+     "ranks": {
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.08392",
+     "title": "Learning a patient world model for health system simulation in intensive care",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.33794",
+     "title": "Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-to-End Embodied Policies",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.25673",
+     "title": "CompAct-Bench: A Benchmark for Working-Context Compaction in Long-Horizon Agent Tasks",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.28158",
+     "title": "Measuring and Teaching Language Model Agents to Act on Delayed Consequences",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.04093",
+     "title": "Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2510.08564",
+     "title": "How to Teach Large Multimodal Models New Skills",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.18562",
+     "title": "Training Reasoning Models in Simulation to Natively Use Real Robots",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31918",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ],
+   "also_in": [
+    "paraphrase"
+   ]
+  },
+  {
+   "kind": "para_easy",
+   "query": "asking a model for several estimates at once does not consistently reduce its biases",
+   "param": {
+    "q": "asking a model for several estimates at once does not consistently reduce its biases"
+   },
+   "expect": [
+    "2611.00597"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2309.03876",
+     "title": "OpinionGPT: Modelling Explicit Biases in Instruction-Tuned LLMs",
+     "ranks": {
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.34488",
+     "title": "Models Verify Sufficiency, Not Validity: Usable Falsehoods Evade the Checks that Gaps Trigger",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.01484",
+     "title": "A Bayesian Approach to Reference Open-set Label Shift Estimation with Dynamic Adaptation",
+     "ranks": {
+      "keyword": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31678",
+     "title": "Validating the Comparison, Not Just the Scorer: Why Overall Accuracy Can Mislead in Interactive LLM Evaluation",
+     "ranks": {
+      "vector": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.00259",
+     "title": "Model Collapse Is Avoidable Even as Real Data Vanishes: A Sharp Criterion for Iterative Gaussian Estimation",
+     "ranks": {
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.33065",
+     "title": "Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges",
+     "ranks": {
+      "keyword": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2512.23184",
+     "title": "From Model Choice to Model Belief: An Efficient Use of LLM-Generated Data",
+     "ranks": {
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.29975",
+     "title": "Aligning Judge Models to Be Logically Consistent Multi-Rule Interpreters",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.29981",
+     "title": "Language models seek help despite guaranteed score losses in question answering",
+     "ranks": {
+      "vector": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.04598",
+     "title": "Estimating \"Realized\" Skewness using Convolutional Neural Network",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.15576",
+     "title": "Can Model Answer Probabilities Represent Survey Populations? Conditional Prediction and Joint Validity in Jev Survey Simulation",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.37108",
+     "title": "Anytime-Valid Model Evaluation with Selective Queries: Top-K Identification and Target Qualification",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2607.15277",
+     "title": "Partition, Prompt, Aggregate: Statistical Self-Consistency in Language Models",
+     "ranks": {
+      "hybrid": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.15953",
+     "title": "Small area learning",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.40372",
+     "title": "Suppressed or Absent? A Statistical Test for Language Model Unlearning",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.25930",
+     "title": "Controlling for Omitted Variable Bias in Deep Neural Networks",
+     "ranks": {
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.38015",
+     "title": "Measured or Real? When Model-Derived Measurements Can Be Corrected or Compared",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.12521",
+     "title": "Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2510.12857",
+     "title": "Adaptive Generation of Bias-Eliciting Questions for LLMs",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2607.18454",
+     "title": "Estimating Rare Events in Language Models with Proper Evaluation",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.35826",
+     "title": "Understanding Jev-Style System One Models: Does Structure Reduce Selection Bias?",
+     "ranks": {
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.07913",
+     "title": "Same Answer, Different Future: Dissociating Belief Content and Evidence Weight in Language Models",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.22537",
+     "title": "Testing World Models on Actions They Have Never Seen: Held-Out Plans, Forecast Accuracy and Price Rules in Retail",
+     "ranks": {
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.03974",
+     "title": "Bias Before Pixels: A Surrogate Framework for Auditing Demographic Bias in Text-to-Image Models",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.00597",
+     "title": "Multi-Estimate Elicitation Does Not Uniformly Debias Language Model Judgments",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2611.16315",
+     "title": "Shared Item-Level Error Limits the Aggregation of Small Language Models in Fermi Estimation",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02538",
+     "title": "Language models as blind estimators of real-world health data",
+     "ranks": {
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.01925",
+     "title": "ImplicitBBQ: Benchmarking Implicit Bias in Large Language Models through Characteristic Based Cues",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.14171",
+     "title": "BARS: Budget-Aware Sequential Sampling with Refusal for Majority Identification under Unknown Distributions",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_med",
+   "query": "whether collecting five guesses in a single response fixes anchoring, hindsight and base-rate errors",
+   "param": {
+    "q": "whether collecting five guesses in a single response fixes anchoring, hindsight and base-rate errors"
+   },
+   "expect": [
+    "2611.00597"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2508.16636",
+     "title": "Cognitive Decision Routing in Large Language Models: When to Think Fast, When to Think Slow",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2510.04302",
+     "title": "When Guessing is Rewarded: Rethinking Language Model Evaluation with Distributional Uncertainty Scoring",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2609.05423",
+     "title": "Characterising divergence between heuristic and language-model ratings of mobile user interface quality",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2511.05766",
+     "title": "Anchors in the Machine: Behavioral and Attributional Evidence of Anchoring Bias in LLMs",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 2
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.02384",
+     "title": "Nearest Is Not Safest: Fluid-Antenna Port Selection for Over-the-Air Backpropagation in Urban Multipath",
+     "ranks": {
+      "keyword": 2,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.35142",
+     "title": "CalibraRL: Confidence-Calibrated Reinforcement Learning for Mitigating Hallucinations in RAG",
+     "ranks": {
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.38906",
+     "title": "Decomposing and Detecting Shared Error Across Models",
+     "ranks": {
+      "keyword": 3,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.28185",
+     "title": "SAMA: Training-Free Consensus Ridge Tracking for Camera-Based Heart Rate on Five Public Datasets",
+     "ranks": {
+      "keyword": 4,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.29265",
+     "title": "On the Interplay between Backtracking and Latent Confidence Directions in Reasoning Models",
+     "ranks": {
+      "vector": 4,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.31228",
+     "title": "Language Models Steer on Injected Uncertainty Tokens, but Fail to Self-Monitor In Situ",
+     "ranks": {
+      "vector": 5,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02727",
+     "title": "A General Framework for Post-Hoc Predictive Distributions on Fixed Regression Models via Local Error Distributions",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.14375",
+     "title": "Wrong but Useful: Trajectory Value Beyond Answer Correctness in Multi-Agent Messages",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.13218",
+     "title": "Wrong the Same Way: Cross-Prompt Sharing Both Suppresses and Amplifies Reward Hacking in RLVR",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.35694",
+     "title": "Not One Belief: Answer Payloads, Persistence, and Dissociated Confidence Signals in Conversational Question Answering",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.19955",
+     "title": "Equal Dose, Different Coverage:Tracing Rate and Duration in Image Editing",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.16372",
+     "title": "No Convergence in Learned Eavesdropping-Detection Dynamics for BB84 Quantum Key Distribution",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.28971",
+     "title": "When Wrong Answers Remain Unsettled: Failure Dynamics in Recurrent Reasoners",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.12754",
+     "title": "LLMs Can Better Capture Human Judgments--With the Right Prompts",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.12125",
+     "title": "CARE-PO: Controllable Tool-Call Efficiency for LLM Agents",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.34190",
+     "title": "SOLO: Towards Sample-Faithful and Detectable LLM Watermarking under Repeated Sampling via Content-Anchored Single-Owner Contexts",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.04036",
+     "title": "Pessimistic Process Supervision for Medical Reasoning",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.00597",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ]
+  },
+  {
+   "kind": "para_hard",
+   "query": "asking a model for several guesses at once does not reliably cancel its biases",
+   "param": {
+    "q": "asking a model for several guesses at once does not reliably cancel its biases"
+   },
+   "expect": [
+    "2611.00597"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2309.03876",
+     "title": "OpinionGPT: Modelling Explicit Biases in Instruction-Tuned LLMs",
+     "ranks": {
+      "keyword": 7,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2510.12857",
+     "title": "Adaptive Generation of Bias-Eliciting Questions for LLMs",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.38120",
+     "title": "Seeing or Guessing? An Empirical Study of Spatial Bias in Vision-Language Models via Counterfactuals",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2507.16199",
+     "title": "LLM Abstention Can Be a Prompt Artifact, in Addition to Genuine Uncertainty",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.02485",
+     "title": "Failing to Falsify: Evaluating and Mitigating Confirmation Bias in Language Models",
+     "ranks": {
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.23042",
+     "title": "The Model as One Rater Among Several: Measuring Political Positions in Data-Sparse Regions with a Language-Model Panel",
+     "ranks": {
+      "keyword": 2,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.32012",
+     "title": "CoMet: Context and Multiplicity Decomposition for Multimodal Uncertainty Estimation",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.36915",
+     "title": "Do We Need an LLM to Know Why Sources Conflict? Decision Models for Knowledge-Conflict Typing in RAG",
+     "ranks": {
+      "keyword": 3,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.12521",
+     "title": "Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models",
+     "ranks": {
+      "keyword": 6,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2510.04302",
+     "title": "When Guessing is Rewarded: Rethinking Language Model Evaluation with Distributional Uncertainty Scoring",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.19544",
+     "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.09803",
+     "title": "Maya a1: Do the Options Read the Model, or Does Their Position? Order Sensitivity in a Non-Autoregressive Decision Model",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2609.33559",
+     "title": "Fine Until Fine-Tuned Further: Repeated Solutions Make a Reasoning Adapter Fragile",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.26645",
+     "title": "Reasoning-Aware Multicalibrated Reliability Predictors for Language Models",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.17900",
+     "title": "AmbiSteer: Selectively Eliciting Ambiguity-Aware Responses in Vision-Language Models",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.14171",
+     "title": "BARS: Budget-Aware Sequential Sampling with Refusal for Majority Identification under Unknown Distributions",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.00460",
+     "title": "From Small to Large: Assessing Medical Reasoning, Benchmark Contamination, and Model Size in Language Models",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.30096",
+     "title": "When \"A or B\" Is Less Likely than A: Coherent Probabilities for Vision Decision Models",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.25768",
+     "title": "Truncated Reasoning Under a Budget: Evaluating System-1 Models as Decision-Makers",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.37347",
+     "title": "How many prompts, models, and runs? A generalizability theory tutorial for large language model ratings of L2 pragmatic appropriateness",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.01925",
+     "title": "ImplicitBBQ: Benchmarking Implicit Bias in Large Language Models through Characteristic Based Cues",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.11201",
+     "title": "When Self-Consistency Hurts: The Hidden Cost of Majority Voting in Small Language Models",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.00597",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ],
+   "also_in": [
+    "paraphrase"
+   ]
+  },
+  {
+   "kind": "para_easy",
+   "query": "which information sources and team structures actually help a materials discovery campaign",
+   "param": {
+    "q": "which information sources and team structures actually help a materials discovery campaign"
+   },
+   "expect": [
+    "2611.02571"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2610.37571",
+     "title": "TeamGym: A Gym for Team Decision-Making by AI Agents with Distributed Information",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.02571",
+     "title": "Organizational Learning in Materials Discovery Campaigns: Which Databases, Calculations, and Agent Teams Pay Off",
+     "ranks": {
+      "vector": 1,
+      "keyword": 2,
+      "hybrid": 1
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2611.13055",
+     "title": "Beyond the Document: Compiled Context and Governed Agents for Any Work Product",
+     "ranks": {
+      "vector": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.30066",
+     "title": "Diagnostic Accuracy Is Not Deployment Value: Decision-Aligned Reliability Evaluation for Foundation MLIPs in Materials Discovery",
+     "ranks": {
+      "keyword": 4,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2508.20231",
+     "title": "When Graph Structure Provably Helps Classification: Non-Asymptotic Recovery Guarantees",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.12014",
+     "title": "Benchmarking language models and agents for scientific reasoning in evolving materials laboratories",
+     "ranks": {
+      "vector": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.25651",
+     "title": "MatVerse: A Foundation Model for Materials Science",
+     "ranks": {
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2602.07543",
+     "title": "MSP-LLM: A Structured Large Language Model Framework for Inorganic Material Synthesis Planning",
+     "ranks": {
+      "keyword": 7,
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.34203",
+     "title": "MatOS: An Agent Operating System for Materials Research",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.13699",
+     "title": "MIND: AI Co-Scientist for Material Research",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.00627",
+     "title": "Autonomous Analysis of Thermoelectric Materials Big Data by Multi-Agentic AI and Construction of a Knowledge Base and Specialized AI",
+     "ranks": {
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.29132",
+     "title": "DeepDOSReasoner: Physics-Grounded Reasoning for Density-of-States Prediction and Materials Discovery",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.20434",
+     "title": "An LLM agent for end-to-end computational materials discovery",
+     "ranks": {
+      "hybrid": 6
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.10600",
+     "title": "InfoOrgBench: Can Agents Turn Scattered Information into Coherent Hierarchies?",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.22050",
+     "title": "DSADiff: Data Structure-Aware Diffusion for Crystal Structure Prediction via Mitigating Complexity- and Imbalance-Induced Biases",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2607.03863",
+     "title": "Rethinking Scientific Discovery in the Agentic Era",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.34391",
+     "title": "A Domain-Aware Pipeline for Structured Extraction and Retrieval-Augmented Question Answering over arXiv Superconductivity Literature",
+     "ranks": {
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.12491",
+     "title": "Out-of-the-Box Tabular Foundation Models for Bayesian Optimization in Materials Discovery",
+     "ranks": {
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.33195",
+     "title": "Verified experience improves materials prediction with large language models",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.40041",
+     "title": "Attribute-Enriched Crystal Graph Learning for Optical-Spectrum Prediction and Photovoltaic Materials Discovery",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.06931",
+     "title": "Science Edge Evaluation: SEE the Missing Step Toward Real Scientific Discovery",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.11609",
+     "title": "Building heterogeneous multistep workflows in automated microscopy: reward design and knowledge transfer for autonomous structure property discovery",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.33318",
+     "title": "What Must LLM Agents Communicate? From Information Loss to Communication Failures",
+     "ranks": {
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.36134",
+     "title": "When Connectivity Misleads: Guiding Agentic Search with Contrastive Evidence Paths",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.24015",
+     "title": "NOTREKS: Marginal Independence in Score-based Structure Learning",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_med",
+   "query": "why a screening campaign can get worse as you add more databases and calculators",
+   "param": {
+    "q": "why a screening campaign can get worse as you add more databases and calculators"
+   },
+   "expect": [
+    "2611.02571"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2611.02571",
+     "title": "Organizational Learning in Materials Discovery Campaigns: Which Databases, Calculations, and Agent Teams Pay Off",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 8
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2611.19044",
+     "title": "Hard or Mislabeled? Failure Screens Enrich Vision Benchmarks for Label Errors",
+     "ranks": {
+      "vector": 10,
+      "keyword": 9,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.23216",
+     "title": "Higher-Scoring Coding Models Did Not Get More Work Done",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.03832",
+     "title": "El Agente Fármaco: A Scalable AI Scientist for Drug Discovery",
+     "ranks": {
+      "keyword": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.06372",
+     "title": "Give Up to Get More: Priors, Not Policies, Govern Test-Time Compute Allocation",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.05399",
+     "title": "What Do Code Judges Add Beyond Public Tests and Generator Priors?",
+     "ranks": {
+      "vector": 4,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.12705",
+     "title": "Multi-Agent Screening: What Agreement and Acceptance Cannot Tell You",
+     "ranks": {
+      "keyword": 4,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.14654",
+     "title": "Cleaning an Agent's History Hurts When the World Still Holds the Error",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.28968",
+     "title": "Who Gets Re-ranked When a Clinical Model Gains New Data?",
+     "ranks": {
+      "vector": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.07979",
+     "title": "The Limits of AI-Driven Allocation: Optimal Screening under Aleatoric Uncertainty",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.17714",
+     "title": "Screen Before You Interpret: A Portable Validity Screen for Benchmark-Based LLM Confidence Signals",
+     "ranks": {
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.14950",
+     "title": "Stress-Testing Sandbagging Detection Under Adaptive Attack",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.23342",
+     "title": "Confidence-Based Materials Data Quality Assessment via Domain Knowledge and Graph-Structured Learning",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.35151",
+     "title": "SoK: Timestamps Are Not a Time Model: Rethinking Temporal Reasoning in Host-Based Intrusion Detection",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.11658",
+     "title": "Measuring Generative AI Content in Political Campaigns: Evidence of Rising Adoption and Non-Disclosure",
+     "ranks": {
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.06081",
+     "title": "Can Registry Revision Histories Improve Point-in-Time Forecasts of Clinical Trial Progression?",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.20837",
+     "title": "Evidence Diet: When Graph Evidence Helps LLMs Rank Competing Candidates",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.35948",
+     "title": "MAP: Remapping Runtime Intent in Database-Backed Model Context Protocol (MCP) Servers",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.18315",
+     "title": "Experts Across Schemas: Agent-Guided Mixture-of-Relational-Experts for Cross-Database Generalization",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02436",
+     "title": "When Budget Forcing Fails: Forced \"Wait\" Extensions Add Little Beyond the Token Cap and Run-to-Run Noise",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.09623",
+     "title": "Joint user-item allocation for e-commerce marketing campaigns",
+     "ranks": {
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.29687",
+     "title": "Do More Roles or Larger Models Improve LLM Fact-Checking? A Controlled Study on Fixed Evidence",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.32678",
+     "title": "Probing the limits of materials design via a comprehensive crystal database of 14.6 million structures with 140 properties",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_hard",
+   "query": "why piling on more information sources can make a screening campaign worse",
+   "param": {
+    "q": "why piling on more information sources can make a screening campaign worse"
+   },
+   "expect": [
+    "2611.02571"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2605.01006",
+     "title": "Can AI Debias the News? LLM Interventions Improve Cross-Partisan Receptivity but LLMs Overestimate Their Own Effectiveness",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.39339",
+     "title": "Does the Citation Matter? Quality, Grounding, and Physician-Rubric Accuracy of Google's AI Overviews for Medical Information",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.02571",
+     "title": "Organizational Learning in Materials Discovery Campaigns: Which Databases, Calculations, and Agent Teams Pay Off",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 7
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2604.17714",
+     "title": "Screen Before You Interpret: A Portable Validity Screen for Benchmark-Based LLM Confidence Signals",
+     "ranks": {
+      "keyword": 6,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.11658",
+     "title": "Measuring Generative AI Content in Political Campaigns: Evidence of Rising Adoption and Non-Disclosure",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.41551",
+     "title": "Explainable Detection of Anomalous Unit Prices in Public Procurement: Robust Screening and Learned Ranking on Annotated Verdicts",
+     "ranks": {
+      "keyword": 2,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.37571",
+     "title": "TeamGym: A Gym for Team Decision-Making by AI Agents with Distributed Information",
+     "ranks": {
+      "keyword": 3,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.01212",
+     "title": "MedResearch: A Screening-Guided Agent for Medical Deep Research",
+     "ranks": {
+      "keyword": 10,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.08691",
+     "title": "Hierarchical Projection for Adaptive Knowledge Transfer",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.30785",
+     "title": "Invisibilization as a Source of Probability Bias in Language Models",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.38532",
+     "title": "From Leniency to Suspicion: How an Open Post-Training Recipe Changes Whom LLM Fact-Checkers Believe",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.32310",
+     "title": "Supervised Source Separation of Electric Vehicle Interior Noise Using a Hybrid Transformer Architecture",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.20837",
+     "title": "Evidence Diet: When Graph Evidence Helps LLMs Rank Competing Candidates",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.38590",
+     "title": "Can RAG-Based QA Stay Neutral? Selective Amplification of Informational Bias over Politically Framed Sources",
+     "ranks": {
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.21948",
+     "title": "Honest Brokers in AI Regulation: How Public Comments Introduce Evidence to Regulators",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.05572",
+     "title": "Just the Facts: How Dialogues with AI Reduce Conspiracy Beliefs",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.27156",
+     "title": "Co-Evolving Behavioral Agents and Detectors for Adaptive Information Operations",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2508.00478",
+     "title": "When Replay Misranks Vulnerability Patching Rules: A Game-Theoretic Analysis of Attacker Response",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.38041",
+     "title": "CARF: Context-Aware Reasoning Supervision for Scientific Evidence Screening",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2601.17431",
+     "title": "Phantom Citations or Phantom Detectors? A Source-Level Re-Audit of Reference Integrity in AI Survey Papers",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.28394",
+     "title": "BEACON: Behavior-Anchored Cross-Source Knowledge Graph Construction for Cyber Threat Intelligence",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.33962",
+     "title": "Beyond Belief: Evaluating and Mitigating LLM Susceptibility to Misinformation",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ],
+   "also_in": [
+    "paraphrase"
+   ]
+  },
+  {
+   "kind": "para_easy",
+   "query": "a surrogate optimisation method that clusters the search space for constrained problems",
+   "param": {
+    "q": "a surrogate optimisation method that clusters the search space for constrained problems"
+   },
+   "expect": [
+    "2601.07442"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2601.07442",
+     "title": "Surrogate-based Optimization via Clustering for Box-Constrained Problems",
+     "ranks": {
+      "vector": 1,
+      "keyword": 10,
+      "hybrid": 1
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2611.14426",
+     "title": "Two Communities, One Problem: Branch-and-Bound vs. A* for Resource-Constrained Project Scheduling",
+     "ranks": {
+      "keyword": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2504.12971",
+     "title": "Transferrable Surrogates in Expressive Neural Architecture Search Spaces",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.17000",
+     "title": "BoLT: A Benchmark to Democratize Black-box Optimization Research for Expensive LLM Tasks",
+     "ranks": {
+      "keyword": 5,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.23130",
+     "title": "A Neural Envelope Method for Rapid Gradient-based Optimum Takeoff Trajectory Design",
+     "ranks": {
+      "keyword": 2,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.02612",
+     "title": "BBOWP-Bench: Evaluating LLMs on Black-Box Optimization Word Problems",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31495",
+     "title": "SABLE: Scalable Affine Bayesian Latent-space Exploration",
+     "ranks": {
+      "keyword": 4,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.41192",
+     "title": "Ledger: Learned Budget Allocation For Approximate Nearest Neighbor Search",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.03117",
+     "title": "Inner optimizers in active-learning Kriging reliability analysis: a pre-specified comparison and the unconservative estimates left by unlearned failure modes",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.12060",
+     "title": "COMPASS: Composable Policy-Amortized Structured Search for LLM-Based Optimization Modeling",
+     "ranks": {
+      "keyword": 9,
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2609.18130",
+     "title": "Benchmarking Tabular Foundation Models as Surrogates in Expensive Evolutionary Optimization",
+     "ranks": {
+      "vector": 5,
+      "hybrid": 10
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.08837",
+     "title": "Solver-Admitted Metamorphic Testing of Learned Network Optimization Surrogates",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.28335",
+     "title": "TabK: Amortized Bayesian Estimation of the Number of Clusters in Tabular Data",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2512.13935",
+     "title": "Informing Acquisition Functions via Foundation Models for Molecular Discovery",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2512.20270",
+     "title": "Optimality-Informed Neural Networks for Solving Parametric Optimization Problems",
+     "ranks": {
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.35505",
+     "title": "Constraint Learning by Optimizing over Trained Neural Networks: A Pragmatic Tutorial",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.41173",
+     "title": "CAP: Learning to Optimize from Sparse Observations of Related Tasks",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.12725",
+     "title": "Scaling Taxonomy-Free Image Labeling with Generative AI: A Multimodal",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2601.20983",
+     "title": "Monotone Optimisation with Learned Projections",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.15227",
+     "title": "MOON-RL: Multi-Objective Optimization via Objective Space Navigation with Reinforcement Learning",
+     "ranks": {
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.10627",
+     "title": "CONSTRAINER: Promptable Graph-Structured Optimization via Constraint Conditioning",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_med",
+   "query": "using clustering to pick where to sample when each evaluation of the objective is expensive",
+   "param": {
+    "q": "using clustering to pick where to sample when each evaluation of the objective is expensive"
+   },
+   "expect": [
+    "2601.07442"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2611.09600",
+     "title": "Coresets for Capacitated Clustering via Dual Concentration",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.24384",
+     "title": "Enhancing Active Learning Performance with Initial Data Selection Based on Foundation Models",
+     "ranks": {
+      "keyword": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2609.31940",
+     "title": "Simple Extensions of Single-Objective Acquisition Functions and Hedge Strategies for Multi-Objective Bayesian Optimization",
+     "ranks": {
+      "keyword": 7,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.16876",
+     "title": "CLIVO: Differentiable Cluster-Based Instruction Mixing with Learned Validation Objectives",
+     "ranks": {
+      "keyword": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.04124",
+     "title": "AutoRankCS: Automatic Ranking of Clustering Systems through LLM Judges",
+     "ranks": {
+      "vector": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.14592",
+     "title": "Cluster LOCO: Feature Importance For Interpreting Clusters",
+     "ranks": {
+      "vector": 9,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.13565",
+     "title": "Investigating Composite Modeling in Multi-Objective Bayesian Optimization for Scientific Design",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.41551",
+     "title": "Explainable Detection of Anomalous Unit Prices in Public Procurement: Robust Screening and Learned Ranking on Annotated Verdicts",
+     "ranks": {
+      "vector": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2508.17150",
+     "title": "SACA: Selective Attention-Based Clustering Algorithm",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.18768",
+     "title": "Can a Vision-Language Model Tune Clustering In Context?",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.27117",
+     "title": "Highly Efficient Vertical Federated Clustering with Triangle-Inequality-based Pruning",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2509.03244",
+     "title": "FoMEMO: Towards Foundation Models for Expensive Multi-objective Optimization",
+     "ranks": {
+      "hybrid": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2602.10984",
+     "title": "Sample Efficient Generative Molecular Optimization with Joint Self-Improvement",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.14573",
+     "title": "The Exact Approximation Ratio of $k$-means++",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.38667",
+     "title": "ExplainCC: Explaining Correlated Clusters by Node Labels",
+     "ranks": {
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.21076",
+     "title": "Counting What Matters: Reducing Redundant Object Detections in Overlapping UAV Mapping Imagery for Disaster Response",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.36708",
+     "title": "Revive What Pays: Evidence-Weighted Net-Gain Revival for Mini-Batch k-Means",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.10996",
+     "title": "Toward a theory of Evaluability",
+     "ranks": {
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.41192",
+     "title": "Ledger: Learned Budget Allocation For Approximate Nearest Neighbor Search",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2505.13339",
+     "title": "OPA-Pack: Object-Property-Aware Robotic Bin Packing",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.07143",
+     "title": "Lumbermark: Resistant Clustering by Chopping Up Mutual Reachability Minimum Spanning Trees",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.00312",
+     "title": "RaMMOBO: Random Max-Margin Multi-Objective Bayesian Optimization",
+     "ranks": {
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.14028",
+     "title": "Pick the Mixture, Not the Samples: Combinatorial Data Selection for LLMs",
+     "ranks": {
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.30765",
+     "title": "Object Count Generalization Is an Interface Problem: Warping a Frozen Skill Instead of Retraining It",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2509.01587",
+     "title": "One-Shot Clustering for Federated Learning Under Clustering-Agnostic Assumption",
+     "ranks": {
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.33885",
+     "title": "Min-Marginal Power Indices for Multi-Objective Feature Selection",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.02380",
+     "title": "Malware Clustering in the Wild: Taxonomy, Challenges, and Evaluation Metrics",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2601.07442",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ]
+  },
+  {
+   "kind": "para_hard",
+   "query": "speeding up expensive trial-and-error optimisation by grouping the search space first",
+   "param": {
+    "q": "speeding up expensive trial-and-error optimisation by grouping the search space first"
+   },
+   "expect": [
+    "2601.07442"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2610.19423",
+     "title": "Beyond the Trial-and-Error Loop: Hybrid Projection and Automated Tuning for Distributed Training",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.41192",
+     "title": "Ledger: Learned Budget Allocation For Approximate Nearest Neighbor Search",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2412.17330",
+     "title": "EcoSearch: A Constant-Delay Best-First Search Algorithm for Program Synthesis",
+     "ranks": {
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.12290",
+     "title": "Beyond Trial-and-Error: Agentic Optimization for Image-to-Video Adherence",
+     "ranks": {
+      "keyword": 2,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.05903",
+     "title": "EchoKV: Self-Corrective KV Cache Eviction via Iterative Query Feedback",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.02612",
+     "title": "BBOWP-Bench: Evaluating LLMs on Black-Box Optimization Word Problems",
+     "ranks": {
+      "vector": 9,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31709",
+     "title": "Mining the Design Space of Multi-Agent Workflows",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.03179",
+     "title": "Every Clause Counts: Instruction-Following Reranking by Multiplying Small, Answerable Questions",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2608.07401",
+     "title": "DynaCrys: Crystal Generation with Dynamic Space-Group Diffusion",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.05107",
+     "title": "SearchJev: A Calibrated System-1 Model for Search Agents",
+     "ranks": {
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.22392",
+     "title": "Deal With It: On Better Schedules for Listwise Reranking",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31495",
+     "title": "SABLE: Scalable Affine Bayesian Latent-space Exploration",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.38220",
+     "title": "TesseraKV: KV Paging via Co-retrieval",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.04951",
+     "title": "The Economics of LLM-Driven Program Search: What Model, Method, and Budget Achieve",
+     "ranks": {
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2603.13786",
+     "title": "Projection-Free Evolution Strategies for Continuous Prompt Search",
+     "ranks": {
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.09699",
+     "title": "Verifier Noise Is a Temperature: Testing Tilt Predictions in Finite-Budget LLM-Guided Search",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02128",
+     "title": "Coherent Amortized Evidence Synthesis for Hierarchical Bayesian Models",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2601.20983",
+     "title": "Monotone Optimisation with Learned Projections",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2609.37128",
+     "title": "SkillCome: Group Contrast Skill Optimization with Dual Memory",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.17467",
+     "title": "VerifyMAS: Hypothesis Verification for Failure Attribution in LLM-based Multi-Agent Systems",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.02387",
+     "title": "EviCast: Forecasting Retrieval Gains Through Shared Response Calibration",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.25822",
+     "title": "Limits of local curvature for constructing search subspaces in segmentation models",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.40253",
+     "title": "Confidence-Aware Speed-over-Ground Estimation from Doppler Spectra via Reconstruction-Based Representation Learning",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.38368",
+     "title": "Margin-Gated Cascade Reranking: Does Per-Query Depth Selection Beat a Fixed Top-k?",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2601.07442",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ],
+   "also_in": [
+    "paraphrase"
+   ]
+  },
+  {
+   "kind": "para_easy",
+   "query": "a dual characterisation of the regulariser that adversarial training produces",
+   "param": {
+    "q": "a dual characterisation of the regulariser that adversarial training produces"
+   },
+   "expect": [
+    "2604.18540"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2604.18540",
+     "title": "Duality for the Adversarial Total Variation",
+     "ranks": {
+      "vector": 1
+     },
+     "grade": 2,
+     "by": "golden"
+    },
+    {
+     "arxiv_id": "2610.38851",
+     "title": "Learning to Reason from Reference Samples Alone: Reinforced Adversarial Learning for Modern LLM Post-Training",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.25271",
+     "title": "Learning to Verify: Signature-Guided Training for Adaptive Adversarial Detection",
+     "ranks": {
+      "vector": 4,
+      "keyword": 2,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.17684",
+     "title": "Representational Geometry as a Diagnostic for Adversarial Robustness",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.40376",
+     "title": "Splytters: A Python Library for Adversarial Data Splits",
+     "ranks": {
+      "vector": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2411.02871",
+     "title": "Survival of the Fittest Perturbations: Uncertainty-Aware Evolution of Adversarial Distributions for Robust Generalization",
+     "ranks": {
+      "vector": 6,
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.02625",
+     "title": "Latent Diffusion-GAN: Adversarial Learning in the Autoencoded Latent Space",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.36364",
+     "title": "Auditing Adversarial Robustness with Training-time Canaries",
+     "ranks": {
+      "keyword": 4,
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.33331",
+     "title": "Augmentation-Guided Adversarial Training via Local Stability-Based Sample Selection",
+     "ranks": {
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.11172",
+     "title": "Do Benign-Trained Hidden-State Probes Detect Tool Errors Under Adversarial Conditions?",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.30065",
+     "title": "Regularizing Hard Examples Improves Adversarial Robustness",
+     "ranks": {
+      "vector": 5,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2602.02626",
+     "title": "Learning Better Certified Models from Empirically-Robust Teachers",
+     "ranks": {
+      "keyword": 6,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.35787",
+     "title": "Latent Prior GANs: Adversarial Learning for Targeted Generation-Time Decoder Finetuning",
+     "ranks": {
+      "vector": 7,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.01195",
+     "title": "Joint Adversarial-Reactive Diffusion for Safety-Critical Scenario Generation",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.10666",
+     "title": "Explaining the Saliency Map Sparsity of Adversarially-Trained Neural Networks",
+     "ranks": {
+      "vector": 8,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.05319",
+     "title": "HARP: Training-Free Dual-Profile Agentic Communication for LLM-Based Recommendation",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.27811",
+     "title": "Redesigning Neural Networks to Not be Confidently Wrong even to Strong Adversarial Attacks",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.00222",
+     "title": "Superposition and Adversarial Robustness Under Controlled Scale",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2609.00309",
+     "title": "Workload Identification with Physical Side Channels for AI Governance",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.39539",
+     "title": "ROAD: Modern Adversarial Training for Simple One-Step Distillation at Scale",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    }
+   ]
+  },
+  {
+   "kind": "para_med",
+   "query": "the mathematical dual of the smoothing penalty implicit in training a classifier against perturbations",
+   "param": {
+    "q": "the mathematical dual of the smoothing penalty implicit in training a classifier against perturbations"
+   },
+   "expect": [
+    "2604.18540"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2512.01782",
+     "title": "Dual Randomized Smoothing: Beyond Global Noise Variance",
+     "ranks": {
+      "vector": 3,
+      "keyword": 1,
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.03734",
+     "title": "Minimal Superior Penalties: Characterising and Calibrating Decision-Aware Proper Scoring Rules",
+     "ranks": {
+      "vector": 1,
+      "keyword": 10,
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.33375",
+     "title": "Evaluating Ensemble Methods for Algorithmic Stability Under Data Perturbations",
+     "ranks": {
+      "vector": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.03785",
+     "title": "Teacher Forcing Variants as Implicit Regularizers: A Perturbation Analysis with Application to Opportunistic Teacher Forcing",
+     "ranks": {
+      "keyword": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2601.21200",
+     "title": "Provably Reliable Classifier Guidance via Cross-Entropy Control",
+     "ranks": {
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.14276",
+     "title": "Training-Free Generative Sampling via Moment-Matched Score Smoothing",
+     "ranks": {
+      "keyword": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.01425",
+     "title": "Why Does Train-Validation Separation Emerge? Gradient-Allocation Dynamics in Pretrained Fine-Tuning",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.02037",
+     "title": "Scalar Smoothness Is One Point on a Besov Spectrum",
+     "ranks": {
+      "vector": 6,
+      "hybrid": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.25271",
+     "title": "Learning to Verify: Signature-Guided Training for Adaptive Adversarial Detection",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.15359",
+     "title": "Adversarial Detection for Pre-trained Classifiers via Lipschitz-Margin Analysis with Certification",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.05402",
+     "title": "Improving Randomized Smoothing Certificates Through Guiding Diffusion-based Denoisers",
+     "ranks": {
+      "vector": 5,
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.05436",
+     "title": "Estimating Implicit Regularization in Deep Learning",
+     "ranks": {
+      "keyword": 9,
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.11024",
+     "title": "Phase-Conditioned Reward Shaping for Token-Efficient LLM Reasoning",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.27742",
+     "title": "Linear-Core Surrogates: Smooth Loss Functions with Linear Rates for Classification and Structured Prediction",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.35186",
+     "title": "GSETS: Gaussian Smoothed Efficient Transition Sampling for Data-Driven Digital Twin Models",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.36126",
+     "title": "Randomized Manifold Smoothing for Formal Robustness to Semantic Perturbations",
+     "ranks": {
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.20555",
+     "title": "LAPO: KL-Free Logit-Averaged Policy Optimization to Leverage RL and SFT in LLM Post-Training",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.10237",
+     "title": "Implicit Bias in State Space Models and Linear Autoregressive Training",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02038",
+     "title": "ALPS: Annealed Local Penalties for Efficient Sobolev Regularization on Implicit Neural Representations",
+     "ranks": {
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2410.06191",
+     "title": "Benign Overfitting for Regression with Trained Two-Layer ReLU Networks",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.11598",
+     "title": "Perturbing Inputs Improves Pretraining Distillation",
+     "ranks": {
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.06759",
+     "title": "Continual Classification Beyond the Kernel Regime: Harnessing the Sparsity Bias of L2 Regularization in Diagonal Linear Networks",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.08457",
+     "title": "Adversarial Training with Large Step Sizes: Implicit Bias, Optimization, and Sharpness",
+     "ranks": {
+      "hybrid": 10
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.18540",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ]
+  },
+  {
+   "kind": "para_hard",
+   "query": "the mathematical structure of the smoothing term that appears when a two-class model is trained against an attacker",
+   "param": {
+    "q": "the mathematical structure of the smoothing term that appears when a two-class model is trained against an attacker"
+   },
+   "expect": [
+    "2604.18540"
+   ],
+   "candidates": [
+    {
+     "arxiv_id": "2510.09288",
+     "title": "A unifying Bayesian framework for adversarial robustness",
+     "ranks": {
+      "vector": 1,
+      "hybrid": 4
+     },
+     "grade": 1,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2602.22422",
+     "title": "Revisiting Chebyshev Polynomial and Anisotropic RBF Models for Tabular Regression",
+     "ranks": {
+      "hybrid": 1
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.40934",
+     "title": "A Theoretical Framework for Understanding and Building \"Any-task inference\" Capable Foundation Models",
+     "ranks": {
+      "keyword": 1,
+      "hybrid": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2602.05026",
+     "title": "Laws of Learning Dynamics and the Core of Learners",
+     "ranks": {
+      "vector": 2,
+      "hybrid": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2605.06367",
+     "title": "The Interplay of Data Structure and Imbalance in the Learning Dynamics of Diffusion Models",
+     "ranks": {
+      "hybrid": 2
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.36136",
+     "title": "A unified interpretable choice modelling framework with non-linear utility functions",
+     "ranks": {
+      "keyword": 2,
+      "hybrid": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.00673",
+     "title": "Closing the Loop: Practical Training Recipes for Looped Language Models",
+     "ranks": {
+      "keyword": 3,
+      "hybrid": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.36458",
+     "title": "A Simple Presentation of Robust Membership Inference Attacks",
+     "ranks": {
+      "vector": 3,
+      "hybrid": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.01900",
+     "title": "Systematic Evaluation of Robustness in Fine-tuned Models",
+     "ranks": {
+      "hybrid": 3
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2603.05625",
+     "title": "SHERLOC: Statistical Hypothesis Evaluation and Recovery for Learning Opponent Characteristics",
+     "ranks": {
+      "vector": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.21921",
+     "title": "Latent Fact Composition under Next-Token Training",
+     "ranks": {
+      "keyword": 4
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.11319",
+     "title": "Neural networks become centroid classifiers when trained on heavily corrupted inputs",
+     "ranks": {
+      "vector": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.36453",
+     "title": "Mind the Domain Gap: Post-Training Robustness Is Geometrically Selective",
+     "ranks": {
+      "keyword": 5
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.28345",
+     "title": "Toward Adversarially Robust World Models",
+     "ranks": {
+      "hybrid": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.36079",
+     "title": "The Target Betrays the Trigger: Defending Multivariate Time-Series Forecasters Against Backdoor Attacks",
+     "ranks": {
+      "vector": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.06302",
+     "title": "Self-Reinforcing Creativity in Diffusion Generative Models",
+     "ranks": {
+      "keyword": 6
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2606.26432",
+     "title": "Embedding Foundation Model Predictions in Discrete-Choice Models with Structural Guarantees",
+     "ranks": {
+      "keyword": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.05402",
+     "title": "Improving Randomized Smoothing Certificates Through Guiding Diffusion-based Denoisers",
+     "ranks": {
+      "vector": 7
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2409.01382",
+     "title": "Automatic Detection of LLM-Generated Code: A Comparative Case Study of Contemporary Models Across Function and Class Granularities",
+     "ranks": {
+      "keyword": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.25514",
+     "title": "Sequential Probability Assignment against Smoothed Adversaries with Unknown Base Measure",
+     "ranks": {
+      "vector": 8
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2611.05224",
+     "title": "Learning curves in natural and artificial systems",
+     "ranks": {
+      "vector": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.02551",
+     "title": "Benchmarking Membership Privacy Risks in Preference-Based LLM Post-Training",
+     "ranks": {
+      "keyword": 9
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2610.31322",
+     "title": "Hyperreduction accelerates finite element model updating for the discovery of neural materials",
+     "ranks": {
+      "keyword": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2612.04159",
+     "title": "Probabilistic Robustness Certificates against Adversarial Attacks",
+     "ranks": {
+      "vector": 10
+     },
+     "grade": 0,
+     "by": "proposed"
+    },
+    {
+     "arxiv_id": "2604.18540",
+     "title": "",
+     "ranks": {},
+     "grade": 2,
+     "by": "golden"
+    }
+   ],
+   "also_in": [
+    "paraphrase"
+   ]
+  }
+ ]
+}

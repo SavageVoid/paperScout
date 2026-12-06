@@ -165,6 +165,48 @@ default stays on and no effect is claimed either way.
 
 ## What this does not measure
 
-Relevance beyond one paper per query (precision is unmeasured), queries a real user would
+Relevance beyond one paper per query is measured only provisionally (next section), queries a real user would
 type, anything at all about generation, and any single tier to two decimal places: n=10 gives
 a 95% interval of ±0.18. The tier *pattern* is trustworthy; the individual numbers are not.
+
+## Graded relevance: nDCG@10 and P@10 (PROVISIONAL)
+
+**Not yet evidence.** 661 of the 691 grades below were *proposed* (by Claude, from titles) and
+have not been checked by a person; only the 30 source papers are certain. Confirm them with
+`python3 scripts/grade_eval.py`, then re-run `python3 scripts/graded_eval.py`: the header
+loses the word PROVISIONAL only when every grade it used is confirmed.
+
+Queries: the 30 hand-written paraphrases of `eval/paraphrase30.json`, i.e. topical queries
+where papers other than the source can be relevant. (`eval/paraphrase.json` is the same 10
+texts as `para_hard`, so it adds nothing; the verbatim phrase set is not used because its
+queries are abstract fragments with no relevant paper but their source.) Pool: union of the
+top 10 of vector, keyword and hybrid, 691 candidates, all graded, so judged@10 = 1.00.
+Grades: 2 source paper, 1 relevant, 0 not; 100 proposed 1s.
+
+```
+graded eval, k=10, 2026-12-06, 23,161 papers (PROVISIONAL: proposed grades)
+
+kind       mode        n   nDCG@10    P@10  judged
+para_easy  vector     10     0.692   0.290    1.00
+para_easy  keyword    10     0.311   0.110    1.00
+para_easy  hybrid     10     0.518   0.200    1.00
+para_med   vector     10     0.228   0.170    1.00
+para_med   keyword    10     0.213   0.100    1.00
+para_med   hybrid     10     0.247   0.200    1.00
+para_hard  vector     10     0.184   0.150    1.00
+para_hard  keyword    10     0.179   0.090    1.00
+para_hard  hybrid     10     0.222   0.170    1.00
+ALL        vector     30     0.368   0.203    1.00
+ALL        keyword    30     0.234   0.100    1.00
+ALL        hybrid     30     0.329   0.190    1.00
+
+paired on nDCG (wins-losses-ties, exact sign test):
+  vector vs keyword: 19-7-4,  p = 0.029
+  vector vs hybrid:  15-9-6,  p = 0.31
+  keyword vs hybrid: 5-20-5,  p = 0.004
+```
+
+Read with care: n = 30 is half the plan's 60 (the rest comes with the n >= 100 paraphrase tier,
+P2-5), and a P@10 of 0.2 means about two useful papers in ten *by proposed grades*. What it
+already suggests, pending confirmation: vector beats keyword on topical queries (19-7), hybrid
+does not beat vector (15-9, p = 0.31), and the easy tier is where vector's lead is.
