@@ -65,11 +65,11 @@ WITH ok AS (
     FROM pipeline_runs GROUP BY job
 )
 SELECT p.job,
-       (array_agg(p.status ORDER BY p.started_at DESC) FILTER (WHERE {_COUNTED}))[1] AS last_status,
+       (array_agg(p.status ORDER BY coalesce(p.finished_at, p.started_at) DESC NULLS LAST) FILTER (WHERE {_COUNTED}))[1] AS last_status,
        max(p.finished_at) AS last_finished,
        ok.last_success,
        count(*) FILTER (WHERE p.status = 'failed' AND {_COUNTED}
-                          AND p.started_at > coalesce(ok.last_success, '-infinity'))
+                          AND coalesce(p.finished_at, p.started_at) > coalesce(ok.last_success, '-infinity'))
          AS failed_since_success,
        (count(*) FILTER (WHERE p.status = 'success' AND {_COUNTED}
                            AND p.started_at > now() - interval '30 days'))::text

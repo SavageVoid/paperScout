@@ -165,13 +165,13 @@ check_dag() {
     # Airflow's own run table is the truth about whether new papers are arriving.
     local out last_state n_failed ok_age_s
     out=$(docker compose exec -T postgres psql -U "${DOCPULSE_PG_USER:-docpulse}" -d airflow -tAc "
-        with r as (select state, start_date from dag_run
+        with r as (select state, coalesce(end_date, start_date) as t from dag_run
                     where dag_id = '$DAG_ID' and run_type = 'scheduled'),
              ok as (select max(end_date) t from dag_run
                      where dag_id = '$DAG_ID' and state = 'success')
-        select coalesce((select state from r order by start_date desc limit 1), 'none')
+        select coalesce((select state from r order by t desc nulls last limit 1), 'none')
              , (select count(*) from r where state = 'failed'
-                  and start_date > coalesce((select t from ok), '-infinity'))
+                  and r.t > coalesce((select t from ok), '-infinity'))
              , coalesce(extract(epoch from now() - (select t from ok))::bigint, -1);" 2>/dev/null)
     if [ -z "$out" ]; then
         problems+=("dag-unreadable: could not read $DAG_ID runs from the airflow database")

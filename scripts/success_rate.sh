@@ -37,7 +37,7 @@ fi
 
 read -r -d '' SQL <<'SQL'
 with counted as (
-  select job, status, started_at
+  select job, status, started_at, coalesce(finished_at, started_at) as ended_at
     from pipeline_runs
    where status in ('success', 'failed')
      and (job <> 'ingest_dag' or run_type = 'scheduled')
@@ -58,8 +58,8 @@ rates as (
 streak as (   -- the current run of identical outcomes, newest first
   select job, status, count(*) as len, min(started_at) as since
     from (select job, status, started_at,
-                 row_number() over (partition by job order by started_at desc)
-               - row_number() over (partition by job, status order by started_at desc) as grp
+                 row_number() over (partition by job order by ended_at desc nulls last)
+               - row_number() over (partition by job, status order by ended_at desc nulls last) as grp
             from counted) t
    where grp = 0
    group by job, status

@@ -142,3 +142,54 @@ class RouteTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+try:
+    from test_embed_db import DSN as _PG_DSN
+    from test_embed_db import _ensure_test_database
+except ImportError:  # pragma: no cover
+    _PG_DSN = ""
+
+
+@unittest.skipUnless(_PG_DSN, "set DOCPULSE_TEST_PG_DSN to run the database tests")
+class PipelineJobsSqlTests(unittest.TestCase):
+    """PIPELINE_JOBS_SQL against Postgres, on a TEMP pipeline_runs that shadows any real one
+    for this session only: nothing persistent is created or dropped."""
+
+    def jobs(self, rows):
+        import psycopg
+
+        from docpulse.search.db import PIPELINE_JOBS_SQL
+
+        _ensure_test_database(_PG_DSN)
+        with psycopg.connect(_PG_DSN, connect_timeout=10, autocommit=True) as conn, conn.cursor() as cur:
+            cur.execute(
+                "create temp table pipeline_runs (job text, run_key text, run_type text,"
+                " started_at timestamptz, finished_at timestamptz, status text)"
+            )
+            cur.executemany("insert into pipeline_runs values (%s, %s, %s, %s, %s, %s)", rows)
+            cur.execute(PIPELINE_JOBS_SQL)
+            cols = [d[0] for d in cur.description]
+            return {r[0]: dict(zip(cols, r, strict=True)) for r in cur.fetchall()}
+
+    def test_a_run_failed_before_it_started_does_not_mask_a_later_success(self):
+        # 2026-12-06: two stuck backfills were marked failed without ever starting
+        # (started_at NULL). NULLs sort first under DESC, so the page showed the
+        # ingest as failed although the next run had just succeeded.
+        rows = [
+            ("ingest_dag", "old", "scheduled", hours_ago(30), hours_ago(29), "failed"),
+            ("ingest_dag", "never-started", "scheduled", None, hours_ago(2), "failed"),
+            ("ingest_dag", "new", "scheduled", hours_ago(1.5), hours_ago(1), "success"),
+        ]
+        job = self.jobs(rows)["ingest_dag"]
+        self.assertEqual(job["last_status"], "success")
+        self.assertEqual(job["failed_since_success"], 0)
+
+    def test_a_failure_after_the_last_success_still_counts(self):
+        rows = [
+            ("ingest_dag", "ok", "scheduled", hours_ago(5), hours_ago(4), "success"),
+            ("ingest_dag", "never-started", "scheduled", None, hours_ago(1), "failed"),
+        ]
+        job = self.jobs(rows)["ingest_dag"]
+        self.assertEqual(job["last_status"], "failed")
+        self.assertEqual(job["failed_since_success"], 1)
