@@ -44,3 +44,30 @@ Otherwise keep `vector` as the default, and record per class which mode to ask f
 
 One run. No change to RRF k, weights, window or the keyword fallback after seeing results: any such
 change is a new, separately pre-registered experiment.
+
+---
+
+## Result (2026-12-06, one run, appended after the run; nothing above was edited)
+
+23,161 papers; `day8_eval.py --modes vector,keyword,hybrid`, paired with `compare_eval.py`.
+
+| class | n | vector | keyword | hybrid | paired (found@10) |
+|---|---|---|---|---|---|
+| phrase | 60 | 0.383 | **0.983** | 0.950 | keyword-only 2, hybrid-only 0 (p = 0.5); vector-only 0, hybrid-only **34** (p = 1e-10) |
+| title | 60 | 1.000 | 1.000 | 1.000 | no flips |
+| paraphrase | 30 | **0.433** | 0.300 | 0.400 | vector-only 4, hybrid-only 3 (easy 3-0, med 1-2, hard 0-1) |
+
+MRR: phrase keyword 0.967 / hybrid 0.754 / vector 0.266; paraphrase vector 0.337 / hybrid 0.250.
+Mean latency on paraphrase queries: vector ~20 ms, hybrid 150-190 ms (the relaxed OR keyword arm on
+long natural-language queries costs 130-175 ms).
+
+**Rule:** (1) phrase recall 0.950 >= 0.90 holds, but the net loss to keyword is 2 > 1: **fails**.
+(2) title 1.000: holds. (3) paraphrase net loss to vector 1 <= 1: holds.
+
+**Decision: the default stays `vector`.** Per class: literal phrases → `keyword`; titles → any
+(`keyword` is fastest); topical / paraphrased → `vector`.
+
+**Observation, not a decision** (the rule did not ask it): against the *current* default, hybrid
+wins 34-0 on phrase and loses 4-3 on paraphrase, so for an unknown mix of query types hybrid is
+the safer default than vector. Testing that needs its own pre-registration (hybrid vs vector, with
+a rule on the mix and on the 7x latency), not a reinterpretation of this one.

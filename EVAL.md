@@ -210,3 +210,11 @@ Read with care: n = 30 is half the plan's 60 (the rest comes with the n >= 100 p
 P2-5), and a P@10 of 0.2 means about two useful papers in ten *by proposed grades*. What it
 already suggests, pending confirmation: vector beats keyword on topical queries (19-7), hybrid
 does not beat vector (15-9, p = 0.31), and the easy tier is where vector's lead is.
+
+## E1: should hybrid be the default? (pre-registered, 2026-12-06)
+
+No. See [eval/E1_PREREG.md](eval/E1_PREREG.md): the rule was committed before the run and the
+result appended after it. Hybrid loses 2 phrase queries net to keyword (the rule allowed 1), so
+`vector` stays the default; ask for `keyword` for literal phrases and `vector` for topical queries.
+Against vector alone, hybrid would win 34-0 on phrase and lose 4-3 on paraphrase, at 7x the
+latency on long queries; whether that makes it the better default is a separate experiment.
