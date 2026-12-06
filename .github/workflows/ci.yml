@@ -1,0 +1,85 @@
+# CI: the checks a stranger can run without the stack.
+#
+# Unit tests need no torch (measured: 465 pass with requirements-dev + search +
+# psycopg/pgvector), so this stays fast. The database tests run against a
+# throwaway pgvector service, and the suite FAILS if anything was skipped:
+# a test that quietly skips is a test that quietly stopped existing.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --disable-pip-version-check ruff
+      - run: ruff check .
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: docpulse_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ci -d docpulse_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DOCPULSE_TEST_PG_DSN: postgresql://ci:ci@localhost:5432/docpulse_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements*.txt
+      - run: >-
+          pip install --disable-pip-version-check
+          -r requirements-dev.txt -r requirements-search.txt
+          "psycopg[binary]>=3.3,<4" "pgvector>=0.5,<0.6"
+      - name: pytest, and no skipped tests
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest -q -rs -p no:cacheprovider | tee pytest.log
+          if grep -q '^SKIPPED' pytest.log; then
+            echo "::error::tests were skipped; every test must run in CI"
+            exit 1
+          fi
+
+  ops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: compose files parse (same files and project as the scripts)
+        shell: bash
+        run: |
+          cp .env.example .env
+          set -a; . ./compose.env; set +a
+          docker compose config -q
+          test "$(docker compose config --services | wc -l)" -ge 7
+      - name: shell scripts parse
+        run: for f in scripts/*.sh; do bash -n "$f" || exit 1; done
+      - name: watchdog state machine
+        run: bash scripts/watchdog.sh --self-test

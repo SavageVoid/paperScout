@@ -185,7 +185,7 @@ gated; the timer guarantees each one receives a vector.
 | "Hybrid / RRF search" | Built (`mode=hybrid`), measured, and **not** a selling point: RRF returns the target 1-2 places worse than vector alone because the keyword arm is nearly empty on this corpus. Saying "hybrid search" without that number would be the same mistake the reranker made |
 | "dbt gold layer" | Not built |
 | "Chaos suite" | Not built — fault injection exists only inside unit tests |
-| "CI pipeline" | Not built |
+| "CI pipeline" | Defined (`.github/workflows/ci.yml`: lint, tests with a no-skip gate, ops checks) and rehearsed locally with the same images: **471 passed, 0 skipped**. Not yet run on GitHub: `main` is unpushed. Claim it once the badge is green |
 | "RAG / generation" | Not built. Retrieval is the substrate; nothing generates text |
 | "Pipeline success rate" (bare) | Measured now, but only with its window: 41.2 % all time and 33.3 % over 30 days are both true, and both are dominated by an ongoing network outage. Quote the window, or quote nothing |
 | "The DAG produces embeddings" | It deliberately stops at `check_meta`; vectors come from `make embed` in the embedder image |

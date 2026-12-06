@@ -19,7 +19,7 @@ Harvest → silver → Postgres → embeddings → three retrieval modes, each o
   <img src="https://img.shields.io/badge/15%2C485-PAPERS-0969da?style=for-the-badge" alt="15,485 papers"/>
   <img src="https://img.shields.io/badge/15%2C485-VECTORS-0969da?style=for-the-badge" alt="15,485 vectors"/>
   <img src="https://img.shields.io/badge/60-MONTHS-bf8700?style=for-the-badge" alt="60 months"/>
-  <img src="https://img.shields.io/badge/441-TESTS_PASSING-1a7f37?style=for-the-badge" alt="441 tests passing"/>
+  <img src="https://img.shields.io/badge/471-TESTS_PASSING-1a7f37?style=for-the-badge" alt="471 tests passing"/>
   <img src="https://img.shields.io/badge/MRR_1.000-EXACT_TITLES-8250df?style=for-the-badge" alt="MRR 1.000 on exact titles"/>
   <a href="#known-limits"><img src="https://img.shields.io/badge/0-QUARANTINED-57606a?style=for-the-badge" alt="0 quarantined: the gate has never fired on real data"/></a>
 </p>
@@ -197,7 +197,7 @@ Nobody touched anything between the first line and the last. The gap in the midd
 1. **No RAG, no generation.** Retrieval only; nothing writes an answer.
 2. **Semantic retrieval is weak on abstract-level and oblique queries** — 0.400 and 0.200 recall@10. Measured, published, and attributed to two known causes.
 3. **Precision is unmeasured.** The golden sets expect one paper; whether the other nine results were any good is not evaluated.
-4. **No CI.** 441 tests pass locally; nothing runs them on push, and the eval scripts are not yet under `pytest`.
+4. **CI is defined but has not run on GitHub yet.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml): ruff; all 471 tests including the database tests against a throwaway pgvector, failing if any test is skipped; compose config, script syntax and the watchdog self-test. Rehearsed locally; it runs once `main` is pushed.
 5. **Quarantine has never fired on real data.** 0 of 13,000 entries were bad — the mechanism is proven by tests only.
 6. **No ANN index, by design.** `paper_embeddings` has only its primary key and a `model_fp` btree, so every vector query is an exact scan (~50 ms at 15,485 rows). Right at this size; not at a million.
 7. **Accents are not folded:** `Herve Panetto` will not find `Hervé Panetto`. **Homonyms are unresolvable** — arXiv ships no author identifiers.
@@ -289,7 +289,7 @@ docs/journal/         day-by-day narratives and checkpoints
 ## Tests
 
 ```bash
-PYTHONPATH=src python3 -m pytest -q      # 441 passing
+PYTHONPATH=src python3 -m pytest -q      # 465 pass, 6 DB tests skip without DOCPULSE_TEST_PG_DSN (CI runs all 471)
 ruff check src scripts dags tests        # clean
 ```
 
