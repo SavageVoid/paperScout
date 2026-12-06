@@ -27,7 +27,12 @@
 #   DOCPULSE_PG_DB        database (default docpulse_embed)
 #   compose files and project name come from compose.env
 #   DOCPULSE_ALERT_CMD    shell command; the message arrives on stdin
-#   DOCPULSE_WEBHOOK      URL; the message is POSTed as {"text": ...}
+#   DOCPULSE_WEBHOOK      URL; the message is POSTed as {"text": ...} (a Slack
+#                         incoming webhook takes exactly that)
+#   DOCPULSE_WEBHOOK_FILE file holding that URL on its first line, used when
+#                         DOCPULSE_WEBHOOK is unset (default
+#                         ~/.config/docpulse/slack_webhook). The URL is a secret:
+#                         keep it there, mode 600, not in git or the crontab.
 set -uo pipefail
 
 cd "$(dirname -- "${BASH_SOURCE[0]}")/.." || exit 2
@@ -45,6 +50,15 @@ LOG=${DOCPULSE_WATCHDOG_LOG:-logs/watchdog.log}
 mkdir -p "$(dirname -- "$LOG")" 2>/dev/null
 
 log() { printf '%s %s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$*" >>"$LOG"; }
+
+WEBHOOK_FILE=${DOCPULSE_WEBHOOK_FILE:-$HOME/.config/docpulse/slack_webhook}
+if [ -z "${DOCPULSE_WEBHOOK:-}" ] && [ -r "$WEBHOOK_FILE" ]; then
+    DOCPULSE_WEBHOOK=$(head -n 1 -- "$WEBHOOK_FILE" | tr -d '[:space:]')
+    case "$(stat -c %a -- "$WEBHOOK_FILE")" in
+        600|400) ;;
+        *) log "warning: $WEBHOOK_FILE is readable by others; chmod 600 it" ;;
+    esac
+fi
 
 # --- facts ----------------------------------------------------------------
 # Each check appends a problem string "<code>: <detail>", or nothing when healthy.
@@ -178,7 +192,7 @@ emit() {   # emit <message>
     fi
     if [ -n "${DOCPULSE_WEBHOOK:-}" ]; then
         python3 -c 'import json,sys; print(json.dumps({"text": sys.stdin.read()}))' <<<"$msg" \
-            | curl -sS --max-time 10 -X POST -H 'Content-Type: application/json' \
+            | curl -sS --fail --max-time 10 -X POST -H 'Content-Type: application/json' \
                    --data-binary @- "$DOCPULSE_WEBHOOK" >/dev/null 2>&1 \
             || log "webhook post failed"
     fi
