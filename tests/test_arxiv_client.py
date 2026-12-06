@@ -171,3 +171,22 @@ class FetchPageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SubmittedRangeTests(unittest.TestCase):
+    def test_upper_bound_is_the_last_minute_before_end(self):
+        from docpulse.ingest.arxiv_client import submitted_range_query
+
+        q = submitted_range_query(
+            ("cs.LG", "cs.AI"),
+            datetime(2026, 11, 19, tzinfo=timezone.utc),
+            datetime(2026, 11, 20, tzinfo=timezone.utc),
+        )
+        self.assertEqual(q, "(cat:cs.LG OR cat:cs.AI) AND submittedDate:[202611190000 TO 202611192359]")
+
+    def test_feed_entries_carry_published(self):
+        from docpulse.ingest.arxiv_client import parse_feed
+
+        ts = datetime(2026, 11, 19, 8, 0, tzinfo=timezone.utc)
+        (entry,) = parse_feed(feed_xml([("2611.00001v1", ts)], start=0, total=1)).entries
+        self.assertEqual(entry.published, ts)

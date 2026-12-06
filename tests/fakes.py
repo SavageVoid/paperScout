@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta, timezone
 
 from docpulse.ingest.arxiv_client import FetchedPage, parse_feed
@@ -66,8 +67,14 @@ class FakeArxiv:
         self.calls += 1
         if self.fail_on_call == self.calls:
             raise RuntimeError("simulated arXiv outage")
-        chunk = self.dataset[start : start + max_results]
-        raw = feed_xml(chunk, start=start, total=len(self.dataset), per_page=max_results)
+        rows = self.dataset
+        m = re.search(r"submittedDate:\[(\d{12}) TO (\d{12})\]", search_query)
+        if m:  # like arXiv: inclusive minutes, oldest first (fake entries have published == updated)
+            lo, hi = (datetime.strptime(g, "%Y%m%d%H%M").replace(tzinfo=UTC) for g in m.groups())
+            hi += timedelta(minutes=1)
+            rows = sorted((r for r in rows if lo <= r[1] < hi), key=lambda r: r[1])
+        chunk = rows[start : start + max_results]
+        raw = feed_xml(chunk, start=start, total=len(rows), per_page=max_results)
         return FetchedPage(raw=raw, page=parse_feed(raw), attempts=1)
 
 

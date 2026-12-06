@@ -5,13 +5,20 @@ import unittest
 from datetime import date, datetime, timezone
 
 from docpulse.config import ArxivSettings
+from docpulse.ingest.arxiv_client import ArxivTransientError
 from docpulse.ingest.bronze import (
     BronzeIngestError,
     BronzeVerificationError,
     EmptyWindowError,
     IngestWindow,
+    MODE_BACKFILL,
+    MODE_RECENT,
     WindowTooDeepError,
+    collect_backfill,
     collect_pages,
+    collect_window,
+    publish_partition,
+    window_reachable,
     ingest_window,
     partition_prefix,
     verify_partition,
@@ -120,7 +127,8 @@ class IdempotencyTests(BronzeTestCase):
         self.run_ingest(make_dataset(100, NEWEST))
         before = self.snapshot()
         with self.assertRaises(RuntimeError):
-            self.run_ingest(make_dataset(100, NEWEST), fail_on_call=2)
+            # call 1 is the depth probe, call 2 the first page: fail after a page is in hand
+            self.run_ingest(make_dataset(100, NEWEST), fail_on_call=3)
         self.assertEqual(self.snapshot(), before)
         verify_partition(self.store, D)
 
@@ -197,3 +205,67 @@ class VerifyTests(BronzeTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BackfillTests(BronzeTestCase):
+    """Windows deeper than newest-first paging can reach: per-day submittedDate queries."""
+
+    # one entry an hour, newest 2026-10-27 00:30 back ~8 days
+    DATA = make_dataset(200, NEWEST, step_minutes=60)
+    OLD = IngestWindow(datetime(2026, 10, 20, 12, 0, tzinfo=UTC), datetime(2026, 10, 22, 0, 0, tzinfo=UTC))
+
+    def expected_ids(self, window):
+        return {i for i, ts in self.DATA if window.contains(ts)}
+
+    def ids(self, collection):
+        return {e.arxiv_id for cp in collection.pages for e in cp.page.entries}
+
+    def test_probe_sends_a_deep_window_straight_to_backfill(self):
+        fake = FakeArxiv(self.DATA)
+        c = collect_window(fake, self.settings, self.OLD, max_offset=30)
+        self.assertEqual(c.mode, MODE_BACKFILL)
+        self.assertEqual(self.ids(c), self.expected_ids(self.OLD))
+        # probe + 2 days of queries (day 1: 12 entries = 2 pages, day 2: 24 entries = 3 pages)
+        self.assertEqual(fake.calls, 1 + 2 + 3)
+
+    def test_backfill_splits_the_window_into_days(self):
+        c = collect_backfill(FakeArxiv(self.DATA), self.settings, self.OLD, max_offset=30)
+        self.assertEqual(len(c.queries), 2)
+        self.assertIn("submittedDate:[202610201200 TO 202610202359]", c.queries[0]["search_query"])
+        self.assertIn("submittedDate:[202610210000 TO 202610212359]", c.queries[1]["search_query"])
+        self.assertEqual([q["total_results_reported"] for q in c.queries], [12, 24])
+
+    def test_reachable_window_still_pages_newest_first(self):
+        c = collect_window(FakeArxiv(self.DATA), self.settings, WINDOW, max_offset=30)
+        self.assertEqual(c.mode, MODE_RECENT)
+        self.assertEqual(c.stop_reason, "reached_window_start")
+
+    def test_failed_probe_pages_then_falls_back_at_the_depth_limit(self):
+        class ProbeDown(FakeArxiv):
+            def fetch_page(self, **kw):
+                if kw["max_results"] == 1:
+                    raise ArxivTransientError("HTTP 429")
+                return super().fetch_page(**kw)
+
+        self.assertIsNone(window_reachable(ProbeDown(self.DATA), self.settings, self.OLD, max_offset=30))
+        c = collect_window(ProbeDown(self.DATA), self.settings, self.OLD, max_offset=30)
+        self.assertEqual(c.mode, MODE_BACKFILL)
+        self.assertEqual(self.ids(c), self.expected_ids(self.OLD))
+
+    def test_a_day_too_big_for_one_query_raises(self):
+        with self.assertRaises(WindowTooDeepError):
+            collect_backfill(FakeArxiv(self.DATA), self.settings, self.OLD, max_offset=20)
+
+    def test_manifest_says_backfill_and_verifies(self):
+        c = collect_backfill(FakeArxiv(self.DATA), self.settings, self.OLD, max_offset=30)
+        m = publish_partition(self.store, D, self.OLD, self.settings, c, FETCHED)
+        self.assertEqual(m["query"]["mode"], MODE_BACKFILL)
+        self.assertIn("revisions", m["query"]["limitation"])
+        self.assertEqual(len(m["query"]["searches"]), 2)
+        self.assertEqual([p["query_index"] for p in m["pages"]], [0, 0, 1, 1, 1])
+        self.assertEqual(m["n_entries_in_window"], 36)
+        self.assertEqual(verify_partition(self.store, D)["query_mode"], MODE_BACKFILL)
+
+    def test_normal_manifest_records_its_mode(self):
+        self.run_ingest(make_dataset(100, NEWEST))
+        self.assertEqual(verify_partition(self.store, D)["query_mode"], MODE_RECENT)

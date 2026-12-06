@@ -19,7 +19,7 @@ import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 from xml.etree.ElementTree import ParseError
 
@@ -33,7 +33,9 @@ log = logging.getLogger(__name__)
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 OPENSEARCH = "{http://a9.com/-/spec/opensearch/1.1/}"
-MAX_RESULTS_PER_QUERY = 30_000  # arXiv will not page deeper than this for a single query
+# arXiv will not page deeper than this for a single query. The manual says 30,000, but on
+# 2026-12-06 every request at start=10000 failed with HTTP 500 while start=9999 answered in 0.5 s.
+MAX_RESULTS_PER_QUERY = 10_000
 RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
 MAX_RETRY_AFTER_S = 300.0
 
@@ -62,6 +64,7 @@ class ArxivRetriesExhausted(ArxivError):
 class EntryStamp:
     arxiv_id: str  # versioned, e.g. "2610.01234v2" or "hep-th/9901001v1"
     updated: datetime  # timezone-aware UTC
+    published: datetime | None = None  # first version's submission time, when the feed has it
 
     @property
     def base_id(self) -> str:
@@ -93,6 +96,21 @@ class FetchedPage:
 
 def build_search_query(categories: tuple[str, ...] | list[str]) -> str:
     return " OR ".join(f"cat:{c}" for c in categories)
+
+
+def _api_minute(ts: datetime) -> str:
+    return ts.astimezone(timezone.utc).strftime("%Y%m%d%H%M")
+
+
+def submitted_range_query(categories: tuple[str, ...] | list[str], start: datetime, end: datetime) -> str:
+    """Papers whose first version was submitted in [start, end), to the minute (UTC).
+
+    arXiv's range bounds are inclusive minutes, so the upper bound is end minus one minute.
+    Only ``submittedDate`` filters for real: ``lastUpdatedDate:[...]`` is accepted but
+    returns the same rows (checked 2026-12-06: 442 = 442 for one day of cs.LG/CL/AI).
+    """
+    last = end - timedelta(minutes=1)
+    return f"({build_search_query(categories)}) AND submittedDate:[{_api_minute(start)} TO {_api_minute(last)}]"
 
 
 def _parse_ts(text: str | None) -> datetime:
@@ -135,7 +153,14 @@ def parse_feed(xml_bytes: bytes) -> FeedPage:
         if "/abs/" not in id_text:
             raise ArxivParseError(f"unexpected entry id {id_text!r}")
         arxiv_id = id_text.split("/abs/", 1)[1]
-        entries.append(EntryStamp(arxiv_id, _parse_ts(entry.findtext(ATOM + "updated"))))
+        published = entry.findtext(ATOM + "published")
+        entries.append(
+            EntryStamp(
+                arxiv_id,
+                _parse_ts(entry.findtext(ATOM + "updated")),
+                _parse_ts(published) if published else None,
+            )
+        )
 
     return FeedPage(
         total_results=_int_text(root, "totalResults"),

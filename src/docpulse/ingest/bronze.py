@@ -13,9 +13,12 @@ How "new and updated papers" are found: the API's date filter only covers the or
 submission date, so revisions (v2, v3, ...) would be invisible to it. Instead we sort by
 ``lastUpdatedDate`` descending and page until a page reaches entries older than the window.
 Consequences (documented limitations):
-  * the API pages at most ~30,000 results deep, so only windows within roughly the last
-    few weeks are reachable this way; ``WindowTooDeepError`` is raised rather than
-    silently returning a truncated partition;
+  * the API pages at most 10,000 results deep (about 2 weeks of cs.LG/CL/AI in late 2026),
+    so older windows cannot be reached this way. For those, ingest falls back to
+    *backfill* mode: one ``submittedDate`` range query per day of the window. That finds
+    every paper first submitted in the window, but NOT revisions made in the window to
+    papers submitted earlier. The manifest records the mode (``query.mode``) so a
+    backfilled partition is never mistaken for a complete one;
   * while we page, newly updated papers push older ones down, so an entry may appear on two
     adjacent pages. Duplicates are possible, losses are not; silver dedupes by (id, version).
 """
@@ -33,10 +36,12 @@ from docpulse import __version__
 from docpulse.config import ArxivSettings
 from docpulse.ingest.arxiv_client import (
     MAX_RESULTS_PER_QUERY,
+    ArxivError,
     FeedPage,
     FetchedPage,
     build_search_query,
     parse_feed,
+    submitted_range_query,
 )
 from docpulse.ingest.schedule import freshness
 from docpulse.storage import ObjectNotFound, ObjectStore
@@ -49,6 +54,11 @@ MANIFEST_NAME = "_manifest.json"
 MANIFEST_SCHEMA_VERSION = 1
 SORT_BY = "lastUpdatedDate"
 SORT_ORDER = "descending"
+MODE_RECENT = "updated_desc"  # newest-first paging: new papers and revisions
+MODE_BACKFILL = "submitted_by_day"  # per-day submittedDate queries: new papers only
+BACKFILL_SORT_BY = "submittedDate"
+BACKFILL_SORT_ORDER = "ascending"
+BACKFILL_CHUNK = timedelta(days=1)
 
 
 class BronzeIngestError(RuntimeError):
@@ -105,6 +115,7 @@ class CollectedPage:
     start_index: int
     raw: bytes
     page: FeedPage
+    query_index: int = 0  # into Collection.queries (backfill issues one query per day)
 
 
 @dataclass(frozen=True)
@@ -112,6 +123,8 @@ class Collection:
     pages: list[CollectedPage]
     stop_reason: str  # "reached_window_start" | "exhausted_results"
     total_results_reported: int
+    mode: str = MODE_RECENT
+    queries: tuple[dict[str, Any], ...] = ()  # backfill only: search_query + total per query
 
 
 def partition_prefix(ingest_date: date) -> str:
@@ -161,6 +174,83 @@ def collect_pages(
             return Collection(pages, "exhausted_results", total)
 
 
+def window_reachable(client: Any, settings: ArxivSettings, window: IngestWindow,
+                     *, max_offset: int = MAX_RESULTS_PER_QUERY) -> bool | None:
+    """One request for the deepest reachable entry. False when even that entry is newer
+    than the window start (newest-first paging cannot get there), True when it is older
+    or the result list is shorter than the limit, None when the probe itself failed."""
+    try:
+        fetched = client.fetch_page(
+            search_query=build_search_query(settings.categories), start=max_offset - 1,
+            max_results=1, sort_by=SORT_BY, sort_order=SORT_ORDER,
+        )
+    except ArxivError as exc:
+        log.warning("depth probe failed (%s); paging newest-first and falling back if too deep", exc)
+        return None
+    oldest = fetched.page.oldest_updated
+    return oldest is None or oldest < window.start
+
+
+def collect_backfill(client: Any, settings: ArxivSettings, window: IngestWindow,
+                     *, max_offset: int = MAX_RESULTS_PER_QUERY) -> Collection:
+    """Every paper first submitted in the window, one submittedDate query per day.
+    Misses revisions of older papers made in the window; see the module docstring."""
+    pages: list[CollectedPage] = []
+    queries: list[dict[str, Any]] = []
+    chunk_start = window.start
+    while chunk_start < window.end:
+        # cut at UTC midnights, so each query is one calendar day (the first and last may be partial)
+        day = chunk_start.astimezone(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+        chunk_end = min(day + BACKFILL_CHUNK, window.end)
+        query = submitted_range_query(settings.categories, chunk_start, chunk_end)
+        qi = len(queries)
+        start = 0
+        total = 0
+        while True:
+            if len(pages) >= settings.max_pages:
+                raise BronzeIngestError(
+                    f"hit max_pages={settings.max_pages} while backfilling {window.start}..{window.end}; "
+                    "refusing to publish a truncated partition (raise ARXIV_MAX_PAGES if intended)"
+                )
+            size = min(settings.page_size, max_offset - start)
+            fetched: FetchedPage = client.fetch_page(
+                search_query=query, start=start, max_results=size,
+                sort_by=BACKFILL_SORT_BY, sort_order=BACKFILL_SORT_ORDER,
+            )
+            page = fetched.page
+            total = page.total_results
+            if total > max_offset:
+                raise WindowTooDeepError(
+                    f"{total} papers submitted {chunk_start}..{chunk_end}: more than the "
+                    f"{max_offset} one query can page through"
+                )
+            pages.append(CollectedPage(start_index=start, raw=fetched.raw, page=page, query_index=qi))
+            log.info("backfill q%d page: start=%d entries=%d total=%d", qi, start, len(page.entries), total)
+            start += len(page.entries)
+            if not page.entries or start >= total:
+                break
+        queries.append({"search_query": query, "total_results_reported": total})
+        chunk_start = chunk_end
+    return Collection(
+        pages, "exhausted_results", sum(q["total_results_reported"] for q in queries),
+        mode=MODE_BACKFILL, queries=tuple(queries),
+    )
+
+
+def collect_window(client: Any, settings: ArxivSettings, window: IngestWindow,
+                   *, max_offset: int = MAX_RESULTS_PER_QUERY) -> Collection:
+    """Newest-first paging when the window is within reach, backfill when it is not."""
+    if window_reachable(client, settings, window, max_offset=max_offset) is False:
+        log.warning("window %s..%s is beyond newest-first reach: backfill mode (new papers only)",
+                    window.start, window.end)
+        return collect_backfill(client, settings, window, max_offset=max_offset)
+    try:
+        return collect_pages(client, settings, window, max_offset=max_offset)
+    except WindowTooDeepError as exc:
+        log.warning("%s; switching to backfill mode (new papers only)", exc)
+        return collect_backfill(client, settings, window, max_offset=max_offset)
+
+
 def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -183,10 +273,12 @@ def build_manifest(
     n_total = 0
     n_bytes = 0
     newest_seen: datetime | None = None
+    backfill = collection.mode == MODE_BACKFILL
     for i, cp in enumerate(collection.pages):
         page_rows.append(
             {
                 "name": f"page-{i:05d}.xml",
+                **({"query_index": cp.query_index} if backfill else {}),
                 "start_index": cp.start_index,
                 "n_entries": len(cp.page.entries),
                 "bytes": len(cp.raw),
@@ -200,7 +292,9 @@ def build_manifest(
         if cp.page.newest_updated and (newest_seen is None or cp.page.newest_updated > newest_seen):
             newest_seen = cp.page.newest_updated
         for entry in cp.page.entries:
-            if window.contains(entry.updated):
+            # backfill selects by submission time, so that is what "in the window" means there
+            stamp = (entry.published or entry.updated) if backfill else entry.updated
+            if window.contains(stamp):
                 n_in_window += 1
                 in_window_ids.add(entry.base_id)
     return {
@@ -209,12 +303,24 @@ def build_manifest(
         "source": "arxiv_api",
         "docpulse_version": __version__,
         "ingest_date": ingest_date.isoformat(),
-        "query": {
-            "search_query": build_search_query(settings.categories),
-            "sort_by": SORT_BY,
-            "sort_order": SORT_ORDER,
-            "page_size": settings.page_size,
-        },
+        "query": (
+            {
+                "mode": MODE_BACKFILL,
+                "searches": list(collection.queries),
+                "sort_by": BACKFILL_SORT_BY,
+                "sort_order": BACKFILL_SORT_ORDER,
+                "page_size": settings.page_size,
+                "limitation": "new submissions only: revisions made in the window to older papers are missing",
+            }
+            if backfill
+            else {
+                "mode": MODE_RECENT,
+                "search_query": build_search_query(settings.categories),
+                "sort_by": SORT_BY,
+                "sort_order": SORT_ORDER,
+                "page_size": settings.page_size,
+            }
+        ),
         "window": {
             "start": _iso(window.start),
             "end": _iso(window.end),
@@ -278,7 +384,7 @@ def ingest_window(
     window: IngestWindow,
     now: datetime | None = None,
 ) -> dict[str, Any]:
-    collection = collect_pages(client, settings, window)
+    collection = collect_window(client, settings, window)
     fetched_at = now or datetime.now(timezone.utc)
     return publish_partition(store, ingest_date, window, settings, collection, fetched_at)
 
@@ -293,6 +399,7 @@ def summarize_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
         "n_unique_papers_in_window": manifest["n_unique_papers_in_window"],
         "n_bytes_total": manifest["n_bytes_total"],
         "stop_reason": manifest["stop_reason"],
+        "query_mode": manifest["query"].get("mode", MODE_RECENT),
         "newest_updated_seen": manifest["freshness"]["newest_updated_seen"],
         "behind_schedule": manifest["freshness"]["behind_schedule"],
     }
