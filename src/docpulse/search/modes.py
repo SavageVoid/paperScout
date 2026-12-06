@@ -152,13 +152,17 @@ def fusion_report(
     ids = [str(row.get("arxiv_id") or "").strip() for row in vector_rows]
     missing = sum(1 for value in ids if not value)
     unique = len({value for value in ids if value})
+    # From the arms themselves, not from `fused`: an expression over len(fused)
+    # reduces algebraically to zero and could never report a vector-only row.
+    keyword_ids = {str(row.get("arxiv_id") or "").strip() for row in keyword_rows}
+    vector_only = {value for value in ids if value} - keyword_ids
     return {
         "k": RRF_K,
         "n_vector": len(vector_rows),
         "n_keyword": len(keyword_rows),
         "n_fused": len(fused),
         "n_in_both": in_both,
-        "n_vector_only": len(vector_rows) + len(keyword_rows) - len(fused) - in_both,
+        "n_vector_only": len(vector_only),
         "n_returned": len(fused),
         "n_vector_missing_id": missing,
         "n_vector_duplicates": len(vector_rows) - missing - unique,

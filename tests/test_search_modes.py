@@ -12,9 +12,11 @@ from docpulse.search.modes import (
     SORTS,
     apply_min_score,
     candidate_pool,
+    fusion_report,
     keyword_report,
     merge_keyword_rows,
     order_by_updated,
+    rrf_fuse,
 )
 
 
@@ -148,6 +150,30 @@ class ReportTests(unittest.TestCase):
     def test_missing_keys_do_not_raise(self):
         report = keyword_report({}, [])
         self.assertEqual(report["mode"], "empty")
+
+
+class FusionReportTests(unittest.TestCase):
+    """n_vector_only used to be an expression that was always zero (F-01)."""
+
+    def report(self, vector_ids, keyword_ids):
+        vector = [row(i) for i in vector_ids]
+        keyword = [row(i) for i in keyword_ids]
+        return fusion_report(vector, keyword, rrf_fuse(vector, keyword))
+
+    def test_disjoint_arms_report_every_vector_row_as_vector_only(self):
+        report = self.report(["a", "b", "c"], ["x", "y", "z"])
+        self.assertEqual(report["n_vector_only"], 3)
+        self.assertEqual(report["n_in_both"], 0)
+
+    def test_partial_overlap_counts_only_the_vector_side(self):
+        report = self.report(["a", "b", "c", "d", "e"], ["c", "x", "y"])
+        self.assertEqual(report["n_vector_only"], 4)
+        self.assertEqual(report["n_in_both"], 1)
+
+    def test_identical_arms_have_no_vector_only_rows(self):
+        report = self.report(["a", "b", "c"], ["a", "b", "c"])
+        self.assertEqual(report["n_vector_only"], 0)
+        self.assertEqual(report["n_in_both"], 3)
 
 
 class VocabularyTests(unittest.TestCase):
