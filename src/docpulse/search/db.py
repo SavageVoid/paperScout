@@ -56,6 +56,39 @@ SELECT m.arxiv_id, m.title, m.abstract, m.categories, m.published, m.updated,
 
 COUNT_SQL = "SELECT count(*) FROM {meta}"
 
+# Runs that count for a job's status: for ingest_dag only scheduled ones.
+_COUNTED = "(job <> 'ingest_dag' OR run_type = 'scheduled')"
+
+PIPELINE_JOBS_SQL = f"""
+WITH ok AS (
+  SELECT job, max(finished_at) FILTER (WHERE status = 'success') AS last_success
+    FROM pipeline_runs GROUP BY job
+)
+SELECT p.job,
+       (array_agg(p.status ORDER BY p.started_at DESC) FILTER (WHERE {_COUNTED}))[1] AS last_status,
+       max(p.finished_at) AS last_finished,
+       ok.last_success,
+       count(*) FILTER (WHERE p.status = 'failed' AND {_COUNTED}
+                          AND p.started_at > coalesce(ok.last_success, '-infinity'))
+         AS failed_since_success,
+       (count(*) FILTER (WHERE p.status = 'success' AND {_COUNTED}
+                           AND p.started_at > now() - interval '30 days'))::text
+         || ' of ' ||
+       (count(*) FILTER (WHERE p.status IN ('success', 'failed') AND {_COUNTED}
+                           AND p.started_at > now() - interval '30 days'))::text
+         AS rate_30d
+  FROM pipeline_runs p JOIN ok USING (job)
+ GROUP BY p.job, ok.last_success
+"""
+
+PIPELINE_RECENT_SQL = """
+SELECT job, run_key, status, coalesce(finished_at, started_at) AS finished_at,
+       papers_added, rows_embedded
+  FROM pipeline_runs
+ ORDER BY coalesce(finished_at, started_at) DESC NULLS LAST
+ LIMIT %s
+"""
+
 KEYWORD_META_SQL = """
 SELECT m.arxiv_id, m.title, m.abstract, m.categories, m.published, m.updated,
        m.version, m.authors
@@ -267,6 +300,31 @@ class PgSearchDb:
         except Exception as exc:  # noqa: BLE001 - health reports, it does not raise
             out["error"] = f"{type(exc).__name__}: {exc}"
         out["took_ms"] = round((time.time() - started) * 1000, 1)
+        return out
+
+    def pipeline_status(self, recent: int = 8) -> dict[str, Any]:
+        """Per-job summary and the latest runs from pipeline_runs. Never raises.
+
+        For ingest_dag only scheduled runs decide "last status" and the failure
+        streak, matching scripts/success_rate.sh: a manual run is a person
+        already watching.
+        """
+        out: dict[str, Any] = {"ledger": "error", "jobs": {}, "recent": []}
+        try:
+            with self._lock, self._cursor() as cur:
+                cur.execute("SELECT to_regclass('public.pipeline_runs') IS NOT NULL")
+                if not cur.fetchone()[0]:
+                    out["ledger"] = "missing"
+                    return out
+                cur.execute(PIPELINE_JOBS_SQL)
+                cols = [d[0] for d in cur.description]
+                out["jobs"] = {row[0]: dict(zip(cols, row, strict=True)) for row in cur.fetchall()}
+                cur.execute(PIPELINE_RECENT_SQL, (recent,))
+                cols = [d[0] for d in cur.description]
+                out["recent"] = [dict(zip(cols, row, strict=True)) for row in cur.fetchall()]
+            out["ledger"] = "ok"
+        except Exception as exc:  # noqa: BLE001 - a status page reports, it does not raise
+            out["error"] = f"{type(exc).__name__}: {exc}"
         return out
 
     def stats(self, model_fp: str) -> dict[str, Any]:

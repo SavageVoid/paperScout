@@ -101,6 +101,41 @@ def create_app(
             report["hint"] = _health_hint(report)
         return JSONResponse(report, status_code=200 if ok else 503)
 
+    def _status_report() -> dict:
+        import datetime as dt
+
+        from . import status as status_mod
+
+        now = dt.datetime.now(dt.timezone.utc)
+        health = db.health(encoder.fingerprint)
+        health["model"] = encoder.info() if hasattr(encoder, "info") else {}
+        if health.get("db") == "up" and hasattr(db, "pipeline_status"):
+            pipeline = db.pipeline_status()
+        else:
+            pipeline = {"ledger": "unavailable", "jobs": {}, "recent": []}
+        return {
+            "generated_at": now,
+            "health": health,
+            "pipeline": pipeline,
+            "verdict": status_mod.verdict(health, pipeline, now),
+        }
+
+    @app.get("/status", response_class=HTMLResponse, include_in_schema=False)
+    def status_page():
+        from .status import render
+
+        report = _status_report()
+        return HTMLResponse(render(report), status_code=200 if report["verdict"]["ok"] else 503)
+
+    @app.get("/status.json")
+    def status_json():
+        from fastapi.encoders import jsonable_encoder
+
+        report = _status_report()
+        return JSONResponse(
+            jsonable_encoder(report), status_code=200 if report["verdict"]["ok"] else 503
+        )
+
     @app.get("/search")
     def search(
         q: str | None = Query(None, min_length=MIN_QUERY_CHARS, max_length=MAX_QUERY_CHARS),
