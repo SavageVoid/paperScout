@@ -21,6 +21,8 @@
 #   DOCPULSE_STALE_HOURS  oldest acceptable age of the newest vector (default 3)
 #   DOCPULSE_TIMER_MIN    oldest acceptable finished timer run, minutes (default 90)
 #   DOCPULSE_STATE        state file (default /tmp/docpulse-watchdog.state)
+#   DOCPULSE_BACKUP_HOURS oldest acceptable finished backup, hours (default 26)
+#   DOCPULSE_DRILL_HOURS  oldest acceptable finished restore drill, hours (default 192)
 #   DOCPULSE_PG_USER      database user (default docpulse)
 #   DOCPULSE_PG_DB        database (default docpulse_embed)
 #   compose files and project name come from compose.env
@@ -36,6 +38,8 @@ HEALTH_URL=${DOCPULSE_HEALTH_URL:-http://localhost:8090/health}
 EMBED_STATUS=${DOCPULSE_EMBED_STATUS:-logs/embed_new.status}
 STALE_HOURS=${DOCPULSE_STALE_HOURS:-3}
 TIMER_MIN=${DOCPULSE_TIMER_MIN:-90}
+BACKUP_HOURS=${DOCPULSE_BACKUP_HOURS:-26}
+DRILL_HOURS=${DOCPULSE_DRILL_HOURS:-192}
 STATE=${DOCPULSE_STATE:-/tmp/docpulse-watchdog.state}
 LOG=${DOCPULSE_WATCHDOG_LOG:-logs/watchdog.log}
 mkdir -p "$(dirname -- "$LOG")" 2>/dev/null
@@ -118,6 +122,30 @@ check_timer() {
     fi
 }
 
+check_job() {  # check_job <name> <status file> <max age hours>: "<utc> rc=<code>" files
+    local name="$1" file="$2" max_h="$3" age_h rc
+    if [ ! -f "$file" ]; then
+        problems+=("$name-never-ran: $file does not exist")
+        return
+    fi
+    age_h=$(( ( $(date +%s) - $(stat -c %Y "$file") ) / 3600 ))
+    rc=$(grep -Eo 'rc=[0-9]+' "$file" | tail -1 | cut -d= -f2)
+    facts+=("${name}_age_h=$age_h" "${name}_rc=${rc:-?}")
+    if [ "$age_h" -ge "$max_h" ]; then
+        problems+=("$name-stale: last finished $name was ${age_h}h ago (limit ${max_h}h)")
+    fi
+    if [ -z "$rc" ]; then
+        problems+=("$name-status-unreadable: no rc= in $file")
+    elif [ "$rc" -ne 0 ]; then
+        problems+=("$name-failing: last $name exited rc=$rc (see logs/$name.log)")
+    fi
+}
+
+check_backups() {
+    check_job backup "${DOCPULSE_BACKUP_STATUS:-logs/backup.status}" "$BACKUP_HOURS"
+    check_job restore_drill "${DOCPULSE_DRILL_STATUS:-logs/restore_drill.status}" "$DRILL_HOURS"
+}
+
 check_containers() {
     local id state
     id=$(docker compose ps -q searchapi 2>/dev/null | head -1)
@@ -137,6 +165,7 @@ run_checks() {
     check_health
     check_counts
     check_timer
+    check_backups
     check_containers
 }
 

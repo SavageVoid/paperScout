@@ -1,4 +1,4 @@
-.PHONY: init up down reset logs ps test lint fmt smoke trigger backfill digest silver-dry silver silver-verify
+.PHONY: init up down reset logs ps test lint fmt smoke trigger backfill digest silver-dry silver silver-verify backup restore-drill
 
 COMPOSE ?= docker compose
 # Same compose files and project as the scripts; see compose.env.
@@ -34,6 +34,12 @@ trigger:  ## run the bronze DAG once now (ingests the most recent complete day)
 
 backfill:  ## (re)run bronze for ONE day: make backfill DATE=2026-10-26
 	$(COMPOSE) exec -T airflow-scheduler airflow dags backfill arxiv_bronze_ingest -s $(DATE) -e $(DATE) --reset-dagruns -y
+
+backup:  ## pg_dump the corpus to ~/docpulse-backups with a .meta sidecar, keep the last 7
+	bash scripts/backup.sh
+
+restore-drill:  ## restore the newest backup into a scratch db and check it against its sidecar
+	bash scripts/restore_drill.sh
 
 digest:  ## fingerprint of one bronze partition: make digest DATE=2026-10-28
 	$(COMPOSE) exec -T airflow-scheduler python - $(DATE) < scripts/bronze_digest.py

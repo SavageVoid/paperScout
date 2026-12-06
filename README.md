@@ -246,6 +246,14 @@ Nobody touched anything between the first line and the last. The gap in the midd
 
 **Never `dc down -v`, never `docker volume prune`.** The volumes are the corpus.
 
+**Backups are tested, not assumed.** `scripts/backup.sh` (nightly) dumps `docpulse_embed` to
+`~/docpulse-backups/` with a `.meta` sidecar of row counts, fingerprints and sha256, keeping 7.
+`scripts/restore_drill.sh` (weekly) restores the newest dump into a scratch database and fails
+unless counts, fingerprints and a nearest-neighbour query match the sidecar. The watchdog
+alerts when either is stale or failing. Both live on the same disk as the database: they
+protect against mistakes, not against losing the disk. The object store (bronze XML, silver
+Parquet) is not covered; it can be re-harvested, at arXiv's politeness rate.
+
 </details>
 
 ## Repository map

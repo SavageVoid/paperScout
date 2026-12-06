@@ -96,7 +96,8 @@ identical). That is the intended trade-off, not an oversight.
 | Database | **`docpulse_embed`** (not `docpulse`) | **Verified** |
 | Corpus intact after restart | 4,271 papers, 4,271 embeddings | **Verified** |
 | Corpus after the 6 Nov scheduled ingest | **8,274 papers, 8,274 embeddings** | **Verified** |
-| Backup | `docpulse_embed_2026-11-04.dump`, 11 MB, `pg_dump -Fc` | **Verified** |
+| Backup | `docpulse_embed_2026-11-04.dump`, 11 MB, `pg_dump -Fc` (old machine, 8,937 papers) | **Verified** |
+| Backup restores | `backup.sh`: 55.6 MB dump of 15,485 papers in ~6 s, counts read before and after under the embed lock. `restore_drill.sh`: restored in 5 s into a scratch database, `papers=15485 vectors=15485`, fingerprint `7e978d0139627414`, nearest-neighbour probe passes, scratch dropped. Refusals exercised: corrupted byte (rc 3, checksum), sidecar off by one paper (rc 1), truncated dump with a matching checksum (rc 4, pg_restore), missing sidecar (rc 2) | **Verified** |
 | Disk | 92% used, 4.8 GB free after `docker builder prune` | **Verified** |
 | Deployment | dev-grade only: unauthenticated object store, default Airflow creds | **Verified** |
 
