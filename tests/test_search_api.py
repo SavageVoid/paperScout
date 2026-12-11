@@ -63,6 +63,42 @@ class HealthTests(unittest.TestCase):
         self.assertIn("search-meta", res.json()["hint"])
 
 
+class LivenessReadinessTests(unittest.TestCase):
+    """/livez answers for the process; /readyz (= /health) answers for the data."""
+
+    def test_livez_is_200_with_the_database_down(self):
+        db = FakeSearchDb(db_up=False)
+        res = client(db).get("/livez")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.json()["status"], "alive")
+        self.assertEqual(db.health_calls, 0, "/livez must not touch the database")
+
+    def test_readyz_is_503_with_the_database_down(self):
+        res = client(FakeSearchDb(db_up=False)).get("/readyz")
+        self.assertEqual(res.status_code, 503)
+        body = res.json()
+        self.assertFalse(body["ok"])
+        self.assertEqual(body["db"], "down")
+        self.assertIn("hint", body)
+
+    def test_readyz_is_200_when_healthy(self):
+        res = client().get("/readyz")
+        self.assertEqual(res.status_code, 200)
+        self.assertTrue(res.json()["ok"])
+
+    def test_health_and_readyz_give_the_same_verdict(self):
+        for db in (FakeSearchDb(), FakeSearchDb(db_up=False), FakeSearchDb(n_vectors=0)):
+            c = client(db)
+            health, ready = c.get("/health"), c.get("/readyz")
+            with self.subTest(db_up=db.db_up, n_vectors=db.n_vectors):
+                self.assertEqual(health.status_code, ready.status_code)
+                drop = {"uptime_s", "query_cache"}
+                self.assertEqual(
+                    {k: v for k, v in health.json().items() if k not in drop},
+                    {k: v for k, v in ready.json().items() if k not in drop},
+                )
+
+
 class SearchTests(unittest.TestCase):
     def test_search_returns_the_documented_shape(self):
         res = client().get("/search", params={"q": "sparse attention"})

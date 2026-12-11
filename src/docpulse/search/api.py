@@ -83,8 +83,28 @@ def create_app(
     def index() -> str:
         return INDEX_HTML
 
+    # Liveness and readiness are different questions. /livez: is this process able
+    # to answer at all? It never touches the database, so a Postgres outage does not
+    # make a supervisor restart a healthy process. /readyz (and /health, kept for
+    # scripts and bookmarks): should traffic come here? 503 while the database is
+    # down, empty, on another model, or missing metadata.
+    #
+    # /livez is a plain ``def`` on purpose: it then runs in the same threadpool as
+    # the search handlers, so if that pool is wedged, /livez hangs and the process
+    # is correctly reported dead.
+    @app.get("/livez")
+    def livez():
+        return {"status": "alive", "uptime_s": round(time.time() - app.state.started_at, 1)}
+
+    @app.get("/readyz")
+    def readyz():
+        return _readiness_response()
+
     @app.get("/health")
     def health():
+        return _readiness_response()
+
+    def _readiness_response() -> JSONResponse:
         report = db.health(encoder.fingerprint)
         report["model"] = encoder.info() if hasattr(encoder, "info") else {}
         report["query_cache"] = query_encoder.stats()

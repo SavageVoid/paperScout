@@ -34,12 +34,15 @@ class FakeSearchDb:
         model_fps: list[str] | None = None,
         metadata_loaded: bool = True,
         search_error: Exception | None = None,
+        db_up: bool = True,
     ):
         self.rows = sample_rows() if rows is None else rows
         self.n_vectors = n_vectors
         self.model_fps = model_fps
         self.metadata_loaded = metadata_loaded
         self.search_error = search_error
+        self.db_up = db_up
+        self.health_calls = 0
         self.calls: list[dict] = []
         self.connected = False
         self.closed = False
@@ -70,6 +73,17 @@ class FakeSearchDb:
         return None
 
     def health(self, model_fp: str) -> dict:
+        self.health_calls += 1
+        if not self.db_up:  # the shape PgSearchDb.health returns when it cannot connect
+            return {
+                "db": "down",
+                "n_vectors": 0,
+                "n_meta": 0,
+                "metadata_loaded": False,
+                "model_matches": False,
+                "took_ms": 0.0,
+                "error": "OperationalError: connection refused",
+            }
         return {
             "db": "up",
             "n_vectors": self.n_vectors,
