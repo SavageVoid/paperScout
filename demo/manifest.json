@@ -1,0 +1,24 @@
+{
+  "version": "v1",
+  "asset": "docpulse-demo-v1.sql.gz",
+  "url": "https://github.com/SavageVoid/paperScout/releases/download/demo-data-v1/docpulse-demo-v1.sql.gz",
+  "sha256": "52ae30e49dae8878882a2e2afd245a065304e46f4be5c492a3fcdc48e8825de5",
+  "bytes": 10537618,
+  "n_papers": 4160,
+  "n_expected": 160,
+  "expected_ids_sha256": "dd928d7751257b20e4d0b0e800f6df09b367a5e4140e42211009d3bff77540b9",
+  "n_distractors": 4000,
+  "corpus_n_papers_at_export": 26372,
+  "model_fp": "7e978d0139627414",
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "selection": "every eval-set expected paper + distractors by md5(arxiv_id) order",
+  "eval_sets": {
+    "eval/golden.json": "589ca4216f76b954a878261d348c1313954879a359f9285c3141910e1426f0f3",
+    "eval/graded_pool.json": "8302e30c847b1d691e61ceb2e145e88c000fd065bdaf3fd3805e66f57403b052",
+    "eval/paraphrase.json": "405e91726cc245471834abc864a027c820cea677424f6a9829ff6e426859240e",
+    "eval/paraphrase100.json": "634f2c5a3d9a5e8444e039a5cc1e2e61285eb70758d7be2fbc0c0c206414138c",
+    "eval/paraphrase30.json": "8609fc13faff66b1dd1fc5b66d158fd1347ed5401b2fe533c94182e8f83e93dc"
+  },
+  "exported_at": "2026-12-11T01:36:29+00:00"
+}
