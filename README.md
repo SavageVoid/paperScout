@@ -6,6 +6,10 @@
 Harvest → silver → Postgres → embeddings → three retrieval modes, each one measured.</p>
 
 <p>
+  <a href="https://github.com/SavageVoid/paperScout/actions/workflows/ci.yml"><img src="https://github.com/SavageVoid/paperScout/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status on main"/></a>
+</p>
+
+<p>
   <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11"/>
   <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL 16"/>
   <img src="https://img.shields.io/badge/pgvector-enabled-008BB9?style=for-the-badge&logo=postgresql&logoColor=white" alt="pgvector"/>
@@ -19,7 +23,7 @@ Harvest → silver → Postgres → embeddings → three retrieval modes, each o
   <img src="https://img.shields.io/badge/23%2C161-PAPERS-0969da?style=for-the-badge" alt="23,161 papers"/>
   <img src="https://img.shields.io/badge/23%2C161-VECTORS-0969da?style=for-the-badge" alt="23,161 vectors"/>
   <img src="https://img.shields.io/badge/60-MONTHS-bf8700?style=for-the-badge" alt="60 months"/>
-  <img src="https://img.shields.io/badge/496-TESTS_IN_CI-1a7f37?style=for-the-badge" alt="496 tests in CI"/>
+  <img src="https://img.shields.io/badge/504-TESTS_IN_CI-1a7f37?style=for-the-badge" alt="504 tests in CI"/>
   <img src="https://img.shields.io/badge/MRR_1.000-EXACT_TITLES-8250df?style=for-the-badge" alt="MRR 1.000 on exact titles"/>
   <a href="#known-limits"><img src="https://img.shields.io/badge/0-QUARANTINED-57606a?style=for-the-badge" alt="0 quarantined: the gate has never fired on real data; make chaos fires it"/></a>
 </p>
@@ -308,12 +312,11 @@ Nobody touched anything between the first line and the last. The gap in the midd
 1. **No RAG, no generation.** Retrieval only; nothing writes an answer.
 2. **Semantic retrieval is weak on abstract-level and oblique queries** — 0.400 and 0.200 recall@10. Measured, published, and attributed to two known causes.
 3. **Precision is measured only provisionally.** nDCG@10 / P@10 exist for 130 topical queries ([EVAL.md](EVAL.md#graded-relevance-ndcg10-and-p10-provisional)), but 2,731 of 2,861 grades are proposed and unconfirmed by a person, and 100 of the queries were written by an LLM.
-4. **CI is defined but has not run on GitHub yet.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml): ruff; all 496 tests including the database tests against a throwaway pgvector, failing if any test is skipped; compose config, script syntax and the watchdog self-test. Rehearsed locally; it runs once `main` is pushed.
-5. **Quarantine has never fired on real data.** 0 of 13,000 entries were bad. It fires in `make chaos` (see [Chaos suite](#chaos-suite)), through the real build — not yet on anything arXiv sent.
-6. **Backfilled days lack revisions.** arXiv stops paging at 10,000 results (~2 weeks), so an older day is re-fetched by submission date, one query per day: every new paper, but not revisions made that day to older papers. The partition's manifest says `"mode": "submitted_by_day"` when this happened (Nov 16–18 2026 so far).
-7. **No ANN index, by design.** `paper_embeddings` has only its primary key and a `model_fp` btree, so every vector query is an exact scan (~50 ms at 15,485 rows). Right at this size; not at a million.
-8. **Accents are not folded:** `Herve Panetto` will not find `Hervé Panetto`. **Homonyms are unresolvable** — arXiv ships no author identifiers.
-9. **No authentication.** Dev-grade: unauthenticated object store, default Airflow credentials, single node.
+4. **Quarantine has never fired on real data.** 0 of 13,000 entries were bad. It fires in `make chaos` (see [Chaos suite](#chaos-suite)), through the real build — not yet on anything arXiv sent.
+5. **Backfilled days lack revisions.** arXiv stops paging at 10,000 results (~2 weeks), so an older day is re-fetched by submission date, one query per day: every new paper, but not revisions made that day to older papers. The partition's manifest says `"mode": "submitted_by_day"` when this happened (Nov 16–18 2026 so far).
+6. **No ANN index, by design.** `paper_embeddings` has only its primary key and a `model_fp` btree, so every vector query is an exact scan (~50 ms at 15,485 rows). Right at this size; not at a million.
+7. **Accents are not folded:** `Herve Panetto` will not find `Hervé Panetto`. **Homonyms are unresolvable** — arXiv ships no author identifiers.
+8. **No authentication.** Dev-grade: unauthenticated object store, default Airflow credentials, single node.
 
 ## Design decisions
 
@@ -409,8 +412,8 @@ docs/journal/         day-by-day narratives and checkpoints
 ## Tests
 
 ```bash
-PYTHONPATH=src python3 -m pytest -q      # 488 pass, 8 DB tests skip without DOCPULSE_TEST_PG_DSN (CI runs all 496)
-ruff check src scripts dags tests        # clean
+PYTHONPATH=src python3 -m pytest -q      # 496 pass, 8 DB tests skip without DOCPULSE_TEST_PG_DSN (CI runs all 504: see the badge)
+ruff check . && ruff format --check .  # clean; same as make lint and CI
 ```
 
 DB-backed suites run against a scratch `docpulse_test` database, so they never touch the corpus.
