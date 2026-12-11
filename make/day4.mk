@@ -1,6 +1,6 @@
 # Day 4 (search API) make targets.
 #
-#   make -f day4.mk search-build     # once: adds fastapi/uvicorn to the embedder image
+#   make -f day4.mk search-build     # build the self-contained search image (docker/search/Dockerfile)
 #   make -f day4.mk search-meta      # load titles/abstracts into postgres
 #   make -f day4.mk search-up        # start on http://localhost:8080
 #
@@ -22,12 +22,12 @@ SEARCH_PSQL_USER  ?= docpulse
 
 search-help:
 	@echo "Day 4 targets:"
-	@echo "  search-build             rebuild the embedder image with fastapi/uvicorn (once)"
+	@echo "  search-build             build the search image (rebuild after code changes)"
 	@echo "  search-meta              load paper titles/abstracts into postgres"
 	@echo "  search-up                start the API (http://localhost:8080)"
 	@echo "  search-down              stop it"
 	@echo "  search-logs              follow container logs"
-	@echo "  search-test              Day 4 tests inside the container"
+	@echo "  search-test              Day 4 tests inside the embedder container"
 	@echo "  search-smoke             curl /health and one real query"
 	@echo "  search-stats             curl /stats"
 	@echo "  search-index             opt-in: create the HNSW index (only pays off >100k rows)"
@@ -35,16 +35,18 @@ search-help:
 	@echo ""
 	@echo "Pass flags through, e.g. make -f day4.mk search-meta SEARCH_META_ARGS='--prune'"
 
-# The API needs fastapi+uvicorn; they are pinned in requirements-embed.txt, so the
-# shared image gets rebuilt once. Layers below the pip step stay cached.
+# The API image carries its own source (docker/search/Dockerfile), so a code change
+# needs a rebuild: search-build, then search-up. Only the last layer rebuilds.
 search-build:
-	$(COMPOSE_SEARCH) build embedder
+	$(COMPOSE_SEARCH) build searchapi
 
+# One-off jobs run in the embedder image: it has scripts/ and tests/ mounted, the
+# S3 credentials, and pyarrow/boto3, none of which the slim API image carries.
 search-meta:
-	$(SEARCH_RUN) searchapi python /opt/docpulse/scripts/day4_load_meta.py $(SEARCH_META_ARGS)
+	$(SEARCH_RUN) embedder python /opt/docpulse/scripts/day4_load_meta.py $(SEARCH_META_ARGS)
 
 search-up:
-	SEARCH_PUBLISH=$(SEARCH_PUBLISH) $(COMPOSE_SEARCH) up -d searchapi
+	SEARCH_PUBLISH=$(SEARCH_PUBLISH) $(COMPOSE_SEARCH) up -d --build searchapi
 	@printf "waiting for the API"
 	@i=0; while :; do \
 	  code=$$(curl -sS -o /dev/null -m 2 -w '%{http_code}' $(SEARCH_URL)/health 2>/dev/null || echo 000); \
@@ -72,7 +74,7 @@ search-logs:
 	$(COMPOSE_SEARCH) logs -f --tail=100 searchapi
 
 search-test:
-	$(SEARCH_RUN) searchapi python -m pytest -q -p no:cacheprovider \
+	$(SEARCH_RUN) embedder python -m pytest -q -p no:cacheprovider \
 		/opt/docpulse/tests/test_search_config.py \
 		/opt/docpulse/tests/test_search_query.py \
 		/opt/docpulse/tests/test_search_api.py
@@ -101,4 +103,4 @@ search-index:
 		"ANALYZE paper_embeddings;"
 
 search-shell:
-	$(SEARCH_RUN) searchapi bash
+	$(COMPOSE_SEARCH) exec searchapi bash

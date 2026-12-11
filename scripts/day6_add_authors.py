@@ -12,8 +12,8 @@ the Day-5 keyword probe measured, and changing it would invalidate those numbers
 
 Dry run first -- it touches no database and prints the measurements:
 
-    docker compose ... exec searchapi python /tmp/day6_add_authors.py --s3 --dry-run
-    docker compose ... exec searchapi python /tmp/day6_add_authors.py --s3 --apply
+    docker compose ... run --rm embedder python /opt/docpulse/scripts/day6_add_authors.py --s3 --dry-run
+    docker compose ... run --rm embedder python /opt/docpulse/scripts/day6_add_authors.py --s3 --apply
 
 Why the newest version wins: the bronze harvest returned 13,012 records for 4,271
 papers. Keeping whichever record was read first would preserve stale author lists

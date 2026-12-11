@@ -17,7 +17,7 @@ out, and answers three questions before we add a column or a query path:
 Two sources, same report:
 
     # object store (SeaweedFS/S3), the way the pipeline actually stores data
-    docker compose ... exec searchapi python /opt/docpulse/scripts/day6_authors_probe.py \
+    docker compose ... run --rm embedder python /opt/docpulse/scripts/day6_authors_probe.py \
         --s3 --prefix bronze
 
     # a local directory, if the harvest landed on disk
@@ -235,7 +235,7 @@ def open_s3():
         raise SystemExit(
             f"ERROR: cannot import the project's storage layer ({exc}).\n"
             "Run this inside the app container, where the package is installed:\n"
-            "  docker compose ... exec searchapi python /opt/docpulse/scripts/"
+            "  docker compose ... run --rm embedder python /opt/docpulse/scripts/"
             "day6_authors_probe.py --s3 --prefix bronze"
         ) from exc
     return S3Store.from_settings(StorageSettings.from_env())

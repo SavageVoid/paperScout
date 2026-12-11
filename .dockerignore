@@ -3,3 +3,6 @@
 data/
 tests/
 **/__pycache__
+.venv
+logs/
+my md's/

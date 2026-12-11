@@ -116,7 +116,7 @@ fi
 
 log "up to $((papers - vectors)) rows without a vector; embedding"
 
-OUT=$("${COMPOSE[@]}" run --rm searchapi python -m docpulse.embed.cli build 2>&1)
+OUT=$("${COMPOSE[@]}" run --rm embedder python -m docpulse.embed.cli build 2>&1)
 rc=$?
 printf '%s\n' "$OUT" >> "$LOG"
 

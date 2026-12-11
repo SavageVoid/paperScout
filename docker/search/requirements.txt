@@ -1,0 +1,20 @@
+# Runtime dependencies of the search image (docker/search/Dockerfile) and nothing
+# else: no pyarrow, boto3 or pytest. torch is pinned in the Dockerfile because it
+# comes from the PyTorch CPU index.
+#
+# Every line must match requirements-embed.txt or requirements-search.txt exactly:
+# the API encodes queries with the same library versions the embedder used for the
+# stored vectors. tests/test_search_image.py enforces that.
+
+sentence-transformers>=6.2,<7
+transformers>=5,<6
+huggingface-hub>=2,<3
+tokenizers>=0.22
+safetensors>=0.4
+
+psycopg[binary]>=3.3,<4
+pgvector>=0.5,<0.6
+
+fastapi==0.162.0
+pydantic==2.14.4
+uvicorn[standard]==0.54.0
