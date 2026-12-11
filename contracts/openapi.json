@@ -1,0 +1,1381 @@
+{
+  "components": {
+    "schemas": {
+      "AuthorInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "exact",
+              "partial",
+              "empty"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "total_matches": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "filled only when the answer hit the limit",
+            "title": "Total Matches"
+          }
+        },
+        "required": [
+          "mode",
+          "key",
+          "total_matches"
+        ],
+        "title": "AuthorInfo",
+        "type": "object"
+      },
+      "Filters": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Until"
+          }
+        },
+        "required": [
+          "category",
+          "since",
+          "until"
+        ],
+        "title": "Filters",
+        "type": "object"
+      },
+      "FusionHead": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "rrf_ranks": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rrf Ranks"
+          },
+          "rrf_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rrf Score"
+          }
+        },
+        "required": [
+          "id",
+          "rrf_ranks",
+          "rrf_score"
+        ],
+        "title": "FusionHead",
+        "type": "object"
+      },
+      "FusionInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "head": {
+            "items": {
+              "$ref": "#/components/schemas/FusionHead"
+            },
+            "title": "Head",
+            "type": "array"
+          },
+          "k": {
+            "title": "K",
+            "type": "integer"
+          },
+          "n_fused": {
+            "title": "N Fused",
+            "type": "integer"
+          },
+          "n_in_both": {
+            "title": "N In Both",
+            "type": "integer"
+          },
+          "n_keyword": {
+            "title": "N Keyword",
+            "type": "integer"
+          },
+          "n_returned": {
+            "title": "N Returned",
+            "type": "integer"
+          },
+          "n_vector": {
+            "title": "N Vector",
+            "type": "integer"
+          },
+          "n_vector_duplicates": {
+            "title": "N Vector Duplicates",
+            "type": "integer"
+          },
+          "n_vector_missing_id": {
+            "title": "N Vector Missing Id",
+            "type": "integer"
+          },
+          "n_vector_only": {
+            "title": "N Vector Only",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "k",
+          "n_vector",
+          "n_keyword",
+          "n_fused",
+          "n_in_both",
+          "n_vector_only",
+          "n_returned",
+          "n_vector_missing_id",
+          "n_vector_duplicates",
+          "head"
+        ],
+        "title": "FusionInfo",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "KeywordCoverage": {
+        "additionalProperties": false,
+        "properties": {
+          "arxiv_id": {
+            "title": "Arxiv Id",
+            "type": "string"
+          },
+          "matched": {
+            "title": "Matched",
+            "type": "integer"
+          },
+          "of": {
+            "title": "Of",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "arxiv_id",
+          "matched",
+          "of"
+        ],
+        "title": "KeywordCoverage",
+        "type": "object"
+      },
+      "KeywordInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "coverage": {
+            "items": {
+              "$ref": "#/components/schemas/KeywordCoverage"
+            },
+            "title": "Coverage",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "strict",
+              "relaxed",
+              "empty"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "n_exact": {
+            "title": "N Exact",
+            "type": "integer"
+          },
+          "n_returned": {
+            "title": "N Returned",
+            "type": "integer"
+          },
+          "stems": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Stems",
+            "type": "array"
+          }
+        },
+        "required": [
+          "mode",
+          "stems",
+          "n_exact",
+          "n_returned",
+          "coverage"
+        ],
+        "title": "KeywordInfo",
+        "type": "object"
+      },
+      "ModelInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "dim": {
+            "title": "Dim",
+            "type": "integer"
+          },
+          "fingerprint": {
+            "description": "hash of model, revision, dim and text template; matches stored vectors",
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "id": {
+            "description": "Hugging Face model ID",
+            "title": "Id",
+            "type": "string"
+          },
+          "revision": {
+            "description": "pinned model commit",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "fingerprint",
+          "dim"
+        ],
+        "title": "ModelInfo",
+        "type": "object"
+      },
+      "PaperResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "abstract": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abstract"
+          },
+          "arxiv_id": {
+            "title": "Arxiv Id",
+            "type": "string"
+          },
+          "authors": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authors"
+          },
+          "categories": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categories"
+          },
+          "has_vector": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Has Vector"
+          },
+          "model_fp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "fingerprint of the stored vector; null when not embedded",
+            "title": "Model Fp"
+          },
+          "published": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ISO 8601",
+            "title": "Published"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "updated": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ISO 8601",
+            "title": "Updated"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          }
+        },
+        "required": [
+          "arxiv_id",
+          "title",
+          "abstract",
+          "categories",
+          "published",
+          "updated",
+          "authors",
+          "version",
+          "model_fp",
+          "has_vector"
+        ],
+        "title": "PaperResponse",
+        "type": "object"
+      },
+      "PublicSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "cache_size": {
+            "title": "Cache Size",
+            "type": "integer"
+          },
+          "default_limit": {
+            "title": "Default Limit",
+            "type": "integer"
+          },
+          "dim": {
+            "title": "Dim",
+            "type": "integer"
+          },
+          "dsn": {
+            "description": "password redacted",
+            "title": "Dsn",
+            "type": "string"
+          },
+          "max_limit": {
+            "title": "Max Limit",
+            "type": "integer"
+          },
+          "meta_table": {
+            "title": "Meta Table",
+            "type": "string"
+          },
+          "model_id": {
+            "title": "Model Id",
+            "type": "string"
+          },
+          "model_revision": {
+            "title": "Model Revision",
+            "type": "string"
+          },
+          "port": {
+            "title": "Port",
+            "type": "integer"
+          },
+          "table": {
+            "title": "Table",
+            "type": "string"
+          }
+        },
+        "required": [
+          "port",
+          "table",
+          "meta_table",
+          "default_limit",
+          "max_limit",
+          "cache_size",
+          "dim",
+          "model_id",
+          "model_revision",
+          "dsn"
+        ],
+        "title": "PublicSettings",
+        "type": "object"
+      },
+      "QueryCacheStats": {
+        "additionalProperties": false,
+        "properties": {
+          "capacity": {
+            "title": "Capacity",
+            "type": "integer"
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "hit_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hit Rate"
+          },
+          "hits": {
+            "title": "Hits",
+            "type": "integer"
+          },
+          "misses": {
+            "title": "Misses",
+            "type": "integer"
+          },
+          "size": {
+            "title": "Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "size",
+          "capacity",
+          "hits",
+          "misses",
+          "hit_rate",
+          "fingerprint"
+        ],
+        "title": "QueryCacheStats",
+        "type": "object"
+      },
+      "QueryPrefix": {
+        "additionalProperties": false,
+        "properties": {
+          "applied": {
+            "title": "Applied",
+            "type": "boolean"
+          },
+          "text": {
+            "description": "instruction prepended to the query before encoding; empty when not applied",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "applied",
+          "text"
+        ],
+        "title": "QueryPrefix",
+        "type": "object"
+      },
+      "RerankInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "applied": {
+            "title": "Applied",
+            "type": "boolean"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "movement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RerankMovement"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "n_in": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "N In"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "took_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Took Ms"
+          }
+        },
+        "required": [
+          "applied"
+        ],
+        "title": "RerankInfo",
+        "type": "object"
+      },
+      "RerankMovement": {
+        "additionalProperties": false,
+        "properties": {
+          "max_move": {
+            "title": "Max Move",
+            "type": "integer"
+          },
+          "moved": {
+            "title": "Moved",
+            "type": "integer"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "n",
+          "max_move",
+          "moved"
+        ],
+        "title": "RerankMovement",
+        "type": "object"
+      },
+      "SearchResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "author": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuthorInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "filters": {
+            "$ref": "#/components/schemas/Filters"
+          },
+          "fusion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FusionInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "keyword": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KeywordInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "limit_requested": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit Requested"
+          },
+          "min_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Score"
+          },
+          "mode": {
+            "enum": [
+              "vector",
+              "keyword",
+              "hybrid",
+              "author"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelInfo"
+          },
+          "n_returned": {
+            "title": "N Returned",
+            "type": "integer"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "query_prefix": {
+            "$ref": "#/components/schemas/QueryPrefix"
+          },
+          "rerank": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RerankInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/SearchResult"
+            },
+            "title": "Results",
+            "type": "array"
+          },
+          "sort": {
+            "enum": [
+              "relevance",
+              "updated"
+            ],
+            "title": "Sort",
+            "type": "string"
+          },
+          "took_ms": {
+            "title": "Took Ms",
+            "type": "number"
+          }
+        },
+        "required": [
+          "query",
+          "mode",
+          "sort",
+          "model",
+          "limit",
+          "limit_requested",
+          "filters",
+          "min_score",
+          "rerank",
+          "fusion",
+          "query_prefix",
+          "keyword",
+          "author",
+          "n_returned",
+          "took_ms",
+          "results"
+        ],
+        "title": "SearchResponse",
+        "type": "object"
+      },
+      "SearchResult": {
+        "additionalProperties": false,
+        "properties": {
+          "abstract": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "present when include_abstract=true",
+            "title": "Abstract"
+          },
+          "arms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "hybrid only: how many arms found this paper",
+            "title": "Arms"
+          },
+          "arxiv_id": {
+            "title": "Arxiv Id",
+            "type": "string"
+          },
+          "authors": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Authors",
+            "type": "array"
+          },
+          "categories": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "space-separated arXiv categories",
+            "title": "Categories"
+          },
+          "published": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ISO 8601",
+            "title": "Published"
+          },
+          "rrf_ranks": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "hybrid only: arm index (0 vector, 1 keyword) -> rank",
+            "title": "Rrf Ranks"
+          },
+          "rrf_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "hybrid only",
+            "title": "Rrf Score"
+          },
+          "score": {
+            "description": "cosine similarity (vector), ts_rank_cd (keyword) or RRF score (hybrid)",
+            "title": "Score",
+            "type": "number"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "updated": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ISO 8601",
+            "title": "Updated"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          }
+        },
+        "required": [
+          "arxiv_id",
+          "title",
+          "categories",
+          "published",
+          "updated",
+          "version",
+          "authors",
+          "score"
+        ],
+        "title": "SearchResult",
+        "type": "object"
+      },
+      "StatsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "avg_dims": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Dims"
+          },
+          "model_fp": {
+            "title": "Model Fp",
+            "type": "string"
+          },
+          "n_meta": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "absent until paper_meta exists",
+            "title": "N Meta"
+          },
+          "n_papers": {
+            "title": "N Papers",
+            "type": "integer"
+          },
+          "n_rows": {
+            "title": "N Rows",
+            "type": "integer"
+          },
+          "query_cache": {
+            "$ref": "#/components/schemas/QueryCacheStats"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/PublicSettings"
+          }
+        },
+        "required": [
+          "n_rows",
+          "n_papers",
+          "avg_dims",
+          "model_fp",
+          "query_cache",
+          "settings"
+        ],
+        "title": "StatsResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Semantic search over the Day 3 embedding table.",
+    "title": "DocPulse search",
+    "version": "0.2.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/livez": {
+      "get": {
+        "operationId": "livez_livez_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Livez"
+      }
+    },
+    "/readyz": {
+      "get": {
+        "operationId": "readyz_readyz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Readyz"
+      }
+    },
+    "/status.json": {
+      "get": {
+        "operationId": "status_json_status_json_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Status Json"
+      }
+    },
+    "/v1/papers/{arxiv_id}": {
+      "get": {
+        "operationId": "paper_v1_papers__arxiv_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "arxiv_id",
+            "required": true,
+            "schema": {
+              "title": "Arxiv Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaperResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "One paper by arXiv ID",
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/v1/search": {
+      "get": {
+        "operationId": "search_v1_search_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 512,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "description": "author name",
+            "in": "query",
+            "name": "author",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "author name",
+              "title": "Author"
+            }
+          },
+          {
+            "description": "re-score the top candidates with a cross-encoder",
+            "in": "query",
+            "name": "rerank",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "re-score the top candidates with a cross-encoder",
+              "title": "Rerank",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "apply the bge query instruction before encoding",
+            "in": "query",
+            "name": "prefix",
+            "required": false,
+            "schema": {
+              "default": true,
+              "description": "apply the bge query instruction before encoding",
+              "title": "Prefix",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Limit"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "description": "YYYY-MM-DD",
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "YYYY-MM-DD",
+              "title": "Since"
+            }
+          },
+          {
+            "description": "YYYY-MM-DD",
+            "in": "query",
+            "name": "until",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "YYYY-MM-DD",
+              "title": "Until"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_abstract",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Include Abstract",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "vector | keyword",
+            "in": "query",
+            "name": "mode",
+            "required": false,
+            "schema": {
+              "default": "vector",
+              "description": "vector | keyword",
+              "title": "Mode",
+              "type": "string"
+            }
+          },
+          {
+            "description": "relevance | updated",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "relevance",
+              "description": "relevance | updated",
+              "title": "Sort",
+              "type": "string"
+            }
+          },
+          {
+            "description": "cosine floor, vector mode only",
+            "in": "query",
+            "name": "min_score",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 1.0,
+                  "minimum": -1.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "cosine floor, vector mode only",
+              "title": "Min Score"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search papers",
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/v1/stats": {
+      "get": {
+        "operationId": "stats_v1_stats_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Corpus and cache statistics",
+        "tags": [
+          "v1"
+        ]
+      }
+    }
+  }
+}

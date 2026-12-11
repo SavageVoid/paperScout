@@ -16,7 +16,7 @@ from typing import Any
 
 from . import access_log
 from .config import MAX_QUERY_CHARS, MIN_QUERY_CHARS, SearchSettings
-from .db import rows_to_results
+from .db import _iso, rows_to_results
 from .page import INDEX_HTML
 from .query import QueryEncoder, normalise_query
 
@@ -34,6 +34,9 @@ if QUERY_PREFIX and not QUERY_PREFIX.endswith(" "):
 
 DEFAULT_ABSTRACT_RESULTS = 3
 
+# The contract version: bump with any change to contracts/openapi.json.
+API_VERSION = "0.2.0"
+
 
 def create_app(
     *,
@@ -46,6 +49,8 @@ def create_app(
 
     from fastapi import FastAPI, HTTPException, Query
     from fastapi.responses import HTMLResponse, JSONResponse
+
+    from . import schemas  # pydantic: imported with fastapi, not at module load
 
     settings = settings or SearchSettings.from_env()
 
@@ -76,7 +81,7 @@ def create_app(
 
     app = FastAPI(
         title="DocPulse search",
-        version="0.1.0",
+        version=API_VERSION,
         description="Semantic search over the Day 3 embedding table.",
         lifespan=lifespan,
     )
@@ -162,7 +167,6 @@ def create_app(
         report = _status_report()
         return JSONResponse(jsonable_encoder(report), status_code=200 if report["verdict"]["ok"] else 503)
 
-    @app.get("/search")
     def search(
         request: Request,
         q: str | None = Query(None, min_length=MIN_QUERY_CHARS, max_length=MAX_QUERY_CHARS),
@@ -378,14 +382,17 @@ def create_app(
             "results": results,
         }
 
-    @app.get("/papers/{arxiv_id}")
     def paper(arxiv_id: str) -> dict[str, Any]:
         row = db.paper(arxiv_id)
         if row is None:
             raise HTTPException(status_code=404, detail=f"no paper {arxiv_id!r}")
+        # The same ISO strings jsonable_encoder would produce, made explicit so
+        # the typed /v1 route and the legacy one serialise dates identically.
+        for key in ("published", "updated"):
+            if key in row:
+                row[key] = _iso(row[key])
         return row
 
-    @app.get("/stats")
     def stats() -> dict[str, Any]:
         try:
             out = db.stats(encoder.fingerprint)
@@ -394,6 +401,29 @@ def create_app(
         out["query_cache"] = query_encoder.stats()
         out["settings"] = settings.public()
         return out
+
+    # /v1 is the pinned contract: responses are validated against the models in
+    # schemas.py and published in OpenAPI. The unversioned paths are the same
+    # handlers, unvalidated and hidden from the schema, kept so day8_eval.py, the
+    # status page and bookmarks keep working.
+    # exclude_unset: optional keys a handler did not send (rrf_*, abstract, n_meta)
+    # stay absent rather than turning into nulls, so both paths emit the same JSON.
+    versioned = (
+        ("/search", search, schemas.SearchResponse, "Search papers"),
+        ("/papers/{arxiv_id}", paper, schemas.PaperResponse, "One paper by arXiv ID"),
+        ("/stats", stats, schemas.StatsResponse, "Corpus and cache statistics"),
+    )
+    for path, handler, model, summary in versioned:
+        app.add_api_route(
+            f"/v1{path}",
+            handler,
+            methods=["GET"],
+            response_model=model,
+            response_model_exclude_unset=True,
+            summary=summary,
+            tags=["v1"],
+        )
+        app.add_api_route(path, handler, methods=["GET"], include_in_schema=False)
 
     return app
 

@@ -62,11 +62,42 @@ class FakeSearchDb:
             raise self.search_error
         return self.rows[: kwargs["limit"]]
 
+    def search_keyword(self, *, query, limit, category=None, since=None, until=None, sort="relevance"):
+        from docpulse.search.modes import keyword_report
+
+        self.calls.append({"arm": "keyword", "query": query, "limit": limit, "sort": sort})
+        if self.search_error is not None:
+            raise self.search_error
+        # Reverse order, so the keyword arm disagrees with the vector arm and the
+        # hybrid fusion has something to merge.
+        rows = [dict(r) for r in reversed(self.rows)][:limit]
+        found = {
+            "mode": "strict",
+            "stems": query.lower().split(),
+            "rows": [{"arxiv_id": r["arxiv_id"], "coverage": 1, "total": 1} for r in rows],
+        }
+        return rows, keyword_report(found, rows)
+
+    def search_author(self, *, author, limit, category=None, since=None, until=None):
+        self.calls.append({"arm": "author", "author": author, "limit": limit})
+        rows = [
+            {"arxiv_id": r["arxiv_id"], "title": r["title"], "authors": [author], "score": 1.0}
+            for r in self.rows[:limit]
+        ]
+        return {
+            "mode": "exact" if rows else "empty",
+            "author": author,
+            "key": author.lower(),
+            "rows": rows,
+            "total_matches": None,
+        }
+
     def paper(self, arxiv_id):
         for row in self.rows:
             if row["arxiv_id"] == arxiv_id:
                 out = dict(row)
                 out.pop("score", None)
+                out.setdefault("authors", [])  # PAPER_SQL always selects m.authors
                 out["has_vector"] = True
                 out["model_fp"] = "fake"
                 return out
