@@ -93,11 +93,28 @@ October 2026.
 
 </details>
 
-The search image is also published, so the API can run without building anything. It needs a
-Postgres database with the DocPulse schema to answer queries:
+### The search image
+
+The API is also published as a Docker image, so it can run without cloning or building:
 
 ```bash
-docker pull ghcr.io/savagevoid/docpulse-search:main
+docker pull ghcr.io/savagevoid/docpulse-search:v0.2.0
+```
+
+| | |
+|---|---|
+| **contains** | Python 3.12, CPU-only PyTorch, sentence-transformers, FastAPI and uvicorn, psycopg with pgvector, and the `docpulse` source. About 460 MB to download and 2.1 GB unpacked, most of it PyTorch |
+| **does not contain** | the corpus or the model. It downloads the model from Hugging Face on first start (about 130 MB) into `/models/hf`; mount a volume there to keep it |
+| **runs as** | user 50100, not root, serving on port 8080, with a built-in health check on `/livez` |
+| **tags** | `v0.2.0` for this release, `main` for the latest commit, and the full commit SHA for any build |
+
+It needs a Postgres database that already holds DocPulse papers and vectors, such as the one
+`make demo` loads. Point it there with `DOCPULSE_PG_DSN`, and give it the same `EMBED_*`
+settings the vectors were built with; otherwise `/readyz` returns 503 with the reason.
+With this repo's `.env`, next to its running stack:
+
+```bash
+docker run --rm -p 8091:8080 --network docpulse_default --env-file .env -v docpulse_embed-model-cache:/models/hf ghcr.io/savagevoid/docpulse-search:v0.2.0
 ```
 
 ## The API
@@ -372,8 +389,8 @@ make test
 make lint
 ```
 
-Locally 555 tests pass and 8 skip: the skipped ones need a scratch Postgres
-(`DOCPULSE_TEST_PG_DSN`) and never touch the corpus. CI runs all 563, plus `ruff check` and
-`ruff format --check`, and publishes the search image to
-[GHCR](https://github.com/SavageVoid/paperScout/pkgs/container/docpulse-search) on every push to
-`main`.
+Without a database, the database-backed tests skip. Set `DOCPULSE_TEST_PG_DSN` to a scratch
+Postgres to run them; they create their own tables and never touch the corpus. CI runs every
+test with none skipped, plus `ruff check` and `ruff format --check`. On each push to `main`,
+and on each `v*` tag, it builds the search image, smoke-tests it, and publishes it to
+[GHCR](https://github.com/SavageVoid/paperScout/pkgs/container/docpulse-search).
