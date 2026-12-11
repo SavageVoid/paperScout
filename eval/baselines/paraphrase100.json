@@ -1,0 +1,5003 @@
+{
+ "golden": "eval/paraphrase100.json",
+ "golden_sha256": "634f2c5a3d9a5e8444e039a5cc1e2e61285eb70758d7be2fbc0c0c206414138c",
+ "k": 10,
+ "base": "http://localhost:8099",
+ "prefix": "api-default (on)",
+ "modes_override": [
+  "vector",
+  "keyword"
+ ],
+ "started_at": "2026-12-11T01:51:04Z",
+ "n_meta": 4160,
+ "n_vectors": 4160,
+ "model_id": "BAAI/bge-small-en-v1.5",
+ "model_fingerprint": "7e978d0139627414",
+ "api_prefix_default": true,
+ "n_rows": 200,
+ "errors": [],
+ "rows": [
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "replication of whether monotonicity words make annotators disagree more on entailment items, using items not chosen for their disagreement",
+   "expect": [
+    "2607.19231"
+   ],
+   "ids": [
+    "2607.19231",
+    "2611.37292",
+    "2610.38076",
+    "2610.41691",
+    "2612.11105",
+    "2608.04567",
+    "2612.14399",
+    "2609.34158",
+    "2612.01547",
+    "2611.20405"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 18.92,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "replication of whether monotonicity words make annotators disagree more on entailment items, using items not chosen for their disagreement",
+   "expect": [
+    "2607.19231"
+   ],
+   "ids": [
+    "2607.19231",
+    "2611.02348",
+    "2611.13339",
+    "2612.01547",
+    "2612.01182",
+    "2612.02466",
+    "2611.21705",
+    "2610.37292",
+    "2611.33304",
+    "2612.12952"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 51.36,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "how well can models outline every abnormality a written scan report mentions on the actual 3D lung images? results of a shared competition",
+   "expect": [
+    "2611.23862"
+   ],
+   "ids": [
+    "2612.03972",
+    "2611.23862",
+    "2611.12817",
+    "2611.05011",
+    "2612.14150",
+    "2611.38046",
+    "2611.11833",
+    "2611.27301",
+    "2605.20158",
+    "2606.02276"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 16.28,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "how well can models outline every abnormality a written scan report mentions on the actual 3D lung images? results of a shared competition",
+   "expect": [
+    "2611.23862"
+   ],
+   "ids": [
+    "2611.36001",
+    "2611.00247",
+    "2611.23862",
+    "2610.28411",
+    "2611.40798",
+    "2610.38924",
+    "2611.12817",
+    "2611.26050",
+    "2512.16700",
+    "2611.33761"
+   ],
+   "rank": 3,
+   "rr": 0.3333333333333333,
+   "recall": 1.0,
+   "ms": 76.71,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "how can a system that flags struggling students also show the coursework traces that justify each flag?",
+   "expect": [
+    "2610.36820"
+   ],
+   "ids": [
+    "2611.20803",
+    "2605.01097",
+    "2510.12915",
+    "2611.01785",
+    "2610.26397",
+    "2612.11691",
+    "2611.04141",
+    "2610.04950",
+    "2605.07396",
+    "2607.29586"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 16.63,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "how can a system that flags struggling students also show the coursework traces that justify each flag?",
+   "expect": [
+    "2610.36820"
+   ],
+   "ids": [
+    "2605.01097",
+    "2610.35826",
+    "2611.28517",
+    "2510.13842",
+    "2611.21295",
+    "2612.05292",
+    "2611.02497",
+    "2610.04950",
+    "2611.20803",
+    "2612.04177"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 41.33,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "a large open collection of recorded speech in many languages spoken south of the Sahara",
+   "expect": [
+    "2602.02734"
+   ],
+   "ids": [
+    "2602.02734",
+    "2606.02375",
+    "2611.06504",
+    "2406.05888",
+    "2612.04941",
+    "2612.01343",
+    "2608.24707",
+    "2612.06184",
+    "2504.02293",
+    "2611.03718"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.46,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "a large open collection of recorded speech in many languages spoken south of the Sahara",
+   "expect": [
+    "2602.02734"
+   ],
+   "ids": [
+    "2610.38570",
+    "2602.02734",
+    "2611.38916",
+    "2505.12707",
+    "2611.26875",
+    "2611.20606",
+    "2608.29204",
+    "2612.05214",
+    "2611.11573",
+    "2612.07862"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 41.66,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "can robots with different abilities plan joint motions for jobs they were never shown doing together?",
+   "expect": [
+    "2611.23149"
+   ],
+   "ids": [
+    "2609.12541",
+    "2610.37550",
+    "2611.37396",
+    "2611.02497",
+    "2611.23149",
+    "2610.38027",
+    "2611.38632",
+    "2611.30765",
+    "2611.04228",
+    "2612.14470"
+   ],
+   "rank": 5,
+   "rr": 0.2,
+   "recall": 1.0,
+   "ms": 16.79,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "can robots with different abilities plan joint motions for jobs they were never shown doing together?",
+   "expect": [
+    "2611.23149"
+   ],
+   "ids": [
+    "2610.35687",
+    "2611.22138",
+    "2611.15082",
+    "2610.36624",
+    "2611.38632",
+    "2611.32654",
+    "2611.15802",
+    "2611.00590",
+    "2611.37799",
+    "2608.26354"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 36.7,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "what happens to a voice assistant's reading of someone's mood when their tone contradicts their words?",
+   "expect": [
+    "2610.40883"
+   ],
+   "ids": [
+    "2611.25489",
+    "2610.40883",
+    "2611.03976",
+    "2610.16957",
+    "2603.24549",
+    "2611.16722",
+    "2610.38570",
+    "2611.21140",
+    "2611.16051",
+    "2612.12517"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 16.01,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "what happens to a voice assistant's reading of someone's mood when their tone contradicts their words?",
+   "expect": [
+    "2610.40883"
+   ],
+   "ids": [
+    "2612.15377",
+    "2611.18050",
+    "2612.05183",
+    "2612.00486",
+    "2612.12517",
+    "2611.31139",
+    "2611.25653",
+    "2607.27084",
+    "2611.11571",
+    "2612.11105"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 23.4,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "federated training that resists malicious clients while also compressing what each client uploads",
+   "expect": [
+    "2611.22929"
+   ],
+   "ids": [
+    "2601.22204",
+    "2611.22929",
+    "2612.11932",
+    "2412.10537",
+    "2611.01498",
+    "2612.10635",
+    "2611.27170",
+    "2611.38490",
+    "2602.04093",
+    "2611.19975"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 16.15,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "federated training that resists malicious clients while also compressing what each client uploads",
+   "expect": [
+    "2611.22929"
+   ],
+   "ids": [
+    "2612.11932",
+    "2611.08686",
+    "2601.22204",
+    "2611.22929",
+    "2611.38490",
+    "2509.01587",
+    "2611.30381",
+    "2609.04830",
+    "2611.27170",
+    "2412.10537"
+   ],
+   "rank": 4,
+   "rr": 0.25,
+   "recall": 1.0,
+   "ms": 35.67,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "do protections against copying a closed model's reasoning survive when the copy is further tuned with rewards?",
+   "expect": [
+    "2609.35699"
+   ],
+   "ids": [
+    "2609.35699",
+    "2611.15779",
+    "2611.02362",
+    "2611.25135",
+    "2602.05897",
+    "2610.25760",
+    "2611.05942",
+    "2612.11691",
+    "2611.30745",
+    "2611.33515"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.8,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "do protections against copying a closed model's reasoning survive when the copy is further tuned with rewards?",
+   "expect": [
+    "2609.35699"
+   ],
+   "ids": [
+    "2610.34993",
+    "2607.28862",
+    "2611.20823",
+    "2611.34068",
+    "2611.32918",
+    "2612.10679",
+    "2610.40383",
+    "2611.14508",
+    "2505.23331",
+    "2611.39967"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 44.24,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "measuring a correlation quantity between quantum systems directly from measurements, without their full mathematical description",
+   "expect": [
+    "2610.41282"
+   ],
+   "ids": [
+    "2610.41282",
+    "2610.14070",
+    "2604.16015",
+    "2612.14451",
+    "2610.36984",
+    "2612.05547",
+    "2612.11662",
+    "2505.22502",
+    "2610.02068",
+    "2502.21055"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.79,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "measuring a correlation quantity between quantum systems directly from measurements, without their full mathematical description",
+   "expect": [
+    "2610.41282"
+   ],
+   "ids": [
+    "2610.41282",
+    "2611.05042",
+    "2611.10770",
+    "2610.41070",
+    "2612.05547",
+    "2612.14451",
+    "2611.00484",
+    "2611.41591",
+    "2610.14070",
+    "2612.04622"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 45.39,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "letting a slow general reasoning agent steer a fast robot controller by writing into its imagined future",
+   "expect": [
+    "2612.02446"
+   ],
+   "ids": [
+    "2612.02446",
+    "2612.05733",
+    "2611.25529",
+    "2611.38531",
+    "2609.12541",
+    "2606.20705",
+    "2611.20230",
+    "2611.03765",
+    "2610.37666",
+    "2611.04100"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.96,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "letting a slow general reasoning agent steer a fast robot controller by writing into its imagined future",
+   "expect": [
+    "2612.02446"
+   ],
+   "ids": [
+    "2612.02446",
+    "2609.12541",
+    "2611.22138",
+    "2511.00917",
+    "2606.20705",
+    "2610.37666",
+    "2611.32238",
+    "2610.37567",
+    "2610.12596",
+    "2610.02626"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 47.63,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "an open hardware block for a small open-instruction-set processor that runs transformer matrix math and attention on one shared multiplier array",
+   "expect": [
+    "2611.09522"
+   ],
+   "ids": [
+    "2611.09522",
+    "2611.11741",
+    "2611.20331",
+    "2611.07496",
+    "2611.05419",
+    "2611.39931",
+    "2610.25998",
+    "2610.05037",
+    "2610.35144",
+    "2612.01783"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.9,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "an open hardware block for a small open-instruction-set processor that runs transformer matrix math and attention on one shared multiplier array",
+   "expect": [
+    "2611.09522"
+   ],
+   "ids": [
+    "2611.07496",
+    "2611.09522",
+    "2611.27951",
+    "2610.34971",
+    "2610.32233",
+    "2608.20961",
+    "2611.39931",
+    "2611.32718",
+    "2611.20823",
+    "2610.39614"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 72.63,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "is there a cheaper way to merge several domain specialists into one model than making it practise every task again?",
+   "expect": [
+    "2611.24059"
+   ],
+   "ids": [
+    "2612.04093",
+    "2610.34272",
+    "2611.27550",
+    "2611.25257",
+    "2612.15200",
+    "2611.04035",
+    "2611.22262",
+    "2611.09028",
+    "2610.40091",
+    "2611.12125"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 16.81,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "is there a cheaper way to merge several domain specialists into one model than making it practise every task again?",
+   "expect": [
+    "2611.24059"
+   ],
+   "ids": [
+    "2611.11780",
+    "2611.27550",
+    "2510.14254",
+    "2611.33353",
+    "2610.02036",
+    "2611.37302",
+    "2612.02437",
+    "2608.01033",
+    "2611.34751",
+    "2611.11571"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 62.08,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "making multimodal models learn better from examples in the prompt by first teaching them to locate things in images",
+   "expect": [
+    "2610.30592"
+   ],
+   "ids": [
+    "2610.30592",
+    "2611.40122",
+    "2512.22991",
+    "2612.11048",
+    "2612.00496",
+    "2610.32058",
+    "2611.06206",
+    "2608.08557",
+    "2611.04894",
+    "2611.32439"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.58,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "making multimodal models learn better from examples in the prompt by first teaching them to locate things in images",
+   "expect": [
+    "2610.30592"
+   ],
+   "ids": [
+    "2410.03124",
+    "2611.25257",
+    "2612.00496",
+    "2610.30592",
+    "2611.40122",
+    "2611.14079",
+    "2611.31397",
+    "2610.32894",
+    "2612.04662",
+    "2611.15779"
+   ],
+   "rank": 4,
+   "rr": 0.25,
+   "recall": 1.0,
+   "ms": 62.41,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "how much does a reasoning model's tool-using session suffer when its earlier thinking notes are deleted between turns?",
+   "expect": [
+    "2611.13223"
+   ],
+   "ids": [
+    "2610.25760",
+    "2612.15303",
+    "2611.13223",
+    "2611.00166",
+    "2611.04141",
+    "2602.02304",
+    "2612.08417",
+    "2605.09252",
+    "2611.05919",
+    "2612.08999"
+   ],
+   "rank": 3,
+   "rr": 0.3333333333333333,
+   "recall": 1.0,
+   "ms": 15.31,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "how much does a reasoning model's tool-using session suffer when its earlier thinking notes are deleted between turns?",
+   "expect": [
+    "2611.13223"
+   ],
+   "ids": [
+    "2602.22402",
+    "2611.13223",
+    "2607.05775",
+    "2605.14084",
+    "2605.06731",
+    "2612.05074",
+    "2608.08557",
+    "2612.05733",
+    "2610.40444",
+    "2612.15189"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 64.57,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "how to make layers that keep learning during inference run fast on GPUs instead of updating step by step",
+   "expect": [
+    "2610.38255"
+   ],
+   "ids": [
+    "2611.26875",
+    "2611.11696",
+    "2612.13878",
+    "2605.11215",
+    "2612.05654",
+    "2606.16256",
+    "2601.22397",
+    "2611.35047",
+    "2611.11106",
+    "2608.11770"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 15.91,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "how to make layers that keep learning during inference run fast on GPUs instead of updating step by step",
+   "expect": [
+    "2610.38255"
+   ],
+   "ids": [
+    "2612.15016",
+    "2611.08606",
+    "2611.36634",
+    "2611.17019",
+    "2611.35900",
+    "2611.20452",
+    "2611.00783",
+    "2612.11932",
+    "2602.15571",
+    "2611.17577"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 50.82,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "a rotation-equivariant convolutional network for data that lives on a sphere",
+   "expect": [
+    "2610.23821"
+   ],
+   "ids": [
+    "2610.23821",
+    "2611.32815",
+    "2611.36056",
+    "2602.01953",
+    "2611.23161",
+    "2610.17269",
+    "2608.27521",
+    "2611.33304",
+    "2506.01189",
+    "2611.28234"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 15.15,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "a rotation-equivariant convolutional network for data that lives on a sphere",
+   "expect": [
+    "2610.23821"
+   ],
+   "ids": [
+    "2610.23821",
+    "2605.27456",
+    "2605.04971",
+    "2605.08885",
+    "2611.12379",
+    "2603.15507",
+    "2612.01606",
+    "2612.09309",
+    "2603.24705",
+    "2611.33664"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 30.98,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "a benchmark checking whether agents can research stocks and make investment calls using only what was known at decision time",
+   "expect": [
+    "2610.38342"
+   ],
+   "ids": [
+    "2610.38342",
+    "2611.03985",
+    "2611.06808",
+    "2611.03384",
+    "2610.40758",
+    "2611.40555",
+    "2612.10511",
+    "2610.36878",
+    "2608.01033",
+    "2608.18423"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 15.63,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "a benchmark checking whether agents can research stocks and make investment calls using only what was known at decision time",
+   "expect": [
+    "2610.38342"
+   ],
+   "ids": [
+    "2612.02507",
+    "2611.26423",
+    "2611.22967",
+    "2612.06911",
+    "2611.09792",
+    "2611.38866",
+    "2611.25363",
+    "2610.39438",
+    "2611.25071",
+    "2602.16429"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 64.53,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "how to learn useful behaviour patterns from card and device identifiers in payment risk models when those identifiers keep multiplying and carry no meaning",
+   "expect": [
+    "2610.41988"
+   ],
+   "ids": [
+    "2610.41988",
+    "2611.28525",
+    "2611.00337",
+    "2611.18104",
+    "2611.02640",
+    "2610.34614",
+    "2610.26325",
+    "2610.34459",
+    "2611.41631",
+    "2611.25796"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 19.77,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "how to learn useful behaviour patterns from card and device identifiers in payment risk models when those identifiers keep multiplying and carry no meaning",
+   "expect": [
+    "2610.41988"
+   ],
+   "ids": [
+    "2611.11170",
+    "2610.41988",
+    "2611.03485",
+    "2505.24622",
+    "2611.02640",
+    "2510.02945",
+    "2611.11573",
+    "2612.14254",
+    "2611.29903",
+    "2611.17031"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 72.27,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "multimodal agents that tune scientific instruments whose response drifts over time",
+   "expect": [
+    "2610.32370"
+   ],
+   "ids": [
+    "2610.32370",
+    "2611.36784",
+    "2610.22686",
+    "2611.35868",
+    "2611.28947",
+    "2612.01076",
+    "2612.05164",
+    "2611.17806",
+    "2612.09258",
+    "2611.39967"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.53,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "multimodal agents that tune scientific instruments whose response drifts over time",
+   "expect": [
+    "2610.32370"
+   ],
+   "ids": [
+    "2610.32370",
+    "2612.08265",
+    "2611.36784",
+    "2611.32238",
+    "2611.25489",
+    "2610.40370",
+    "2604.28123",
+    "2612.11042",
+    "2611.33700",
+    "2611.41314"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 41.53,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "estimating one summary number of a simulated physical system without the bias of first learning the whole solution",
+   "expect": [
+    "2604.19296"
+   ],
+   "ids": [
+    "2610.40857",
+    "2610.35311",
+    "2611.24321",
+    "2611.39817",
+    "2610.41173",
+    "2611.31434",
+    "2611.21295",
+    "2611.08237",
+    "2611.18220",
+    "2604.19296"
+   ],
+   "rank": 10,
+   "rr": 0.1,
+   "recall": 1.0,
+   "ms": 17.28,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "estimating one summary number of a simulated physical system without the bias of first learning the whole solution",
+   "expect": [
+    "2604.19296"
+   ],
+   "ids": [
+    "2604.19296",
+    "2602.01176",
+    "2610.33562",
+    "2610.35311",
+    "2611.30387",
+    "2605.09360",
+    "2611.04700",
+    "2604.18161",
+    "2507.20072",
+    "2611.11066"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 62.88,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "training neural network pieces spread across a communication network when each link carries only a limited number of bits",
+   "expect": [
+    "2605.23424"
+   ],
+   "ids": [
+    "2605.23424",
+    "2610.04867",
+    "2611.40219",
+    "2611.39137",
+    "2611.20863",
+    "2612.00581",
+    "2604.12151",
+    "2611.00783",
+    "2611.00503",
+    "2611.37841"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.43,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "training neural network pieces spread across a communication network when each link carries only a limited number of bits",
+   "expect": [
+    "2605.23424"
+   ],
+   "ids": [
+    "2610.41464",
+    "2612.00581",
+    "2611.37350",
+    "2605.23424",
+    "2606.04310",
+    "2611.14262",
+    "2605.07483",
+    "2611.31884",
+    "2610.33623",
+    "2611.24331"
+   ],
+   "rank": 4,
+   "rr": 0.25,
+   "recall": 1.0,
+   "ms": 57.13,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "a geometric and measure-theoretic theory of what robustness means for machine learning models",
+   "expect": [
+    "2610.33123"
+   ],
+   "ids": [
+    "2610.33123",
+    "2612.12299",
+    "2611.26818",
+    "2512.15385",
+    "2611.24881",
+    "2612.08372",
+    "2610.35052",
+    "2601.11420",
+    "2611.19523",
+    "2611.01914"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 18.12,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "a geometric and measure-theoretic theory of what robustness means for machine learning models",
+   "expect": [
+    "2610.33123"
+   ],
+   "ids": [
+    "2610.33123",
+    "2610.34018",
+    "2506.01189",
+    "2611.14749",
+    "2612.02327",
+    "2611.38322",
+    "2512.15385",
+    "2612.02131",
+    "2510.02945",
+    "2606.12289"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 56.03,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "adding language model inference to real-time event-stream processing without wasting compute",
+   "expect": [
+    "2610.22731"
+   ],
+   "ids": [
+    "2605.26099",
+    "2611.09424",
+    "2611.03966",
+    "2611.29577",
+    "2611.00960",
+    "2607.21927",
+    "2604.24693",
+    "2611.26875",
+    "2610.23344",
+    "2610.15640"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 19.46,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "adding language model inference to real-time event-stream processing without wasting compute",
+   "expect": [
+    "2610.22731"
+   ],
+   "ids": [
+    "2611.28947",
+    "2508.20122",
+    "2610.29720",
+    "2611.17126",
+    "2604.01342",
+    "2610.35829",
+    "2611.16523",
+    "2610.33658",
+    "2611.26423",
+    "2612.06638"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 72.82,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "what should a learned simulator remember about the effects of actions, and can telling actions apart enforce it?",
+   "expect": [
+    "2611.32776"
+   ],
+   "ids": [
+    "2611.18747",
+    "2611.26807",
+    "2611.41640",
+    "2611.25567",
+    "2611.26853",
+    "2611.41017",
+    "2611.13685",
+    "2610.31918",
+    "2610.31829",
+    "2610.01461"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 17.09,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "what should a learned simulator remember about the effects of actions, and can telling actions apart enforce it?",
+   "expect": [
+    "2611.32776"
+   ],
+   "ids": [
+    "2611.25683",
+    "2611.35642",
+    "2611.26853",
+    "2610.37666",
+    "2611.11571",
+    "2509.02861",
+    "2611.01039",
+    "2611.12732",
+    "2611.06653",
+    "2605.13282"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 38.81,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "an open-source software toolkit and benchmark for Bayesian experimental design",
+   "expect": [
+    "2611.06633"
+   ],
+   "ids": [
+    "2611.06633",
+    "2606.23662",
+    "2612.11654",
+    "2607.16927",
+    "2611.01447",
+    "2611.07529",
+    "2611.35868",
+    "2609.24954",
+    "2610.41173",
+    "2301.12412"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 18.14,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "an open-source software toolkit and benchmark for Bayesian experimental design",
+   "expect": [
+    "2611.06633"
+   ],
+   "ids": [
+    "2611.06633"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.73,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "value learning from logged data that does not fall apart when tasks take many steps",
+   "expect": [
+    "2611.10987"
+   ],
+   "ids": [
+    "2612.11626",
+    "2611.10987",
+    "2612.11042",
+    "2611.11299",
+    "2609.29674",
+    "2606.02780",
+    "2603.14830",
+    "2610.36983",
+    "2409.16238",
+    "2611.36020"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 15.68,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "value learning from logged data that does not fall apart when tasks take many steps",
+   "expect": [
+    "2611.10987"
+   ],
+   "ids": [
+    "2612.12824",
+    "2610.04933",
+    "2611.34991",
+    "2611.10987",
+    "2612.11704",
+    "2611.27751",
+    "2512.16074",
+    "2611.22138",
+    "2610.37001",
+    "2611.29099"
+   ],
+   "rank": 4,
+   "rr": 0.25,
+   "recall": 1.0,
+   "ms": 52.23,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "automatically writing the glue between an AI agent and the environment it acts in so the agent's expectations match what really happens",
+   "expect": [
+    "2505.21055"
+   ],
+   "ids": [
+    "2505.21055",
+    "2610.10285",
+    "2612.03381",
+    "2611.17460",
+    "2611.04507",
+    "2611.06995",
+    "2611.14581",
+    "2610.02036",
+    "2612.02446",
+    "2612.05127"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.46,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "automatically writing the glue between an AI agent and the environment it acts in so the agent's expectations match what really happens",
+   "expect": [
+    "2505.21055"
+   ],
+   "ids": [
+    "2610.37567",
+    "2612.02446",
+    "2611.25043",
+    "2610.34679",
+    "2505.21055",
+    "2612.06172",
+    "2610.10285",
+    "2611.16591",
+    "2612.05556",
+    "2611.36650"
+   ],
+   "rank": 5,
+   "rr": 0.2,
+   "recall": 1.0,
+   "ms": 40.95,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "convergence guarantees for stochastic gradient descent when the step size exceeds the usual stability limit",
+   "expect": [
+    "2611.32762"
+   ],
+   "ids": [
+    "2611.32762",
+    "2209.14937",
+    "2611.01155",
+    "2604.13870",
+    "2603.01430",
+    "2611.17459",
+    "2611.13846",
+    "2412.14291",
+    "2611.37201",
+    "2510.09034"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.17,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "convergence guarantees for stochastic gradient descent when the step size exceeds the usual stability limit",
+   "expect": [
+    "2611.32762"
+   ],
+   "ids": [
+    "2611.17459",
+    "2603.01430",
+    "2611.08457",
+    "2209.14937",
+    "2611.01155",
+    "2611.32762",
+    "2610.38255",
+    "2211.15770",
+    "2609.34915",
+    "2605.19291"
+   ],
+   "rank": 6,
+   "rr": 0.16666666666666666,
+   "recall": 1.0,
+   "ms": 42.47,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "teaching humanoids to copy motions and walk on rough ground in seconds rather than hours, using gradients through imagined rollouts",
+   "expect": [
+    "2611.20452"
+   ],
+   "ids": [
+    "2606.20705",
+    "2610.38027",
+    "2610.34126",
+    "2611.33828",
+    "2611.10523",
+    "2602.06643",
+    "2611.41643",
+    "2611.02497",
+    "2611.26853",
+    "2611.37025"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 16.69,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "teaching humanoids to copy motions and walk on rough ground in seconds rather than hours, using gradients through imagined rollouts",
+   "expect": [
+    "2611.20452"
+   ],
+   "ids": [
+    "2611.20452",
+    "2611.27674",
+    "2612.15008",
+    "2611.33828",
+    "2608.08557",
+    "2610.34126",
+    "2602.06643",
+    "2611.34466",
+    "2611.01648",
+    "2606.18216"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 57.71,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "can a small quantum classifier help only on the hardest cases of deciding whether two photos show the same person?",
+   "expect": [
+    "2611.38592"
+   ],
+   "ids": [
+    "2611.16903",
+    "2610.36984",
+    "2611.34645",
+    "2611.38592",
+    "2611.24798",
+    "2604.24597",
+    "2611.15241",
+    "2502.21055",
+    "2604.15214",
+    "2611.27587"
+   ],
+   "rank": 4,
+   "rr": 0.25,
+   "recall": 1.0,
+   "ms": 17.0,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "can a small quantum classifier help only on the hardest cases of deciding whether two photos show the same person?",
+   "expect": [
+    "2611.38592"
+   ],
+   "ids": [
+    "2611.34991",
+    "2610.09459",
+    "2612.12663",
+    "2611.25492",
+    "2604.24597",
+    "2611.03349",
+    "2612.00881",
+    "2611.14654",
+    "2611.03734",
+    "2610.00262"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 53.07,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "verifying which species of edible insect a sample is from near-infrared spectra that stay reliable across production batches",
+   "expect": [
+    "2606.26757"
+   ],
+   "ids": [
+    "2606.26757",
+    "2611.06096",
+    "2612.12943",
+    "2510.16937",
+    "2610.36933",
+    "2603.23205",
+    "2611.25976",
+    "2612.06498",
+    "2610.34861",
+    "2510.04883"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 18.4,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "verifying which species of edible insect a sample is from near-infrared spectra that stay reliable across production batches",
+   "expect": [
+    "2606.26757"
+   ],
+   "ids": [
+    "2606.26757",
+    "2611.33741",
+    "2612.13449",
+    "2606.05800",
+    "2606.09926",
+    "2612.15016",
+    "2612.10086",
+    "2608.09898",
+    "2604.14895",
+    "2609.40115"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 57.85,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "a robot that follows spoken route directions by modelling how its position and heading change over time",
+   "expect": [
+    "2611.32218"
+   ],
+   "ids": [
+    "2611.41640",
+    "2611.39306",
+    "2611.38702",
+    "2611.32218",
+    "2610.20840",
+    "2611.25529",
+    "2611.38548",
+    "2606.20705",
+    "2611.26853",
+    "2612.01443"
+   ],
+   "rank": 4,
+   "rr": 0.25,
+   "recall": 1.0,
+   "ms": 15.89,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "a robot that follows spoken route directions by modelling how its position and heading change over time",
+   "expect": [
+    "2611.32218"
+   ],
+   "ids": [
+    "2611.26584",
+    "2609.02986",
+    "2602.02304",
+    "2611.02318",
+    "2611.33761",
+    "2610.34704",
+    "2611.06840",
+    "2611.11696",
+    "2611.11732",
+    "2611.28175"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 54.93,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "choosing how to correct hardware noise on the fly while training models on today's error-prone quantum computers",
+   "expect": [
+    "2611.13815"
+   ],
+   "ids": [
+    "2611.13815",
+    "2607.28422",
+    "2611.40982",
+    "2611.26447",
+    "2606.19947",
+    "2612.09774",
+    "2611.24798",
+    "2611.39879",
+    "2612.01136",
+    "2608.15617"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 20.69,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "choosing how to correct hardware noise on the fly while training models on today's error-prone quantum computers",
+   "expect": [
+    "2611.13815"
+   ],
+   "ids": [
+    "2607.28422",
+    "2611.13815",
+    "2611.26447",
+    "2610.29205",
+    "2412.10537",
+    "2611.24798",
+    "2611.29874",
+    "2611.38866",
+    "2611.35442",
+    "2606.27457"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 66.97,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "compiling one small trained language model directly into extra layers of a larger chat model",
+   "expect": [
+    "2611.29577"
+   ],
+   "ids": [
+    "2611.29577",
+    "2610.25458",
+    "2611.11573",
+    "2506.09659",
+    "2503.05920",
+    "2610.34585",
+    "2607.08170",
+    "2611.07126",
+    "2603.02041",
+    "2612.10086"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 18.32,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "compiling one small trained language model directly into extra layers of a larger chat model",
+   "expect": [
+    "2611.29577"
+   ],
+   "ids": [
+    "2611.26584",
+    "2611.29577",
+    "2611.25257",
+    "2610.04867",
+    "2610.39068",
+    "2503.05920",
+    "2611.00783",
+    "2606.16256",
+    "2611.14083",
+    "2611.26874"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 61.66,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "inferring which groups of more than two nodes interact in a networked system from noisy dynamics with physics-informed learning",
+   "expect": [
+    "2611.21935"
+   ],
+   "ids": [
+    "2611.21935",
+    "2605.08400",
+    "2611.02047",
+    "2611.28517",
+    "2611.14262",
+    "2610.41634",
+    "2612.07701",
+    "2606.05046",
+    "2611.07215",
+    "2611.40916"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 18.67,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "inferring which groups of more than two nodes interact in a networked system from noisy dynamics with physics-informed learning",
+   "expect": [
+    "2611.21935"
+   ],
+   "ids": [
+    "2604.04986",
+    "2611.21935",
+    "2611.30387",
+    "2612.11634",
+    "2611.31789",
+    "2610.33562",
+    "2610.32926",
+    "2611.01723",
+    "2609.37022",
+    "2611.33644"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 65.63,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "generating outputs whose size is not fixed in advance, like page layouts with any number of boxes",
+   "expect": [
+    "2611.23684"
+   ],
+   "ids": [
+    "2611.23684",
+    "2611.25410",
+    "2611.35511",
+    "2609.40322",
+    "2612.06940",
+    "2611.01648",
+    "2611.14887",
+    "2612.11467",
+    "2606.05261",
+    "2611.28098"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.24,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "generating outputs whose size is not fixed in advance, like page layouts with any number of boxes",
+   "expect": [
+    "2611.23684"
+   ],
+   "ids": [
+    "2611.26586",
+    "2612.10370",
+    "2612.10995",
+    "2611.23684",
+    "2612.05535",
+    "2610.32788",
+    "2612.00881",
+    "2612.14451",
+    "2610.35076",
+    "2610.37266"
+   ],
+   "rank": 4,
+   "rr": 0.25,
+   "recall": 1.0,
+   "ms": 47.93,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "can multimodal models understand where people are in a scene by actively looking around rather than from one fixed view?",
+   "expect": [
+    "2610.34149"
+   ],
+   "ids": [
+    "2610.34149",
+    "2510.24907",
+    "2612.02737",
+    "2512.22991",
+    "2611.31021",
+    "2610.37093",
+    "2611.04894",
+    "2608.09928",
+    "2610.40636",
+    "2609.34047"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.29,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "can multimodal models understand where people are in a scene by actively looking around rather than from one fixed view?",
+   "expect": [
+    "2610.34149"
+   ],
+   "ids": [
+    "2610.34149",
+    "2611.27529",
+    "2611.26874",
+    "2612.06674",
+    "2611.07408",
+    "2510.24907",
+    "2612.09231",
+    "2610.40577",
+    "2610.03002",
+    "2604.24506"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 61.81,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "do self-driving models that read images and output actions actually react when something suddenly appears in their path?",
+   "expect": [
+    "2611.20011"
+   ],
+   "ids": [
+    "2611.20011",
+    "2611.07540",
+    "2611.11532",
+    "2611.24051",
+    "2611.15360",
+    "2611.11732",
+    "2602.15891",
+    "2610.30528",
+    "2605.21139",
+    "2612.03231"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.68,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "do self-driving models that read images and output actions actually react when something suddenly appears in their path?",
+   "expect": [
+    "2611.20011"
+   ],
+   "ids": [
+    "2603.09095",
+    "2611.20011",
+    "2611.25529",
+    "2611.35165",
+    "2611.38866",
+    "2611.11571",
+    "2611.36411",
+    "2610.37115",
+    "2610.03002",
+    "2510.19818"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 66.13,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "can a language model write a complete Chinese court decision that applies the right statutes and gets the penalty right?",
+   "expect": [
+    "2611.15639"
+   ],
+   "ids": [
+    "2611.15639",
+    "2610.23170",
+    "2611.21545",
+    "2611.07988",
+    "2611.35183",
+    "2608.17168",
+    "2611.39164",
+    "2611.25502",
+    "2611.01043",
+    "2611.13562"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.24,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "can a language model write a complete Chinese court decision that applies the right statutes and gets the penalty right?",
+   "expect": [
+    "2611.15639"
+   ],
+   "ids": [
+    "2611.38866",
+    "2610.12596",
+    "2612.15377",
+    "2610.23170",
+    "2611.14060",
+    "2612.07602",
+    "2601.23163",
+    "2611.03985",
+    "2609.38005",
+    "2610.33352"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 59.22,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "shaping rewards differently for different phases of reasoning so language model answers get shorter",
+   "expect": [
+    "2611.11024"
+   ],
+   "ids": [
+    "2601.23163",
+    "2611.11024",
+    "2605.31561",
+    "2611.29265",
+    "2611.38668",
+    "2611.26282",
+    "2605.09806",
+    "2611.00166",
+    "2611.31621",
+    "2611.26584"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 16.74,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "shaping rewards differently for different phases of reasoning so language model answers get shorter",
+   "expect": [
+    "2611.11024"
+   ],
+   "ids": [
+    "2611.11024",
+    "2610.30763",
+    "2612.03956",
+    "2609.38409",
+    "2610.25640",
+    "2611.02362",
+    "2602.05897",
+    "2607.26119",
+    "2610.25760",
+    "2602.00986"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 52.58,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "spotting abnormal nodes in graphs with many node and edge types using spectral filters",
+   "expect": [
+    "2505.18934"
+   ],
+   "ids": [
+    "2505.18934",
+    "2502.09254",
+    "2611.07706",
+    "2611.32403",
+    "2402.11887",
+    "2608.19858",
+    "2611.36924",
+    "2612.08801",
+    "2611.06052",
+    "2611.36137"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.18,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "spotting abnormal nodes in graphs with many node and edge types using spectral filters",
+   "expect": [
+    "2505.18934"
+   ],
+   "ids": [
+    "2505.18934",
+    "2612.12201",
+    "2611.01753",
+    "2603.26178",
+    "2612.05316",
+    "2610.37728",
+    "2611.01042",
+    "2612.07701",
+    "2502.09254",
+    "2611.32403"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 44.21,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "improving non-autoregressive text generators by letting them supervise themselves along their own denoising path",
+   "expect": [
+    "2610.37115"
+   ],
+   "ids": [
+    "2610.37115",
+    "2612.00090",
+    "2504.11952",
+    "2611.12487",
+    "2603.12554",
+    "2611.36634",
+    "2612.00825",
+    "2606.24773",
+    "2611.16929",
+    "2610.40409"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.29,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "improving non-autoregressive text generators by letting them supervise themselves along their own denoising path",
+   "expect": [
+    "2610.37115"
+   ],
+   "ids": [
+    "2610.37115",
+    "2601.22947",
+    "2610.03002",
+    "2606.18788",
+    "2606.24773",
+    "2611.41084",
+    "2605.24001",
+    "2610.36958",
+    "2611.31055",
+    "2604.16552"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 47.71,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "robot manipulation policies that predict 3D rigid-body motion so what they see and how they act share one geometry",
+   "expect": [
+    "2605.25829"
+   ],
+   "ids": [
+    "2610.20840",
+    "2611.38702",
+    "2607.00033",
+    "2605.25829",
+    "2610.37550",
+    "2611.37396",
+    "2610.40828",
+    "2611.08275",
+    "2609.12541",
+    "2611.32900"
+   ],
+   "rank": 4,
+   "rr": 0.25,
+   "recall": 1.0,
+   "ms": 16.07,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "robot manipulation policies that predict 3D rigid-body motion so what they see and how they act share one geometry",
+   "expect": [
+    "2605.25829"
+   ],
+   "ids": [
+    "2605.25829",
+    "2611.37396",
+    "2610.32225",
+    "2610.36624",
+    "2611.32900",
+    "2611.37799",
+    "2608.07267",
+    "2510.15786",
+    "2607.00033",
+    "2611.39287"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 56.18,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "small models produce the right answer among several attempts but then fail to pick it",
+   "expect": [
+    "2610.32235"
+   ],
+   "ids": [
+    "2612.09009",
+    "2610.38096",
+    "2611.34751",
+    "2611.38866",
+    "2611.09803",
+    "2611.29265",
+    "2611.35121",
+    "2605.05851",
+    "2611.09028",
+    "2611.24881"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 17.94,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "small models produce the right answer among several attempts but then fail to pick it",
+   "expect": [
+    "2610.32235"
+   ],
+   "ids": [
+    "2611.25257",
+    "2611.26413",
+    "2611.26361",
+    "2611.38866",
+    "2611.06095",
+    "2612.01343",
+    "2606.00148",
+    "2611.26584",
+    "2610.17256",
+    "2611.20823"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 52.03,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "how good are AI systems at designing and running their own teams of helper agents as executable programs?",
+   "expect": [
+    "2611.12856"
+   ],
+   "ids": [
+    "2611.36650",
+    "2612.05127",
+    "2611.25404",
+    "2611.16591",
+    "2611.40007",
+    "2612.12732",
+    "2612.03381",
+    "2611.12377",
+    "1803.03407",
+    "2609.01271"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 18.65,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "how good are AI systems at designing and running their own teams of helper agents as executable programs?",
+   "expect": [
+    "2611.12856"
+   ],
+   "ids": [
+    "2605.28655",
+    "2612.02980",
+    "2611.11741",
+    "2612.00384",
+    "1803.03407",
+    "2611.12377",
+    "2611.40914",
+    "2606.15874",
+    "2611.12856",
+    "2611.30422"
+   ],
+   "rank": 9,
+   "rr": 0.1111111111111111,
+   "recall": 1.0,
+   "ms": 40.3,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "is it easier for language models to learn to hide messages in text than to hide their actual reasoning?",
+   "expect": [
+    "2609.39838"
+   ],
+   "ids": [
+    "2609.39838",
+    "2610.41691",
+    "2603.10003",
+    "2612.14399",
+    "2605.05851",
+    "2510.07697",
+    "2611.29909",
+    "2611.40194",
+    "2611.26584",
+    "2605.31561"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.29,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "is it easier for language models to learn to hide messages in text than to hide their actual reasoning?",
+   "expect": [
+    "2609.39838"
+   ],
+   "ids": [
+    "2609.39838",
+    "2605.11167",
+    "2611.26776",
+    "2611.30338",
+    "2612.01443",
+    "2609.38409",
+    "2611.40542",
+    "2610.35804",
+    "2611.41631",
+    "2610.35151"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 50.37,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "noticing while driving that the alignment between a car's laser scanner and its cameras has drifted",
+   "expect": [
+    "2611.04912"
+   ],
+   "ids": [
+    "2611.04912",
+    "2611.15360",
+    "2611.20011",
+    "2612.06674",
+    "2611.24051",
+    "2611.07540",
+    "2610.39320",
+    "2611.12351",
+    "2611.03942",
+    "2612.02737"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.72,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "noticing while driving that the alignment between a car's laser scanner and its cameras has drifted",
+   "expect": [
+    "2611.04912"
+   ],
+   "ids": [
+    "2611.26294",
+    "2611.04912",
+    "2611.20011",
+    "2611.28560",
+    "2611.02002",
+    "2611.39347",
+    "2611.16727",
+    "2611.03980",
+    "2605.21139",
+    "2604.28123"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 24.16,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "testing and training shopping assistants on how useful a whole set of suggestions is, not each item alone",
+   "expect": [
+    "2605.18805"
+   ],
+   "ids": [
+    "2610.41124",
+    "2605.18805",
+    "2612.14018",
+    "2611.16477",
+    "2605.01097",
+    "2510.16466",
+    "2611.26282",
+    "2610.03002",
+    "2611.01878",
+    "2612.09357"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 15.57,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "testing and training shopping assistants on how useful a whole set of suggestions is, not each item alone",
+   "expect": [
+    "2605.18805"
+   ],
+   "ids": [
+    "2605.18805",
+    "2612.14399",
+    "2611.16239",
+    "2610.38835",
+    "2607.04882",
+    "2610.31275",
+    "2611.25707",
+    "2610.39417",
+    "2610.36109",
+    "2309.05646"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 51.41,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "a single promptable controller for whole-body humanoid motion that accepts partial goals",
+   "expect": [
+    "2610.38027"
+   ],
+   "ids": [
+    "2610.38027",
+    "2611.37799",
+    "2602.06643",
+    "2611.33828",
+    "2611.41643",
+    "2611.37025",
+    "2606.20705",
+    "2611.11854",
+    "2610.34126",
+    "2611.37396"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 15.75,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "a single promptable controller for whole-body humanoid motion that accepts partial goals",
+   "expect": [
+    "2610.38027"
+   ],
+   "ids": [
+    "2610.38027",
+    "2611.37799",
+    "2611.33828",
+    "2611.41643",
+    "2611.00539",
+    "2602.06643",
+    "2611.40248",
+    "2611.37025",
+    "2611.18078",
+    "2607.00033"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 37.92,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "which parts of the rally history and which properties of a stroke matter for forecasting a tennis player's next shot",
+   "expect": [
+    "2611.35059"
+   ],
+   "ids": [
+    "2611.35059",
+    "2610.38042",
+    "2611.18127",
+    "2612.07256",
+    "2610.01461",
+    "2611.11515",
+    "2610.38308",
+    "2611.38694",
+    "2611.27191",
+    "2612.11970"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 18.88,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "which parts of the rally history and which properties of a stroke matter for forecasting a tennis player's next shot",
+   "expect": [
+    "2611.35059"
+   ],
+   "ids": [
+    "2611.35059",
+    "2610.30971",
+    "2603.24562",
+    "2612.06773",
+    "2611.18740",
+    "2611.35471",
+    "2611.29839",
+    "2604.06558",
+    "2605.11710",
+    "2611.31730"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 29.67,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "can you tell before it tries that a task will defeat a chatbot, just from how the task's requirements interlock?",
+   "expect": [
+    "2610.41089"
+   ],
+   "ids": [
+    "2607.23496",
+    "2612.06620",
+    "2611.17460",
+    "2610.34151",
+    "2611.31962",
+    "2611.35510",
+    "2602.08874",
+    "2611.24379",
+    "2611.03976",
+    "2612.06954"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 19.02,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "can you tell before it tries that a task will defeat a chatbot, just from how the task's requirements interlock?",
+   "expect": [
+    "2610.41089"
+   ],
+   "ids": [
+    "2610.35488",
+    "2611.36974",
+    "2611.40397",
+    "2611.03772",
+    "2611.08162",
+    "2605.29249",
+    "2612.10994",
+    "2612.11879",
+    "2609.06080",
+    "2611.20137"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 31.25,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "accountability gaps when AI automates actions in security monitoring and incident response tools",
+   "expect": [
+    "2612.01969"
+   ],
+   "ids": [
+    "2612.01969",
+    "2611.17460",
+    "2611.13007",
+    "2611.10704",
+    "2610.36544",
+    "2611.05549",
+    "2611.16173",
+    "2610.37734",
+    "2611.04507",
+    "2611.11571"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 15.24,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "accountability gaps when AI automates actions in security monitoring and incident response tools",
+   "expect": [
+    "2612.01969"
+   ],
+   "ids": [
+    "2612.01969",
+    "2603.29888",
+    "2611.18050",
+    "2611.20398",
+    "2611.26050",
+    "2611.29243",
+    "2611.20187",
+    "2611.40109",
+    "2611.16693",
+    "2611.13007"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 36.41,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "in forecasting transformers, which part builds the temporal features, the mixing across time steps or the per-step layers, and how does chunking the series change that?",
+   "expect": [
+    "2611.31730"
+   ],
+   "ids": [
+    "2611.31730",
+    "2412.12227",
+    "2610.36703",
+    "2611.11170",
+    "2610.36572",
+    "2611.16514",
+    "2612.06318",
+    "2604.12151",
+    "2605.25943",
+    "2602.08983"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 18.46,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "in forecasting transformers, which part builds the temporal features, the mixing across time steps or the per-step layers, and how does chunking the series change that?",
+   "expect": [
+    "2611.31730"
+   ],
+   "ids": [
+    "2611.31730",
+    "2612.06318",
+    "2412.12227",
+    "2611.36634",
+    "2512.05134",
+    "2610.36572",
+    "2612.13610",
+    "2611.07720",
+    "2611.16063",
+    "2609.33496"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 71.49,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "can an AI programmer ask a freelance client the right questions about a vague project brief and still ship the whole app?",
+   "expect": [
+    "2610.31854"
+   ],
+   "ids": [
+    "2610.31854",
+    "2611.32686",
+    "2612.09365",
+    "2610.35083",
+    "2611.29028",
+    "2611.29916",
+    "2612.02484",
+    "2507.17264",
+    "2611.26309",
+    "2611.01043"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.42,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "can an AI programmer ask a freelance client the right questions about a vague project brief and still ship the whole app?",
+   "expect": [
+    "2610.31854"
+   ],
+   "ids": [
+    "2611.19111",
+    "2610.35083",
+    "2611.05376",
+    "2610.02036",
+    "2611.25492",
+    "2611.04318",
+    "2611.14654",
+    "2612.01076",
+    "2610.24782",
+    "2611.16173"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 39.36,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "a physics-informed neural operator that solves reach-avoid pursuit games",
+   "expect": [
+    "2611.38428"
+   ],
+   "ids": [
+    "2611.38428",
+    "2611.33644",
+    "2611.16981",
+    "2612.04327",
+    "2611.19115",
+    "2602.18801",
+    "2605.10613",
+    "2611.05735",
+    "2610.32926",
+    "2611.10430"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.8,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "a physics-informed neural operator that solves reach-avoid pursuit games",
+   "expect": [
+    "2611.38428"
+   ],
+   "ids": [
+    "2611.38428",
+    "2611.33644",
+    "2602.01176",
+    "2610.32926",
+    "2611.05790",
+    "2603.29237",
+    "2611.22782",
+    "2611.30387",
+    "2612.03113",
+    "2612.07765"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 41.07,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "certifying robustness cheaply by letting a fast stand-in replace thousands of noisy forward passes, with a statistical guarantee",
+   "expect": [
+    "2611.08035"
+   ],
+   "ids": [
+    "2611.08035",
+    "2611.20156",
+    "2612.05402",
+    "2611.17059",
+    "2612.08302",
+    "2510.26401",
+    "2512.15385",
+    "2605.10822",
+    "2612.14699",
+    "2611.39887"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.05,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "certifying robustness cheaply by letting a fast stand-in replace thousands of noisy forward passes, with a statistical guarantee",
+   "expect": [
+    "2611.08035"
+   ],
+   "ids": [
+    "2611.08035",
+    "2611.12763",
+    "2611.04152",
+    "2612.14699",
+    "2611.01666",
+    "2608.26354",
+    "2610.38255",
+    "2610.40758",
+    "2611.26413",
+    "2605.25592"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 41.24,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "generating editable graphic designs as stacks of transparent layers, each kept small whatever the canvas size",
+   "expect": [
+    "2611.26586"
+   ],
+   "ids": [
+    "2611.26586",
+    "2609.40322",
+    "2611.36186",
+    "2611.35262",
+    "2611.07392",
+    "2606.13898",
+    "2610.35076",
+    "2611.28098",
+    "2612.06940",
+    "2611.23684"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 15.72,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "generating editable graphic designs as stacks of transparent layers, each kept small whatever the canvas size",
+   "expect": [
+    "2611.26586"
+   ],
+   "ids": [
+    "2611.26586",
+    "2612.10995",
+    "2611.17121",
+    "2612.13678",
+    "2608.21095",
+    "2611.28221",
+    "2611.25257",
+    "2612.08369",
+    "2610.32602",
+    "2606.09603"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 45.97,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "predicting the wireless channel in a learned latent space from only a few pilot signals",
+   "expect": [
+    "2610.37391"
+   ],
+   "ids": [
+    "2610.37391",
+    "2605.00020",
+    "2612.14895",
+    "2609.14735",
+    "2510.17561",
+    "2610.37480",
+    "2611.22548",
+    "2612.01265",
+    "2611.33825",
+    "2104.12174"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.66,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "predicting the wireless channel in a learned latent space from only a few pilot signals",
+   "expect": [
+    "2610.37391"
+   ],
+   "ids": [
+    "2611.14990",
+    "2610.37391",
+    "2607.25337",
+    "2610.08075",
+    "2611.18559",
+    "2612.10526",
+    "2612.01265",
+    "2605.15375",
+    "2611.22782",
+    "2610.10850"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 37.85,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "a stronger model fixes a small vision-language model that loops forever in thinking mode by editing its parameters directly",
+   "expect": [
+    "2611.25257"
+   ],
+   "ids": [
+    "2611.25257",
+    "2602.09870",
+    "2601.21343",
+    "2611.01304",
+    "2606.13461",
+    "2612.08545",
+    "2610.23344",
+    "2611.41017",
+    "2610.39602",
+    "2611.23179"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.38,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "a stronger model fixes a small vision-language model that loops forever in thinking mode by editing its parameters directly",
+   "expect": [
+    "2611.25257"
+   ],
+   "ids": [
+    "2611.25257",
+    "2611.39685",
+    "2608.07267",
+    "2611.02096",
+    "2612.07248",
+    "2611.06095",
+    "2611.28972",
+    "2611.38866",
+    "2606.02375",
+    "2611.08538"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 68.95,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "how could a web service work out which underlying chatbot is driving an automated assistant that calls it?",
+   "expect": [
+    "2611.32686"
+   ],
+   "ids": [
+    "2611.31962",
+    "2611.32686",
+    "2504.07840",
+    "2612.00384",
+    "2611.36829",
+    "2608.01033",
+    "2611.18050",
+    "2603.29888",
+    "2611.12377",
+    "2612.13684"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 16.4,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "how could a web service work out which underlying chatbot is driving an automated assistant that calls it?",
+   "expect": [
+    "2611.32686"
+   ],
+   "ids": [
+    "2608.08942",
+    "2611.36829",
+    "2611.28467",
+    "2610.41124",
+    "2611.05376",
+    "2611.20116",
+    "2610.37338",
+    "2612.06620",
+    "2610.41576",
+    "2609.36054"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 33.4,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "using brain-signal foundation models on new decoding tasks without fine-tuning, through examples given in context",
+   "expect": [
+    "2611.31171"
+   ],
+   "ids": [
+    "2611.31171",
+    "2606.06857",
+    "2611.37346",
+    "2611.03623",
+    "2603.04478",
+    "2611.05652",
+    "2609.10947",
+    "2610.40934",
+    "2511.08861",
+    "2611.15046"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 15.86,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "using brain-signal foundation models on new decoding tasks without fine-tuning, through examples given in context",
+   "expect": [
+    "2611.31171"
+   ],
+   "ids": [
+    "2611.31171",
+    "2610.38179",
+    "2602.02711",
+    "2610.40934",
+    "2611.26841",
+    "2610.28411",
+    "2606.02375",
+    "2611.05652",
+    "2604.01083",
+    "2606.11961"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 81.37,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "handing out unpleasant tasks to people as they arrive while letting earlier ones be swapped for easier ones, keeping envy low",
+   "expect": [
+    "2611.00432"
+   ],
+   "ids": [
+    "2611.00432",
+    "2612.12824",
+    "2610.37734",
+    "2611.35539",
+    "2610.36962",
+    "2611.14654",
+    "2612.15271",
+    "2611.36650",
+    "2612.01609",
+    "2605.05403"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 19.02,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "handing out unpleasant tasks to people as they arrive while letting earlier ones be swapped for easier ones, keeping envy low",
+   "expect": [
+    "2611.00432"
+   ],
+   "ids": [
+    "2612.00191",
+    "2608.27911",
+    "2611.33098",
+    "2610.40758",
+    "2611.05376",
+    "2611.00783",
+    "2612.12517",
+    "2611.27550",
+    "2612.15271",
+    "2612.04951"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 51.35,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "one combined, time-aligned set of labelled events from fusion reactor shots, merging many earlier labelling efforts",
+   "expect": [
+    "2610.32264"
+   ],
+   "ids": [
+    "2610.32264",
+    "2610.32370",
+    "2611.33096",
+    "2611.28098",
+    "2608.04706",
+    "2409.08231",
+    "2611.41210",
+    "2611.04423",
+    "2611.36001",
+    "2610.38024"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.67,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "one combined, time-aligned set of labelled events from fusion reactor shots, merging many earlier labelling efforts",
+   "expect": [
+    "2610.32264"
+   ],
+   "ids": [
+    "2610.32264",
+    "2611.06783",
+    "2611.27170",
+    "2610.02036",
+    "2410.03124",
+    "2610.41100",
+    "2608.04567",
+    "2610.26325",
+    "2611.07720",
+    "2611.35977"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 65.99,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "fast learned checking of the actions proposed by a frozen vision-language-action robot policy",
+   "expect": [
+    "2611.14834"
+   ],
+   "ids": [
+    "2611.14834",
+    "2611.25529",
+    "2612.05733",
+    "2611.40453",
+    "2611.30550",
+    "2612.05317",
+    "2607.13597",
+    "2605.10819",
+    "2612.04953",
+    "2612.01467"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.23,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "fast learned checking of the actions proposed by a frozen vision-language-action robot policy",
+   "expect": [
+    "2611.14834"
+   ],
+   "ids": [
+    "2611.14834",
+    "2612.07941",
+    "2611.11854",
+    "2611.40453",
+    "2612.05733",
+    "2608.07267",
+    "2612.05027",
+    "2610.04933",
+    "2605.10819",
+    "2611.25529"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 54.19,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "reading the heart's pumping fraction from how the boundary between blood and heart wall moves through each beat in ultrasound video",
+   "expect": [
+    "2611.40665"
+   ],
+   "ids": [
+    "2611.40665",
+    "2605.10871",
+    "2606.02634",
+    "2608.00058",
+    "2611.31684",
+    "2611.38046",
+    "2611.26111",
+    "2505.09529",
+    "2502.16914",
+    "2611.17499"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.11,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "reading the heart's pumping fraction from how the boundary between blood and heart wall moves through each beat in ultrasound video",
+   "expect": [
+    "2611.40665"
+   ],
+   "ids": [
+    "2611.40665",
+    "2606.07334",
+    "2610.40370",
+    "2611.35011",
+    "2611.28221",
+    "2611.39709",
+    "2611.04099",
+    "2611.02200",
+    "2612.05183",
+    "2611.29099"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 28.5,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "one model trained from scratch whose picture and text representations serve both describing and creating, with no borrowed pretrained parts",
+   "expect": [
+    "2611.31397"
+   ],
+   "ids": [
+    "2611.31397",
+    "2610.14091",
+    "2610.32058",
+    "2610.20331",
+    "2611.31496",
+    "2610.03002",
+    "2611.33304",
+    "2611.06206",
+    "2611.40122",
+    "2612.05275"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.94,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "one model trained from scratch whose picture and text representations serve both describing and creating, with no borrowed pretrained parts",
+   "expect": [
+    "2611.31397"
+   ],
+   "ids": [
+    "2611.31397",
+    "2608.23873",
+    "2611.02066",
+    "2612.10995",
+    "2611.29364",
+    "2609.06934",
+    "2611.13845",
+    "2611.37025",
+    "2609.10060",
+    "2612.07941"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 69.69,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "machine-checked proofs in Lean for results in system identification",
+   "expect": [
+    "2611.18220"
+   ],
+   "ids": [
+    "2611.18220",
+    "2610.17697",
+    "2611.08277",
+    "2612.08225",
+    "2611.13627",
+    "2610.31810",
+    "2612.15368",
+    "2611.21421",
+    "2611.11965",
+    "2612.15324"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 15.57,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "machine-checked proofs in Lean for results in system identification",
+   "expect": [
+    "2611.18220"
+   ],
+   "ids": [
+    "2611.18220"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.51,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "instead of only fitting formulas to data, develop and test the scientific hypotheses behind them",
+   "expect": [
+    "2610.18938"
+   ],
+   "ids": [
+    "2610.05197",
+    "2611.25214",
+    "2609.19134",
+    "2606.08251",
+    "2611.01527",
+    "2612.08586",
+    "2611.24321",
+    "2610.14115",
+    "2510.16937",
+    "2605.05851"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 14.64,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "instead of only fitting formulas to data, develop and test the scientific hypotheses behind them",
+   "expect": [
+    "2610.18938"
+   ],
+   "ids": [
+    "2610.18938",
+    "2610.05197",
+    "2610.40619",
+    "2610.33307",
+    "2611.00580",
+    "2611.41496",
+    "2506.01189",
+    "2503.01290",
+    "2609.18284",
+    "2610.14115"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 38.54,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "checking uploaded clips for policy violations cheaply, saving careful reasoning for the few tricky ones",
+   "expect": [
+    "2605.17610"
+   ],
+   "ids": [
+    "2605.17610",
+    "2611.08651",
+    "2611.25567",
+    "2610.09552",
+    "2610.34654",
+    "2611.22027",
+    "2510.13842",
+    "2610.35942",
+    "2611.34126",
+    "2612.05074"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 15.85,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "checking uploaded clips for policy violations cheaply, saving careful reasoning for the few tricky ones",
+   "expect": [
+    "2605.17610"
+   ],
+   "ids": [
+    "2602.16736",
+    "2611.24059",
+    "2610.02036",
+    "2606.01462",
+    "2610.25760",
+    "2611.40820",
+    "2611.26007",
+    "2610.36477",
+    "2611.19951",
+    "2612.12824"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 41.34,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "a cheap offline field device combining plant images and soil sensors to detect crop stress early",
+   "expect": [
+    "2610.34861"
+   ],
+   "ids": [
+    "2610.34861",
+    "2610.30971",
+    "2508.18694",
+    "2610.40641",
+    "2611.34019",
+    "2603.14342",
+    "2611.10235",
+    "2611.35966",
+    "2603.27101",
+    "2512.24193"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 15.96,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "a cheap offline field device combining plant images and soil sensors to detect crop stress early",
+   "expect": [
+    "2610.34861"
+   ],
+   "ids": [
+    "2610.34861",
+    "2508.18694",
+    "2612.00283",
+    "2611.16710",
+    "2611.03942",
+    "2611.22825",
+    "2611.15465",
+    "2610.02982",
+    "2611.30119",
+    "2611.04487"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 41.76,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "language models asked to produce synthetic table rows from examples in the prompt fail to reproduce category frequencies",
+   "expect": [
+    "2606.11961"
+   ],
+   "ids": [
+    "2609.18284",
+    "2404.08164",
+    "2609.03577",
+    "2506.09659",
+    "2604.04723",
+    "2612.00511",
+    "2612.04319",
+    "2606.11961",
+    "2611.00960",
+    "2612.00881"
+   ],
+   "rank": 8,
+   "rr": 0.125,
+   "recall": 1.0,
+   "ms": 16.7,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "language models asked to produce synthetic table rows from examples in the prompt fail to reproduce category frequencies",
+   "expect": [
+    "2606.11961"
+   ],
+   "ids": [
+    "2611.20606",
+    "2611.20405",
+    "2606.18062",
+    "2602.22586",
+    "2610.34591",
+    "2604.04723",
+    "2611.38925",
+    "2610.40883",
+    "2610.26474",
+    "2610.38570"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 62.59,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "predicting congestion on road networks with a language model that remembers places and times so noisy sensors do not throw it off",
+   "expect": [
+    "2611.30148"
+   ],
+   "ids": [
+    "2611.12379",
+    "2611.30148",
+    "2610.36393",
+    "2611.25592",
+    "2601.02694",
+    "2611.23936",
+    "2611.22575",
+    "2611.34687",
+    "2610.34993",
+    "2607.23556"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 16.66,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "predicting congestion on road networks with a language model that remembers places and times so noisy sensors do not throw it off",
+   "expect": [
+    "2611.30148"
+   ],
+   "ids": [
+    "2610.37001",
+    "2611.34687",
+    "2611.01723",
+    "2611.23936",
+    "2611.11521",
+    "2610.04867",
+    "2601.02694",
+    "2611.02900",
+    "2610.32540",
+    "2609.10947"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 61.24,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "the log-linear shape of language model output scores when sorted by rank",
+   "expect": [
+    "2610.18520"
+   ],
+   "ids": [
+    "2610.18520",
+    "2611.31931",
+    "2612.01493",
+    "2608.24477",
+    "2608.15798",
+    "2610.34685",
+    "2611.11573",
+    "2608.12334",
+    "2611.26584",
+    "2611.26874"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.05,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "the log-linear shape of language model output scores when sorted by rank",
+   "expect": [
+    "2610.18520"
+   ],
+   "ids": [
+    "2605.10795",
+    "2611.38668",
+    "2611.21702",
+    "2611.12998",
+    "2612.06496",
+    "2611.24005",
+    "2611.26059",
+    "2610.18520",
+    "2611.17501",
+    "2611.32294"
+   ],
+   "rank": 8,
+   "rr": 0.125,
+   "recall": 1.0,
+   "ms": 52.83,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "can multimodal models connect radio-frequency circuit layouts with their electromagnetic behaviour? a simulator-based dataset",
+   "expect": [
+    "2611.23410"
+   ],
+   "ids": [
+    "2611.23410",
+    "2611.27559",
+    "2512.22991",
+    "2611.32882",
+    "2610.38436",
+    "2611.36740",
+    "2611.13758",
+    "2610.32370",
+    "2605.30794",
+    "2605.00020"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.2,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "can multimodal models connect radio-frequency circuit layouts with their electromagnetic behaviour? a simulator-based dataset",
+   "expect": [
+    "2611.23410"
+   ],
+   "ids": [
+    "2611.23410",
+    "2612.13289",
+    "2611.27559",
+    "2610.36393",
+    "2610.32451",
+    "2611.40881",
+    "2605.00020",
+    "2611.15584",
+    "2611.19975",
+    "2612.00496"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 67.94,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "do models that score the given options directly still favour whichever answer is shown first?",
+   "expect": [
+    "2610.35826"
+   ],
+   "ids": [
+    "2611.09803",
+    "2611.35121",
+    "2611.04318",
+    "2610.17256",
+    "2611.31165",
+    "2611.26332",
+    "2612.09009",
+    "2606.29054",
+    "2610.35826",
+    "2611.04586"
+   ],
+   "rank": 9,
+   "rr": 0.1111111111111111,
+   "recall": 1.0,
+   "ms": 18.67,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "do models that score the given options directly still favour whichever answer is shown first?",
+   "expect": [
+    "2610.35826"
+   ],
+   "ids": [
+    "2611.38925",
+    "2611.35121",
+    "2611.25135",
+    "2611.21554",
+    "2611.34068",
+    "2611.20653",
+    "2611.06840",
+    "2611.31139",
+    "2611.29265",
+    "2611.08237"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 57.57,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "dynamic oriented bounding boxes for multi-robot collision avoidance with uncertain states",
+   "expect": [
+    "2611.13142"
+   ],
+   "ids": [
+    "2611.13142",
+    "2611.20306",
+    "2608.21175",
+    "2605.05236",
+    "2611.22138",
+    "2603.17969",
+    "2611.12205",
+    "2611.24409",
+    "2611.32238",
+    "2605.02525"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.76,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "dynamic oriented bounding boxes for multi-robot collision avoidance with uncertain states",
+   "expect": [
+    "2611.13142"
+   ],
+   "ids": [
+    "2611.13142",
+    "2611.20306",
+    "2605.05236",
+    "2611.20078",
+    "2602.05026",
+    "2605.16239",
+    "2611.30765",
+    "2612.14899",
+    "2607.26370",
+    "2611.12351"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 43.61,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "how fast can a yes/no classifier learn when its guarantees may depend on how inputs are spread but must cover every way of labelling them?",
+   "expect": [
+    "2611.12694"
+   ],
+   "ids": [
+    "2610.33846",
+    "2512.00791",
+    "2611.24986",
+    "2611.26339",
+    "2611.28757",
+    "2612.08432",
+    "2611.38437",
+    "2612.05402",
+    "2611.16642",
+    "2610.41023"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 17.38,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "how fast can a yes/no classifier learn when its guarantees may depend on how inputs are spread but must cover every way of labelling them?",
+   "expect": [
+    "2611.12694"
+   ],
+   "ids": [
+    "2612.14699",
+    "2611.12694",
+    "2612.02928",
+    "2612.06183",
+    "2612.03260",
+    "2609.15825",
+    "2605.09857",
+    "2611.27796",
+    "2611.31735",
+    "2611.39005"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 61.61,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "when a language model writes several candidate probabilistic models for a problem and none is exactly right, how should their predictions be combined?",
+   "expect": [
+    "2611.03966"
+   ],
+   "ids": [
+    "2611.25502",
+    "2611.03966",
+    "2608.15798",
+    "2612.03993",
+    "2611.37612",
+    "2609.18284",
+    "2609.38005",
+    "2607.08170",
+    "2611.03836",
+    "2610.41691"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 17.73,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "when a language model writes several candidate probabilistic models for a problem and none is exactly right, how should their predictions be combined?",
+   "expect": [
+    "2611.03966"
+   ],
+   "ids": [
+    "2611.03966",
+    "2611.34751",
+    "2506.00910",
+    "2611.39164",
+    "2612.03993",
+    "2612.00543",
+    "2609.26683",
+    "2611.29874",
+    "2611.28965",
+    "2611.04152"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 61.88,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "patient-specific clinical explanations backed by proofs from knowledge-graph reasoning",
+   "expect": [
+    "2610.06549"
+   ],
+   "ids": [
+    "2610.06549",
+    "2611.08433",
+    "2605.03476",
+    "2611.19636",
+    "2610.08327",
+    "2505.17214",
+    "2611.36337",
+    "2610.33801",
+    "2608.29528",
+    "2611.04685"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 15.89,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "patient-specific clinical explanations backed by proofs from knowledge-graph reasoning",
+   "expect": [
+    "2610.06549"
+   ],
+   "ids": [
+    "2610.06549",
+    "2611.13562",
+    "2607.18777",
+    "2611.25236",
+    "2611.27283",
+    "2611.41288",
+    "2605.03476",
+    "2611.11258",
+    "2505.17214",
+    "2611.36337"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 39.3,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "repeatedly magnifying a picture with an upscaling network while staying faithful to the last real photograph",
+   "expect": [
+    "2609.06490"
+   ],
+   "ids": [
+    "2502.15790",
+    "2609.06490",
+    "2408.10397",
+    "2611.04479",
+    "2611.11562",
+    "2611.31690",
+    "2610.35989",
+    "2611.10634",
+    "2611.31666",
+    "2612.05275"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 16.32,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "repeatedly magnifying a picture with an upscaling network while staying faithful to the last real photograph",
+   "expect": [
+    "2609.06490"
+   ],
+   "ids": [
+    "2612.10511",
+    "2611.12379",
+    "2612.00581",
+    "2611.41314",
+    "2612.02131",
+    "2612.00810",
+    "2611.38245",
+    "2611.39825",
+    "2611.13406",
+    "2610.32540"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 33.39,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "why reward-based tuning makes video question answering models lean on guesses from the text instead of watching",
+   "expect": [
+    "2610.37211"
+   ],
+   "ids": [
+    "2611.40542",
+    "2611.34126",
+    "2611.38668",
+    "2506.16853",
+    "2611.32119",
+    "2611.40111",
+    "2605.31561",
+    "2611.32918",
+    "2609.19589",
+    "2611.01878"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 15.57,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "why reward-based tuning makes video question answering models lean on guesses from the text instead of watching",
+   "expect": [
+    "2610.37211"
+   ],
+   "ids": [
+    "2611.40542",
+    "2510.19818",
+    "2611.34126",
+    "2610.33511",
+    "2611.38866",
+    "2610.40383",
+    "2611.08651",
+    "2611.16477",
+    "2611.26282",
+    "2611.34681"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 68.65,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "decision trees that mix feature-threshold splits with splits based on similarity to example cases",
+   "expect": [
+    "2611.34887"
+   ],
+   "ids": [
+    "2611.34887",
+    "2612.13104",
+    "2603.00326",
+    "2611.21159",
+    "2611.13062",
+    "2612.10475",
+    "2611.07323",
+    "2612.14277",
+    "2510.16937",
+    "2608.18181"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 19.75,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "decision trees that mix feature-threshold splits with splits based on similarity to example cases",
+   "expect": [
+    "2611.34887"
+   ],
+   "ids": [
+    "2611.34887",
+    "2612.11704",
+    "2612.00810",
+    "2611.09200",
+    "2607.19266",
+    "2611.09791",
+    "2602.04077",
+    "2305.06584",
+    "2612.13104",
+    "2611.11493"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 46.09,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "do AI agents deliberately act more alike than humans do when matching each other is rewarded?",
+   "expect": [
+    "2604.09502"
+   ],
+   "ids": [
+    "2604.09502",
+    "2611.06995",
+    "2611.25404",
+    "2611.30793",
+    "2611.29069",
+    "2611.16051",
+    "2611.14901",
+    "2611.00441",
+    "2612.13140",
+    "2610.17324"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.2,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "do AI agents deliberately act more alike than humans do when matching each other is rewarded?",
+   "expect": [
+    "2604.09502"
+   ],
+   "ids": [
+    "2611.16591",
+    "2612.13140",
+    "2611.25043",
+    "2611.14901",
+    "2611.04100",
+    "2611.40914",
+    "2611.18050",
+    "2611.29916",
+    "2611.15885",
+    "1803.03407"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 34.34,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "when screening candidates through cheap and then expensive tests, which one should go forward next and when should you stop?",
+   "expect": [
+    "2611.02722"
+   ],
+   "ids": [
+    "2611.09028",
+    "2611.03384",
+    "2611.22084",
+    "2610.35721",
+    "2611.00576",
+    "2610.35942",
+    "2612.09009",
+    "2611.34991",
+    "2611.38046",
+    "2611.19636"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 16.22,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "when screening candidates through cheap and then expensive tests, which one should go forward next and when should you stop?",
+   "expect": [
+    "2611.02722"
+   ],
+   "ids": [
+    "2611.22148",
+    "2611.38368",
+    "2612.09009",
+    "2611.03384",
+    "2611.35121",
+    "2612.02632",
+    "2611.26294",
+    "2610.39068",
+    "2611.01304",
+    "2611.05919"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 39.95,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "how much of a world model's evaluation score is matched by just repeating the last frame",
+   "expect": [
+    "2611.39709"
+   ],
+   "ids": [
+    "2611.39709",
+    "2611.10307",
+    "2611.38678",
+    "2611.06840",
+    "2611.25632",
+    "2612.11970",
+    "2612.06496",
+    "2611.01666",
+    "2612.03224",
+    "2612.09871"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.42,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "how much of a world model's evaluation score is matched by just repeating the last frame",
+   "expect": [
+    "2611.39709"
+   ],
+   "ids": [
+    "2611.39709",
+    "2610.33777",
+    "2612.11970",
+    "2612.04951",
+    "2605.10822",
+    "2611.19822",
+    "2611.34130",
+    "2611.15082",
+    "2609.14743",
+    "2611.06384"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 50.91,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "an overview of how grounding language model answers in looked-up documents is changing now that models act as agents",
+   "expect": [
+    "2611.30181"
+   ],
+   "ids": [
+    "2611.26584",
+    "2601.23163",
+    "2610.20959",
+    "2609.03577",
+    "2607.05775",
+    "2602.02304",
+    "2605.31561",
+    "2611.02361",
+    "2611.14581",
+    "2605.09195"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 17.74,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "an overview of how grounding language model answers in looked-up documents is changing now that models act as agents",
+   "expect": [
+    "2611.30181"
+   ],
+   "ids": [
+    "2611.25257",
+    "2610.34585",
+    "2611.38268",
+    "2612.06911",
+    "2611.38866",
+    "2602.02304",
+    "2610.20959",
+    "2611.19871",
+    "2610.25760",
+    "2610.02036"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 57.16,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "making lots of realistic robot training videos with correct motion labels by having coding assistants script scenes and a generator render them",
+   "expect": [
+    "2611.34671"
+   ],
+   "ids": [
+    "2611.34671",
+    "2612.06940",
+    "2610.28416",
+    "2612.13678",
+    "2612.10473",
+    "2611.26853",
+    "2611.28098",
+    "2611.22967",
+    "2609.19906",
+    "2605.10819"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.97,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "making lots of realistic robot training videos with correct motion labels by having coding assistants script scenes and a generator render them",
+   "expect": [
+    "2611.34671"
+   ],
+   "ids": [
+    "2611.34671",
+    "2612.06940",
+    "2611.41729",
+    "2611.34130",
+    "2611.38025",
+    "2612.13678",
+    "2611.35375",
+    "2606.20705",
+    "2602.13444",
+    "2611.23347"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 65.84,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "using past search experience to guide LLM-driven algorithm discovery for combinatorial optimization",
+   "expect": [
+    "2610.36618"
+   ],
+   "ids": [
+    "2610.36618",
+    "2612.04951",
+    "2610.41173",
+    "2611.09791",
+    "2610.39779",
+    "2606.25832",
+    "2611.39123",
+    "2611.17808",
+    "2611.33966",
+    "2611.07323"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.52,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "using past search experience to guide LLM-driven algorithm discovery for combinatorial optimization",
+   "expect": [
+    "2610.36618"
+   ],
+   "ids": [
+    "2610.36618",
+    "2610.05334",
+    "2611.33966",
+    "2609.05327",
+    "2609.07655",
+    "2611.04104",
+    "2610.37045",
+    "2610.02975",
+    "2511.00086",
+    "2612.06780"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 56.98,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "an embodied agent stores what it saw and did as files it can browse later, instead of summaries that lose visual detail",
+   "expect": [
+    "2610.22686"
+   ],
+   "ids": [
+    "2610.22686",
+    "2611.38531",
+    "2611.20230",
+    "2611.04894",
+    "2610.26826",
+    "2611.26361",
+    "2611.32119",
+    "2611.04183",
+    "2611.28947",
+    "2611.36644"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.68,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "an embodied agent stores what it saw and did as files it can browse later, instead of summaries that lose visual detail",
+   "expect": [
+    "2610.22686"
+   ],
+   "ids": [
+    "2610.22686",
+    "2611.36644",
+    "2611.40798",
+    "2611.30412",
+    "2611.26776",
+    "2611.37500",
+    "2611.04977",
+    "2612.01681",
+    "2610.29014",
+    "2611.09802"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 37.56,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "can AI programmers find bugs that only show up when many machines talk to each other?",
+   "expect": [
+    "2608.14863"
+   ],
+   "ids": [
+    "2611.25605",
+    "2611.03523",
+    "2611.04507",
+    "2611.10329",
+    "2612.05702",
+    "2611.14901",
+    "2611.04100",
+    "2608.14863",
+    "2611.00838",
+    "2611.12377"
+   ],
+   "rank": 8,
+   "rr": 0.125,
+   "recall": 1.0,
+   "ms": 17.02,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "can AI programmers find bugs that only show up when many machines talk to each other?",
+   "expect": [
+    "2608.14863"
+   ],
+   "ids": [
+    "2606.04177",
+    "2611.25605",
+    "2605.29249",
+    "2610.18967",
+    "2504.11952",
+    "2611.11066",
+    "2611.03976",
+    "2611.41856",
+    "2610.04188",
+    "2611.01914"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 37.46,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "a typed knowledge store that records who established each claim and how, built on constructive type theory",
+   "expect": [
+    "2611.07432"
+   ],
+   "ids": [
+    "2611.07432",
+    "2609.38420",
+    "2611.10642",
+    "2611.17161",
+    "2611.16267",
+    "2612.05074",
+    "2611.11965",
+    "2611.25407",
+    "2611.27350",
+    "2610.00224"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.15,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "a typed knowledge store that records who established each claim and how, built on constructive type theory",
+   "expect": [
+    "2611.07432"
+   ],
+   "ids": [
+    "2611.07432",
+    "2611.20230",
+    "2610.36824",
+    "2609.36373",
+    "2611.16267",
+    "2610.37728",
+    "2611.41288",
+    "2608.07226",
+    "2611.13562",
+    "2607.19407"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 34.56,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "how many image patches does a vision-language model really need, and how should a fixed budget of them be spent as models grow?",
+   "expect": [
+    "2605.16359"
+   ],
+   "ids": [
+    "2607.08170",
+    "2611.25257",
+    "2610.35076",
+    "2611.34935",
+    "2609.05881",
+    "2605.04566",
+    "2605.16359",
+    "2608.00013",
+    "2611.06840",
+    "2611.37612"
+   ],
+   "rank": 7,
+   "rr": 0.14285714285714285,
+   "recall": 1.0,
+   "ms": 16.24,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "how many image patches does a vision-language model really need, and how should a fixed budget of them be spent as models grow?",
+   "expect": [
+    "2605.16359"
+   ],
+   "ids": [
+    "2605.16359",
+    "2610.36671",
+    "2611.25257",
+    "2510.19818",
+    "2611.02096",
+    "2610.37019",
+    "2611.39588",
+    "2612.00496",
+    "2611.33304",
+    "2611.38866"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 63.87,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "combining a few expensive and many cheap simulations to predict how a material responds, with honest error bars",
+   "expect": [
+    "2611.10429"
+   ],
+   "ids": [
+    "2611.31434",
+    "2610.37972",
+    "2611.10429",
+    "2602.01176",
+    "2612.11970",
+    "2501.10088",
+    "2610.38096",
+    "2611.28517",
+    "2612.02131",
+    "2611.13356"
+   ],
+   "rank": 3,
+   "rr": 0.3333333333333333,
+   "recall": 1.0,
+   "ms": 15.73,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "combining a few expensive and many cheap simulations to predict how a material responds, with honest error bars",
+   "expect": [
+    "2611.10429"
+   ],
+   "ids": [
+    "2611.01815",
+    "2612.07765",
+    "2611.18961",
+    "2610.31465",
+    "2609.33037",
+    "2610.23821",
+    "2602.01176",
+    "2611.19115",
+    "2602.18801",
+    "2608.19425"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 43.94,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "hierarchical joint-embedding world models trained end to end for visual planning",
+   "expect": [
+    "2610.06805"
+   ],
+   "ids": [
+    "2610.06805",
+    "2612.07941",
+    "2607.15898",
+    "2612.10468",
+    "2611.27124",
+    "2608.07267",
+    "2607.25337",
+    "2611.41827",
+    "2611.10151",
+    "2611.35007"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 16.79,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "hierarchical joint-embedding world models trained end to end for visual planning",
+   "expect": [
+    "2610.06805"
+   ],
+   "ids": [
+    "2612.07941",
+    "2611.24409",
+    "2610.06805",
+    "2607.25337",
+    "2611.25194",
+    "2611.32113",
+    "2611.41729",
+    "2611.38268",
+    "2611.41827",
+    "2611.22962"
+   ],
+   "rank": 3,
+   "rr": 0.3333333333333333,
+   "recall": 1.0,
+   "ms": 54.85,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "networks whose parameters have fewer informative directions on average generalize better, a PAC-Bayes argument",
+   "expect": [
+    "2610.33208"
+   ],
+   "ids": [
+    "2610.33208",
+    "2510.25569",
+    "2602.00387",
+    "2611.37841",
+    "2604.04673",
+    "2611.33825",
+    "2605.08400",
+    "2607.10430",
+    "2611.10364",
+    "2601.06961"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.13,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "networks whose parameters have fewer informative directions on average generalize better, a PAC-Bayes argument",
+   "expect": [
+    "2610.33208"
+   ],
+   "ids": [
+    "2610.33208",
+    "2602.00387",
+    "2611.29808",
+    "2605.10613",
+    "2611.13062",
+    "2612.07339",
+    "2611.28802",
+    "2609.39291",
+    "2610.29909",
+    "2611.19587"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 55.07,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "judging extraction systems not only on labels but on whether each value is attached to the right instance",
+   "expect": [
+    "2610.34343"
+   ],
+   "ids": [
+    "2611.32200",
+    "2612.10475",
+    "2611.05616",
+    "2610.37292",
+    "2611.02215",
+    "2611.24986",
+    "2611.30119",
+    "2611.39674",
+    "2611.11965",
+    "2611.36020"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 17.38,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "judging extraction systems not only on labels but on whether each value is attached to the right instance",
+   "expect": [
+    "2610.34343"
+   ],
+   "ids": [
+    "2610.34343",
+    "2610.17256",
+    "2509.00761",
+    "2608.03720",
+    "2611.08971",
+    "2612.01182",
+    "2612.02268",
+    "2608.18096",
+    "2612.09009",
+    "2611.21545"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 37.32,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "realistic adversarial robustness evaluation for models trained on tabular data",
+   "expect": [
+    "2611.26818"
+   ],
+   "ids": [
+    "2611.26818",
+    "2612.00511",
+    "2611.29627",
+    "2612.00222",
+    "2607.05516",
+    "2611.08457",
+    "2611.40906",
+    "2611.38843",
+    "2604.18540",
+    "2612.14699"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 15.44,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "realistic adversarial robustness evaluation for models trained on tabular data",
+   "expect": [
+    "2611.26818"
+   ],
+   "ids": [
+    "2611.26818",
+    "2611.40906",
+    "2610.37001",
+    "2602.22422",
+    "2605.21834",
+    "2605.10822",
+    "2611.01447",
+    "2601.22259",
+    "2611.38540",
+    "2603.06570"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 47.73,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "vector",
+   "query": "choosing each next experiment adaptively can stop you from discovering that your model is wrong",
+   "expect": [
+    "2611.07529"
+   ],
+   "ids": [
+    "2611.07529",
+    "2612.11691",
+    "2611.39123",
+    "2604.02485",
+    "2611.01304",
+    "2608.03388",
+    "2610.40857",
+    "2610.41301",
+    "2612.02507",
+    "2612.11654"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 15.75,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_med",
+   "mode": "keyword",
+   "query": "choosing each next experiment adaptively can stop you from discovering that your model is wrong",
+   "expect": [
+    "2611.07529"
+   ],
+   "ids": [
+    "2610.35636",
+    "2611.22838",
+    "2611.38866",
+    "2612.09641",
+    "2611.07529",
+    "2611.26853",
+    "2611.34068",
+    "2611.02463",
+    "2610.31322",
+    "2611.08977"
+   ],
+   "rank": 5,
+   "rr": 0.2,
+   "recall": 1.0,
+   "ms": 45.94,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "vector",
+   "query": "making tool-using assistants and robots stop repeating failures by remembering only runs that an outside check confirmed",
+   "expect": [
+    "2611.20230"
+   ],
+   "ids": [
+    "2611.20230",
+    "2611.17460",
+    "2612.06620",
+    "2610.40444",
+    "2605.09252",
+    "2611.29306",
+    "2608.08793",
+    "2610.33565",
+    "2610.34654",
+    "2611.36974"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 15.13,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_hard",
+   "mode": "keyword",
+   "query": "making tool-using assistants and robots stop repeating failures by remembering only runs that an outside check confirmed",
+   "expect": [
+    "2611.20230"
+   ],
+   "ids": [
+    "2611.20230",
+    "2611.22075",
+    "2611.11571",
+    "2611.05662",
+    "2609.01487",
+    "2611.03384",
+    "2610.41124",
+    "2611.31813",
+    "2612.04093",
+    "2611.01112"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 60.34,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "vector",
+   "query": "projected gradient methods for nonconvex stochastic optimization with automatically chosen step sizes",
+   "expect": [
+    "2412.14291"
+   ],
+   "ids": [
+    "2412.14291",
+    "2501.19214",
+    "2607.17607",
+    "2612.07429",
+    "2209.14937",
+    "2611.32762",
+    "2612.06854",
+    "2611.12769",
+    "2611.19887",
+    "2603.29237"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.99,
+   "prefix_applied": true
+  },
+  {
+   "kind": "para100_easy",
+   "mode": "keyword",
+   "query": "projected gradient methods for nonconvex stochastic optimization with automatically chosen step sizes",
+   "expect": [
+    "2412.14291"
+   ],
+   "ids": [
+    "2412.14291",
+    "2611.12769",
+    "2509.25592",
+    "2612.08436",
+    "2611.08457",
+    "2209.14937",
+    "2501.19214",
+    "2610.41927",
+    "2611.29178",
+    "2611.10461"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 42.66,
+   "prefix_applied": true
+  }
+ ]
+}

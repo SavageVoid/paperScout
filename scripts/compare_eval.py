@@ -18,7 +18,19 @@ is a signal; six-to-four is noise, and the p-value says so.
     python3 scripts/compare_eval.py run.json run.json --mode-a vector --mode-b hybrid
 
 `--mode-a/--mode-b` compare two modes on the same queries (one file may serve as
-both sides). Exit status: 0 compared, 2 the runs are not comparable.
+both sides).
+
+As a regression gate (`make eval`), A is the committed baseline and B the new run:
+
+    python3 scripts/compare_eval.py eval/baselines/golden.json run.json --fail-on-regression
+
+That exits 1 when any group has more "A only" than "B only" flips (found before,
+missed now) with McNemar p below --alpha (default 0.05), and lists those queries.
+In gate mode the corpus and model must also match, and every request must have
+succeeded: flips between different corpora, or against a half-answering API,
+measure nothing.
+
+Exit status: 0 compared (and no regression), 1 regression, 2 not comparable.
 """
 
 from __future__ import annotations
@@ -34,6 +46,8 @@ from pathlib import Path
 MUST_MATCH = ("golden_sha256", "k")
 #: header fields that should match; a difference is reported, not fatal
 SHOULD_MATCH = ("n_meta", "n_vectors", "model_fingerprint", "base")
+#: in gate mode these must match too: flips between two corpora mean nothing
+GATE_MUST_MATCH = ("n_meta", "n_vectors", "model_fingerprint")
 
 
 def mcnemar_exact(a_only: int, b_only: int) -> float:
@@ -135,11 +149,38 @@ def compare(
     }
 
 
-def comparability(ha: dict, hb: dict) -> tuple[list[str], list[str]]:
+def comparability(ha: dict, hb: dict, *, gate: bool = False) -> tuple[list[str], list[str]]:
     """(fatal problems, warnings) from the two run headers."""
-    fatal = [f"{f}: {ha.get(f)!r} vs {hb.get(f)!r}" for f in MUST_MATCH if ha.get(f) != hb.get(f)]
-    warn = [f"{f}: {ha.get(f)!r} vs {hb.get(f)!r}" for f in SHOULD_MATCH if ha.get(f) != hb.get(f)]
+    must = MUST_MATCH + (GATE_MUST_MATCH if gate else ())
+    fatal = [f"{f}: {ha.get(f)!r} vs {hb.get(f)!r}" for f in must if ha.get(f) != hb.get(f)]
+    warn = [
+        f"{f}: {ha.get(f)!r} vs {hb.get(f)!r}"
+        for f in SHOULD_MATCH
+        if f not in must and ha.get(f) != hb.get(f)
+    ]
     return fatal, warn
+
+
+def regressions(result: dict, alpha: float) -> list[tuple[tuple[str, str], dict]]:
+    """Groups where B lost significantly more queries than it gained."""
+    return [
+        (key, g)
+        for key, g in sorted(result["groups"].items())
+        if g["a_only"] > g["b_only"] and g["p"] < alpha
+    ]
+
+
+def render_regressions(found: list[tuple[tuple[str, str], dict]], alpha: float) -> str:
+    out = ["", f"## REGRESSION (more A only than B only, p < {alpha:g})", ""]
+    for (kind, mode), g in found:
+        out.append(f"- **{kind} / {mode}**: {g['a_only']} lost, {g['b_only']} gained, p = {g['p']:.3g}")
+        for f in g["flips"]:
+            if f["cell"] == "a_only":
+                query = str(f["query"])[:70]
+                out.append(
+                    f"    - lost: {query} -> expected {f['expect']} (rank {fmt_rank(f['rank_a'])} -> —)"
+                )
+    return "\n".join(out) + "\n"
 
 
 def delivery(rows: list[dict]) -> str:
@@ -241,10 +282,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--mode-b", default=None)
     ap.add_argument("--show", type=int, default=20, help="flipped queries to list (0: none)")
     ap.add_argument("--write", default="", help="also write the report to this markdown file")
+    ap.add_argument(
+        "--fail-on-regression",
+        action="store_true",
+        help="exit 1 if B significantly loses queries A found (A = baseline)",
+    )
+    ap.add_argument("--alpha", type=float, default=0.05, help="significance level for --fail-on-regression")
     args = ap.parse_args(argv)
 
     da, db = load(args.a), load(args.b)
-    fatal, warnings = comparability(da, db)
+    gate = args.fail_on_regression
+    fatal, warnings = comparability(da, db, gate=gate)
+    if gate:
+        for name, doc in (("A", da), ("B", db)):
+            if doc.get("errors"):
+                fatal.append(f"{name} had {len(doc['errors'])} request errors")
     if fatal:
         print("not comparable: " + "; ".join(fatal), file=sys.stderr)
         return 2
@@ -271,11 +323,22 @@ def main(argv: list[str] | None = None) -> int:
         a_rows=da["rows"],
         b_rows=db["rows"],
     )
+    if gate and (result["unpaired_a"] or result["unpaired_b"]):
+        print(
+            f"not comparable: {result['unpaired_a']} rows only in A, {result['unpaired_b']} only in B",
+            file=sys.stderr,
+        )
+        return 2
+    found = regressions(result, args.alpha) if gate else []
+    if found:
+        report += render_regressions(found, args.alpha)
     print(report, end="")
     if args.write:
         Path(args.write).write_text(report, encoding="utf-8")
         print(f"wrote {args.write}")
-    return 0
+    if gate:
+        print("regression gate: " + ("FAIL" if found else "pass"))
+    return 1 if found else 0
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ the parts that decide whether the output means anything.
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import pathlib
@@ -214,3 +215,96 @@ class WriteReportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RegressionGateTests(unittest.TestCase):
+    """--fail-on-regression: 0 pass, 1 significant loss, 2 not comparable."""
+
+    HEADER = {"golden_sha256": "g", "k": 10, "n_meta": 4160, "n_vectors": 4160, "model_fingerprint": "fp"}
+
+    def gate(self, a_rows, b_rows, *, a_extra=None, b_extra=None, extra_args=()):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = []
+            for name, rows, extra in (("a", a_rows, a_extra), ("b", b_rows, b_extra)):
+                path = pathlib.Path(tmp) / f"{name}.json"
+                path.write_text(json.dumps({**self.HEADER, **(extra or {}), "rows": rows}), encoding="utf-8")
+                paths.append(str(path))
+            out = StringIO()
+            with redirect_stdout(out), redirect_stderr(StringIO()):
+                code = cmp.main([*paths, "--fail-on-regression", "--show", "0", *extra_args])
+            return code, out.getvalue()
+
+    @staticmethod
+    def runs(lost, gained, same=10):
+        """Baseline A and candidate B over the same queries."""
+        a = [r(f"lost{i}", 1) for i in range(lost)] + [r(f"gain{i}", 0) for i in range(gained)]
+        b = [r(f"lost{i}", 0) for i in range(lost)] + [r(f"gain{i}", 2) for i in range(gained)]
+        a += [r(f"same{i}", 1) for i in range(same)]
+        b += [r(f"same{i}", 1) for i in range(same)]
+        return a, b
+
+    def test_identical_runs_pass(self):
+        a, _ = self.runs(0, 0)
+        code, out = self.gate(a, a)
+        self.assertEqual(code, 0)
+        self.assertIn("regression gate: pass", out)
+
+    def test_significant_loss_fails_and_lists_the_lost_queries(self):
+        a, b = self.runs(lost=9, gained=0)  # p = 2 / 2^9 ~ 0.004
+        code, out = self.gate(a, b)
+        self.assertEqual(code, 1)
+        self.assertIn("REGRESSION", out)
+        self.assertIn("lost: lost0", out)
+
+    def test_loss_that_is_not_significant_passes(self):
+        a, b = self.runs(lost=7, gained=1)  # p = 0.070, the demo's prefix-off result
+        self.assertEqual(self.gate(a, b)[0], 0)
+
+    def test_a_significant_gain_is_not_a_regression(self):
+        a, b = self.runs(lost=0, gained=9)
+        self.assertEqual(self.gate(a, b)[0], 0)
+
+    def test_alpha_is_configurable(self):
+        a, b = self.runs(lost=7, gained=1)
+        self.assertEqual(self.gate(a, b, extra_args=("--alpha", "0.1"))[0], 1)
+
+    def test_a_different_corpus_is_not_comparable(self):
+        a, b = self.runs(0, 0)
+        self.assertEqual(self.gate(a, b, b_extra={"n_vectors": 26372})[0], 2)
+
+    def test_a_different_model_is_not_comparable(self):
+        a, b = self.runs(0, 0)
+        self.assertEqual(self.gate(a, b, b_extra={"model_fingerprint": "other"})[0], 2)
+
+    def test_request_errors_are_not_comparable(self):
+        a, b = self.runs(0, 0)
+        self.assertEqual(self.gate(a, b, b_extra={"errors": ["vector: q -> timeout"]})[0], 2)
+
+    def test_missing_rows_are_not_comparable(self):
+        a, b = self.runs(0, 0)
+        self.assertEqual(self.gate(a, b[:-1])[0], 2)
+
+    def test_without_the_flag_a_corpus_difference_is_only_a_warning(self):
+        a, b = self.runs(lost=9, gained=0)
+        with tempfile.TemporaryDirectory() as tmp:
+            pa, pb = pathlib.Path(tmp) / "a.json", pathlib.Path(tmp) / "b.json"
+            pa.write_text(json.dumps({**self.HEADER, "rows": a}), encoding="utf-8")
+            pb.write_text(json.dumps({**self.HEADER, "n_vectors": 1, "rows": b}), encoding="utf-8")
+            with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+                self.assertEqual(cmp.main([str(pa), str(pb)]), 0)
+
+
+class CommittedBaselineTests(unittest.TestCase):
+    """eval/baselines/ is what make eval compares against: demo corpus, both modes."""
+
+    def test_baselines_are_demo_corpus_runs_with_no_errors(self):
+        manifest = json.loads((_SCRIPTS.parent / "demo" / "manifest.json").read_text(encoding="utf-8"))
+        for name in ("golden", "paraphrase100"):
+            with self.subTest(name=name):
+                doc = json.loads((_SCRIPTS.parent / "eval" / "baselines" / f"{name}.json").read_text("utf-8"))
+                self.assertEqual(doc["n_vectors"], manifest["n_papers"])
+                self.assertEqual(doc["model_fingerprint"], manifest["model_fp"])
+                self.assertFalse(doc["errors"])
+                self.assertEqual({row["mode"] for row in doc["rows"]} - {"author"}, {"vector", "keyword"})
+                golden = _SCRIPTS.parent / "eval" / f"{name}.json"
+                self.assertEqual(doc["golden_sha256"], hashlib.sha256(golden.read_bytes()).hexdigest())

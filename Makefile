@@ -1,4 +1,4 @@
-.PHONY: demo init up down reset logs ps test lint fmt smoke trigger backfill digest silver-dry silver silver-verify backup restore-drill runs success-rate gold chaos
+.PHONY: demo eval init up down reset logs ps test lint fmt smoke trigger backfill digest silver-dry silver silver-verify backup restore-drill runs success-rate gold chaos
 
 COMPOSE ?= docker compose
 # Same compose files and project as the scripts; see compose.env.
@@ -37,6 +37,9 @@ backfill:  ## (re)run bronze for ONE day: make backfill DATE=2026-10-26
 
 demo: .env  ## fresh clone: load the demo corpus (release asset) and start the search API
 	bash scripts/demo_load.sh
+
+eval:  ## score the API (demo corpus) against eval/baselines; exit 1 on a significant regression
+	bash scripts/eval_gate.sh
 
 backup:  ## pg_dump the corpus to ~/docpulse-backups with a .meta sidecar, keep the last 7
 	bash scripts/backup.sh

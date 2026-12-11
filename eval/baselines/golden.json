@@ -1,0 +1,5987 @@
+{
+ "golden": "eval/golden.json",
+ "golden_sha256": "589ca4216f76b954a878261d348c1313954879a359f9285c3141910e1426f0f3",
+ "k": 10,
+ "base": "http://localhost:8099",
+ "prefix": "api-default (on)",
+ "modes_override": [
+  "vector",
+  "keyword"
+ ],
+ "started_at": "2026-12-11T01:51:02Z",
+ "n_meta": 4160,
+ "n_vectors": 4160,
+ "model_id": "BAAI/bge-small-en-v1.5",
+ "model_fingerprint": "7e978d0139627414",
+ "api_prefix_default": true,
+ "n_rows": 300,
+ "errors": [],
+ "rows": [
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Where Is the Truth When AI Agents Disagree? Dependence-Aware Belief Propagation for Unsupervised Truth Discovery (Extended Version)",
+   "expect": [
+    "2611.04805"
+   ],
+   "ids": [
+    "2611.04805",
+    "2611.03600",
+    "2611.31346",
+    "2604.12128",
+    "2610.36824",
+    "2612.01547",
+    "2612.05556",
+    "2609.34158",
+    "2611.31539",
+    "2611.22113"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.75,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Where Is the Truth When AI Agents Disagree? Dependence-Aware Belief Propagation for Unsupervised Truth Discovery (Extended Version)",
+   "expect": [
+    "2611.04805"
+   ],
+   "ids": [
+    "2611.04805"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.26,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "adds per-agent decorrelation weights to mean-field variational inference",
+   "expect": [
+    "2611.04805"
+   ],
+   "ids": [
+    "2611.04805",
+    "2608.07437",
+    "2611.02047",
+    "2605.29249",
+    "2611.31539",
+    "2611.05108",
+    "2610.40649",
+    "2611.29764",
+    "2612.08702",
+    "2602.05183"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.76,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "adds per-agent decorrelation weights to mean-field variational inference",
+   "expect": [
+    "2611.04805"
+   ],
+   "ids": [
+    "2611.04805"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.95,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Laure Berti-Equille where",
+   "expect": [
+    "2611.04805"
+   ],
+   "ids": [
+    "2611.04805"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.36,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Conformal Prediction at Performative Equilibrium: The Price of Performativity",
+   "expect": [
+    "2611.05277"
+   ],
+   "ids": [
+    "2611.05277",
+    "2501.10533",
+    "2605.14260",
+    "2611.11973",
+    "2505.21039",
+    "2610.02975",
+    "2611.17059",
+    "2612.09113",
+    "2611.33825",
+    "2610.38012"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.94,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Conformal Prediction at Performative Equilibrium: The Price of Performativity",
+   "expect": [
+    "2611.05277"
+   ],
+   "ids": [
+    "2611.05277"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.74,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "for a performatively stable predictor $f^\\star$. Under total-variation",
+   "expect": [
+    "2611.05277"
+   ],
+   "ids": [
+    "2611.05277",
+    "2611.24272",
+    "2602.01136",
+    "2410.18075",
+    "2611.19523",
+    "2612.00555",
+    "2510.26401",
+    "2609.37061",
+    "2606.22993",
+    "2611.09038"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.52,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "for a performatively stable predictor $f^\\star$. Under total-variation",
+   "expect": [
+    "2611.05277"
+   ],
+   "ids": [
+    "2611.05277"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.56,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Ahmed Mahrous conformal",
+   "expect": [
+    "2611.05277"
+   ],
+   "ids": [
+    "2611.15465",
+    "2611.05277"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 1.59,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Generative AI in Turbulence: Foundations, Applications, Validations and Benchmarks",
+   "expect": [
+    "2610.35123"
+   ],
+   "ids": [
+    "2610.35123",
+    "2510.02982",
+    "2605.29920",
+    "2611.01651",
+    "2611.02627",
+    "2610.16275",
+    "2611.36020",
+    "2610.20331",
+    "2602.18801",
+    "2405.13726"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.61,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Generative AI in Turbulence: Foundations, Applications, Validations and Benchmarks",
+   "expect": [
+    "2610.35123"
+   ],
+   "ids": [
+    "2610.35123"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.61,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "conventional image-generation problem. Its multiscale dynamics, intermittency, extreme",
+   "expect": [
+    "2610.35123"
+   ],
+   "ids": [
+    "2610.35123",
+    "2605.26032",
+    "2605.29920",
+    "2611.18078",
+    "2610.20331",
+    "2611.28802",
+    "2603.27016",
+    "2612.10476",
+    "2605.16747",
+    "2605.24001"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.64,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "conventional image-generation problem. Its multiscale dynamics, intermittency, extreme",
+   "expect": [
+    "2610.35123"
+   ],
+   "ids": [
+    "2610.35123"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.77,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Luca Biferale generative",
+   "expect": [
+    "2610.35123"
+   ],
+   "ids": [
+    "2610.35123"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.39,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "A State-of-the-Art Review of Computational Models for Analyzing Longitudinal Wearable Sensor Data in Healthcare",
+   "expect": [
+    "2407.21665"
+   ],
+   "ids": [
+    "2407.21665",
+    "2609.22463",
+    "2611.01853",
+    "2610.13435",
+    "2612.01357",
+    "2510.14254",
+    "2611.28175",
+    "2611.20187",
+    "2603.13373",
+    "2605.10871"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.72,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "A State-of-the-Art Review of Computational Models for Analyzing Longitudinal Wearable Sensor Data in Healthcare",
+   "expect": [
+    "2407.21665"
+   ],
+   "ids": [
+    "2407.21665"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.89,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "and healthcare more predictive, preventive, personalized, and participative",
+   "expect": [
+    "2407.21665"
+   ],
+   "ids": [
+    "2612.03330",
+    "2611.37749",
+    "2611.28497",
+    "2604.16775",
+    "2612.09456",
+    "2607.13940",
+    "2610.39681",
+    "2611.25236",
+    "2610.32451",
+    "2603.24562"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.94,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "and healthcare more predictive, preventive, personalized, and participative",
+   "expect": [
+    "2407.21665"
+   ],
+   "ids": [
+    "2407.21665"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.7,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Paula Lago state-of-the-art",
+   "expect": [
+    "2407.21665"
+   ],
+   "ids": [
+    "2407.21665"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.37,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "When LLMs Modify Themselves: Convergence, Values, and Stopping in Iterative Self-Improvement",
+   "expect": [
+    "2611.01304"
+   ],
+   "ids": [
+    "2611.01304",
+    "2610.29922",
+    "2612.04773",
+    "2611.23219",
+    "2611.23067",
+    "2611.12988",
+    "2612.06167",
+    "2611.05942",
+    "2611.39123",
+    "2607.26853"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.67,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "When LLMs Modify Themselves: Convergence, Values, and Stopping in Iterative Self-Improvement",
+   "expect": [
+    "2611.01304"
+   ],
+   "ids": [
+    "2611.01304"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.78,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "the model is instructed to optimize for. In",
+   "expect": [
+    "2611.01304"
+   ],
+   "ids": [
+    "2404.08164",
+    "2610.41173",
+    "2606.25832",
+    "2306.10081",
+    "2606.18216",
+    "2612.14193",
+    "2612.02728",
+    "2610.31062",
+    "2607.08170",
+    "2610.23344"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.63,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "the model is instructed to optimize for. In",
+   "expect": [
+    "2611.01304"
+   ],
+   "ids": [
+    "2611.01304",
+    "2404.08164",
+    "2611.34078",
+    "2611.01986",
+    "2610.41998",
+    "2603.02041",
+    "2510.03207",
+    "2604.16923",
+    "2610.37903",
+    "2603.17969"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.98,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Oleg Stroganov when",
+   "expect": [
+    "2611.01304"
+   ],
+   "ids": [
+    "2611.01304"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.47,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Beyond On-Policy vs. Off-Policy: At What Level Should LLM Agent Distillation Follow the Student?",
+   "expect": [
+    "2610.31918"
+   ],
+   "ids": [
+    "2610.31918",
+    "2610.26397",
+    "2611.05609",
+    "2610.38637",
+    "2605.07396",
+    "2610.36477",
+    "2611.23673",
+    "2611.21020",
+    "2610.04950",
+    "2609.39118"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.78,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Beyond On-Policy vs. Off-Policy: At What Level Should LLM Agent Distillation Follow the Student?",
+   "expect": [
+    "2610.31918"
+   ],
+   "ids": [
+    "2610.31918"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.12,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "the current action. We introduce a hierarchical agent",
+   "expect": [
+    "2610.31918"
+   ],
+   "ids": [
+    "2610.34668",
+    "2611.03868",
+    "2612.03272",
+    "2610.40758",
+    "2611.35642",
+    "2611.32018",
+    "2610.31918",
+    "2602.02799",
+    "2612.07273",
+    "2612.07857"
+   ],
+   "rank": 7,
+   "rr": 0.14285714285714285,
+   "recall": 1.0,
+   "ms": 5.8,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "the current action. We introduce a hierarchical agent",
+   "expect": [
+    "2610.31918"
+   ],
+   "ids": [
+    "2610.31918"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.03,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Ya Gao beyond",
+   "expect": [
+    "2610.31918"
+   ],
+   "ids": [
+    "2610.31918"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.5,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Multi-Estimate Elicitation Does Not Uniformly Debias Language Model Judgments",
+   "expect": [
+    "2611.00597"
+   ],
+   "ids": [
+    "2611.00597",
+    "2607.18454",
+    "2611.18996",
+    "2610.34685",
+    "2610.35826",
+    "2611.18453",
+    "2606.13221",
+    "2606.32008",
+    "2604.02485",
+    "2505.16178"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.31,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Multi-Estimate Elicitation Does Not Uniformly Debias Language Model Judgments",
+   "expect": [
+    "2611.00597"
+   ],
+   "ids": [
+    "2611.00597"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.86,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "cohort contains 22,212 units, including 21 missing outcomes",
+   "expect": [
+    "2611.00597"
+   ],
+   "ids": [
+    "2605.05125",
+    "2610.33279",
+    "2611.36337",
+    "2609.06080",
+    "2610.37561",
+    "2609.07729",
+    "2611.40059",
+    "2612.00486",
+    "2611.40422",
+    "2611.37749"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 6.11,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "cohort contains 22,212 units, including 21 missing outcomes",
+   "expect": [
+    "2611.00597"
+   ],
+   "ids": [
+    "2501.10088",
+    "2612.05127",
+    "2610.32451",
+    "2611.00597",
+    "2610.35423",
+    "2610.40409",
+    "2612.04951",
+    "2611.20306",
+    "2609.33037",
+    "2610.33849"
+   ],
+   "rank": 4,
+   "rr": 0.25,
+   "recall": 1.0,
+   "ms": 29.65,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "An-Sheng Jhang multi-estimate",
+   "expect": [
+    "2611.00597"
+   ],
+   "ids": [
+    "2611.00597"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.61,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Organizational Learning in Materials Discovery Campaigns: Which Databases, Calculations, and Agent Teams Pay Off",
+   "expect": [
+    "2611.02571"
+   ],
+   "ids": [
+    "2611.02571",
+    "2611.22017",
+    "2611.03868",
+    "2609.05435",
+    "2611.41685",
+    "2612.15445",
+    "2610.40758",
+    "2611.14765",
+    "2610.41162",
+    "2610.34238"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.71,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Organizational Learning in Materials Discovery Campaigns: Which Databases, Calculations, and Agent Teams Pay Off",
+   "expect": [
+    "2611.02571"
+   ],
+   "ids": [
+    "2611.02571"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.16,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "choosing the pool on half the runs and",
+   "expect": [
+    "2611.02571"
+   ],
+   "ids": [
+    "2611.01666",
+    "2505.02170",
+    "2610.27367",
+    "2611.05243",
+    "2504.09716",
+    "2612.09009",
+    "2610.31239",
+    "2606.17847",
+    "2611.00432",
+    "2611.38694"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.79,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "choosing the pool on half the runs and",
+   "expect": [
+    "2611.02571"
+   ],
+   "ids": [
+    "2611.02571"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.85,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Kinston Ack\u00f6lf organizational",
+   "expect": [
+    "2611.02571"
+   ],
+   "ids": [
+    "2611.02571"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.38,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Surrogate-based Optimization via Clustering for Box-Constrained Problems",
+   "expect": [
+    "2601.07442"
+   ],
+   "ids": [
+    "2601.07442",
+    "2611.10627",
+    "2611.08837",
+    "2509.25592",
+    "2504.12971",
+    "2611.10050",
+    "2610.29311",
+    "2501.19214",
+    "2610.41173",
+    "2611.18252"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.83,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Surrogate-based Optimization via Clustering for Box-Constrained Problems",
+   "expect": [
+    "2601.07442"
+   ],
+   "ids": [
+    "2601.07442"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.96,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "for the entire domain, employs k-means clustering to",
+   "expect": [
+    "2601.07442"
+   ],
+   "ids": [
+    "2611.09501",
+    "2611.18768",
+    "2509.01587",
+    "2611.28880",
+    "2612.11072",
+    "2609.07974",
+    "2612.12291",
+    "2610.38580",
+    "2611.01594",
+    "2601.21656"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 6.04,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "for the entire domain, employs k-means clustering to",
+   "expect": [
+    "2601.07442"
+   ],
+   "ids": [
+    "2601.07442"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.86,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Maaz Ahmad surrogate-based",
+   "expect": [
+    "2601.07442"
+   ],
+   "ids": [
+    "2601.07442"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.59,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Duality for the Adversarial Total Variation",
+   "expect": [
+    "2604.18540"
+   ],
+   "ids": [
+    "2604.18540",
+    "2612.00222",
+    "2611.08457",
+    "2611.40906",
+    "2610.37085",
+    "2607.05516",
+    "2612.14699",
+    "2612.06638",
+    "2611.39274",
+    "2611.32585"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.9,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Duality for the Adversarial Total Variation",
+   "expect": [
+    "2604.18540"
+   ],
+   "ids": [
+    "2604.18540"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.91,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "the nonlocal total variation and a related integration-by-parts",
+   "expect": [
+    "2604.18540"
+   ],
+   "ids": [
+    "2604.18540",
+    "2606.22993",
+    "2612.12847",
+    "2602.22505",
+    "2605.10668",
+    "2512.22638",
+    "2611.19523",
+    "2406.13944",
+    "2611.30635",
+    "2605.11970"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.05,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "the nonlocal total variation and a related integration-by-parts",
+   "expect": [
+    "2604.18540"
+   ],
+   "ids": [
+    "2604.18540"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.2,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Leon Bungert duality",
+   "expect": [
+    "2604.18540"
+   ],
+   "ids": [
+    "2604.18540",
+    "2611.09887"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.5,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Ermakov--Based embeddings as a parameter-free layer for physics-informed neural networks",
+   "expect": [
+    "2611.03964"
+   ],
+   "ids": [
+    "2611.03964",
+    "2611.21295",
+    "2611.11001",
+    "2611.12424",
+    "2610.32788",
+    "2604.10604",
+    "2611.08910",
+    "2612.13362",
+    "2611.05735",
+    "2610.08075"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.14,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Ermakov--Based embeddings as a parameter-free layer for physics-informed neural networks",
+   "expect": [
+    "2611.03964"
+   ],
+   "ids": [
+    "2611.03964"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.35,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "of the Pinney constant $c$: linear diffusion ($c=-1$",
+   "expect": [
+    "2611.03964"
+   ],
+   "ids": [
+    "2612.04622",
+    "2611.11826",
+    "2611.03964",
+    "2612.00996",
+    "2610.39568",
+    "2609.29458",
+    "2611.04279",
+    "2610.05570",
+    "2611.21305",
+    "2611.29764"
+   ],
+   "rank": 3,
+   "rr": 0.3333333333333333,
+   "recall": 1.0,
+   "ms": 7.26,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "of the Pinney constant $c$: linear diffusion ($c=-1$",
+   "expect": [
+    "2611.03964"
+   ],
+   "ids": [
+    "2611.03964"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.59,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Roberto Bernal-Jaquez ermakov--based",
+   "expect": [
+    "2611.03964"
+   ],
+   "ids": [
+    "2611.03964"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.56,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Generation, Not Selection: LLM Proposals for Certified Access-Control Policy Mining",
+   "expect": [
+    "2610.37716"
+   ],
+   "ids": [
+    "2610.37716",
+    "2611.20156",
+    "2611.09113",
+    "2611.05841",
+    "2511.19218",
+    "2611.33515",
+    "2612.02437",
+    "2612.02409",
+    "2611.08162",
+    "2611.20398"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.71,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Generation, Not Selection: LLM Proposals for Certified Access-Control Policy Mining",
+   "expect": [
+    "2610.37716"
+   ],
+   "ids": [
+    "2610.37716"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.81,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "constraint, and existing generators are purely \\emph{syntactic}---they surface",
+   "expect": [
+    "2610.37716"
+   ],
+   "ids": [
+    "2612.00881",
+    "2612.12889",
+    "2611.14887",
+    "2506.09659",
+    "2608.15798",
+    "2611.22148",
+    "2404.08164",
+    "2610.16859",
+    "2611.08277",
+    "2611.08753"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 6.11,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "constraint, and existing generators are purely \\emph{syntactic}---they surface",
+   "expect": [
+    "2610.37716"
+   ],
+   "ids": [
+    "2610.37716"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.95,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Gautam Kumar generation",
+   "expect": [
+    "2610.37716"
+   ],
+   "ids": [
+    "2610.37716"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.61,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Reinforcement Learning based Traffic Signal Control for Queue Minimization: From Lane-based to Laneless Traffic",
+   "expect": [
+    "2509.21745"
+   ],
+   "ids": [
+    "2509.21745",
+    "2611.19951",
+    "2611.20078",
+    "2611.01186",
+    "2610.30469",
+    "2611.09139",
+    "2610.39320",
+    "2610.16275",
+    "2602.15891",
+    "2610.13020"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 9.29,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Reinforcement Learning based Traffic Signal Control for Queue Minimization: From Lane-based to Laneless Traffic",
+   "expect": [
+    "2509.21745"
+   ],
+   "ids": [
+    "2509.21745"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.74,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "using SUMO on a conventional lane-based, homogeneous (LBHO)",
+   "expect": [
+    "2509.21745"
+   ],
+   "ids": [
+    "2509.21745",
+    "2611.20078",
+    "2610.30528",
+    "2612.11634",
+    "2610.33994",
+    "2606.10244",
+    "2611.33828",
+    "2611.00421",
+    "2604.26039",
+    "2612.15016"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.12,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "using SUMO on a conventional lane-based, homogeneous (LBHO)",
+   "expect": [
+    "2509.21745"
+   ],
+   "ids": [
+    "2509.21745"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.17,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Anirud Nandakumar reinforcement",
+   "expect": [
+    "2509.21745"
+   ],
+   "ids": [
+    "2509.21745"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.39,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "On the Sparsity of Direct Preference Optimization: Weight Disentanglement in the NTK Regime",
+   "expect": [
+    "2610.37085"
+   ],
+   "ids": [
+    "2610.37085",
+    "2611.12763",
+    "2612.03195",
+    "2610.28229",
+    "2610.36708",
+    "2611.18252",
+    "2611.37236",
+    "2608.01014",
+    "2611.11973",
+    "2610.31239"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.8,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "On the Sparsity of Direct Preference Optimization: Weight Disentanglement in the NTK Regime",
+   "expect": [
+    "2610.37085"
+   ],
+   "ids": [
+    "2610.37085"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.08,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "the DPO loss gives rise to an implicit",
+   "expect": [
+    "2610.37085"
+   ],
+   "ids": [
+    "2611.22084",
+    "2609.07729",
+    "2612.08662",
+    "2605.10871",
+    "2611.34991",
+    "2604.03272",
+    "2610.23952",
+    "2611.19630",
+    "2605.05125",
+    "2611.12713"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 6.64,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "the DPO loss gives rise to an implicit",
+   "expect": [
+    "2610.37085"
+   ],
+   "ids": [
+    "2610.37085"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.09,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Kensuke Sasaki sparsity",
+   "expect": [
+    "2610.37085"
+   ],
+   "ids": [
+    "2610.37085"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.47,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Evaluating Language Model Features for Zero-Shot Time-Series Anomaly Detection Under Isolation Assumption",
+   "expect": [
+    "2611.07720"
+   ],
+   "ids": [
+    "2611.07720",
+    "2605.30344",
+    "2610.35190",
+    "2612.10987",
+    "2610.36572",
+    "2612.05082",
+    "2611.25796",
+    "2612.13610",
+    "2606.04177",
+    "2607.18454"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.03,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Evaluating Language Model Features for Zero-Shot Time-Series Anomaly Detection Under Isolation Assumption",
+   "expect": [
+    "2611.07720"
+   ],
+   "ids": [
+    "2611.07720"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.17,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "temporal and variables structures, and most methods optimise",
+   "expect": [
+    "2611.07720"
+   ],
+   "ids": [
+    "2301.12412",
+    "2603.22429",
+    "2612.04951",
+    "2612.09521",
+    "2608.09898",
+    "2601.11016",
+    "2612.00395",
+    "2611.04113",
+    "2611.38437",
+    "2610.38385"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.92,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "temporal and variables structures, and most methods optimise",
+   "expect": [
+    "2611.07720"
+   ],
+   "ids": [
+    "2611.07720"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.01,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Romain Hermary evaluating",
+   "expect": [
+    "2611.07720"
+   ],
+   "ids": [
+    "2611.07720"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.63,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Gradient Descent's Last Iterate is Often (slightly) Suboptimal",
+   "expect": [
+    "2604.13870"
+   ],
+   "ids": [
+    "2604.13870",
+    "2612.06649",
+    "2407.10780",
+    "2611.32762",
+    "2611.01155",
+    "2211.15770",
+    "2602.06385",
+    "2611.17459",
+    "2611.37201",
+    "2612.07429"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.58,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Gradient Descent's Last Iterate is Often (slightly) Suboptimal",
+   "expect": [
+    "2604.13870"
+   ],
+   "ids": [
+    "2604.13870"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.65,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "upper bound holds already for SGD, and improves",
+   "expect": [
+    "2604.13870"
+   ],
+   "ids": [
+    "2605.06615",
+    "2605.19291",
+    "2604.13870",
+    "2611.12769",
+    "2612.11358",
+    "2611.01155",
+    "2611.32762",
+    "2609.29458",
+    "2612.04773",
+    "2610.42040"
+   ],
+   "rank": 3,
+   "rr": 0.3333333333333333,
+   "recall": 1.0,
+   "ms": 5.61,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "upper bound holds already for SGD, and improves",
+   "expect": [
+    "2604.13870"
+   ],
+   "ids": [
+    "2604.13870"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.7,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Guy Kornowski gradient",
+   "expect": [
+    "2604.13870"
+   ],
+   "ids": [
+    "2604.13870"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.58,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Tight Asymptotic Bounds on the Maximum Number of Linear Regions of Piecewise-Linear Kolmogorov--Arnold networks",
+   "expect": [
+    "2611.07973"
+   ],
+   "ids": [
+    "2611.07973",
+    "2610.29909",
+    "2612.04281",
+    "2611.00503",
+    "2611.25867",
+    "2605.11652",
+    "2611.24213",
+    "2510.22186",
+    "2609.30215",
+    "2611.09887"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.73,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Tight Asymptotic Bounds on the Maximum Number of Linear Regions of Piecewise-Linear Kolmogorov--Arnold networks",
+   "expect": [
+    "2611.07973"
+   ],
+   "ids": [
+    "2611.07973"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.8,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "$n_T=1$, and at most $k\\geq2$ affine segments per",
+   "expect": [
+    "2611.07973"
+   ],
+   "ids": [
+    "2612.13644",
+    "2611.11151",
+    "2611.35625",
+    "2602.07834",
+    "2611.07973",
+    "2610.00329",
+    "2611.14887",
+    "2610.37272",
+    "2611.12998",
+    "2604.07055"
+   ],
+   "rank": 5,
+   "rr": 0.2,
+   "recall": 1.0,
+   "ms": 5.52,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "$n_T=1$, and at most $k\\geq2$ affine segments per",
+   "expect": [
+    "2611.07973"
+   ],
+   "ids": [
+    "2611.07973"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.63,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Ye Su tight",
+   "expect": [
+    "2611.07973"
+   ],
+   "ids": [
+    "2611.07973"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.54,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Pricing Today, Shaping Tomorrow: Contextual Dynamic Pricing in Purchase-Driven Evolving Systems",
+   "expect": [
+    "2611.00719"
+   ],
+   "ids": [
+    "2611.00719",
+    "2610.22516",
+    "2603.24974",
+    "2611.10345",
+    "2611.29440",
+    "2612.01571",
+    "2509.23280",
+    "2611.12665",
+    "2505.16319",
+    "2610.41358"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.63,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Pricing Today, Shaping Tomorrow: Contextual Dynamic Pricing in Purchase-Driven Evolving Systems",
+   "expect": [
+    "2611.00719"
+   ],
+   "ids": [
+    "2611.00719"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.72,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "with an observed shared state and unknown purchase-driven",
+   "expect": [
+    "2611.00719"
+   ],
+   "ids": [
+    "2611.00719",
+    "2611.29440",
+    "2610.22516",
+    "2611.08701",
+    "2604.21789",
+    "2611.18367",
+    "2603.24974",
+    "2611.10345",
+    "2611.00484",
+    "2608.06618"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.51,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "with an observed shared state and unknown purchase-driven",
+   "expect": [
+    "2611.00719"
+   ],
+   "ids": [
+    "2611.00719"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.71,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Jinjiang Zou pricing",
+   "expect": [
+    "2611.00719"
+   ],
+   "ids": [
+    "2610.22516",
+    "2611.00719"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 1.52,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "SAP-ViT: A Self-Attributing Patch Vision Transformer for Medical Image Classification",
+   "expect": [
+    "2610.35593"
+   ],
+   "ids": [
+    "2610.35593",
+    "2611.07061",
+    "2610.34352",
+    "2512.16700",
+    "2610.37026",
+    "2509.20585",
+    "2611.14519",
+    "2611.20331",
+    "2611.34863",
+    "2612.10858"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.58,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "SAP-ViT: A Self-Attributing Patch Vision Transformer for Medical Image Classification",
+   "expect": [
+    "2610.35593"
+   ],
+   "ids": [
+    "2610.35593"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.87,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "class predictions decomposable into patch-level contributions as part",
+   "expect": [
+    "2610.35593"
+   ],
+   "ids": [
+    "2501.10533",
+    "2612.09113",
+    "2505.21039",
+    "2509.23484",
+    "2607.08170",
+    "2610.32788",
+    "2606.09899",
+    "2610.37001",
+    "2612.06183",
+    "2611.07753"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.51,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "class predictions decomposable into patch-level contributions as part",
+   "expect": [
+    "2610.35593"
+   ],
+   "ids": [
+    "2610.35593"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.68,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Wei Zhang sap-vit",
+   "expect": [
+    "2610.35593"
+   ],
+   "ids": [
+    "2611.39931",
+    "2601.22397",
+    "2610.35218",
+    "2610.35593"
+   ],
+   "rank": 4,
+   "rr": 0.25,
+   "recall": 1.0,
+   "ms": 1.37,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Discarded or Unreachable? Diagnosing and Repairing Spatial Relation Failure in Vision--Language Similarity",
+   "expect": [
+    "2611.05565"
+   ],
+   "ids": [
+    "2611.05565",
+    "2603.18373",
+    "2611.35792",
+    "2607.04683",
+    "2612.10897",
+    "2611.33304",
+    "2611.19747",
+    "2610.30938",
+    "2611.34152",
+    "2611.23179"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.33,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Discarded or Unreachable? Diagnosing and Repairing Spatial Relation Failure in Vision--Language Similarity",
+   "expect": [
+    "2611.05565"
+   ],
+   "ids": [
+    "2611.05565"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.51,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "component of the pooled vector at 0.77-0.99, yet",
+   "expect": [
+    "2611.05565"
+   ],
+   "ids": [
+    "2603.19657",
+    "2602.06385",
+    "2612.00246",
+    "2611.04700",
+    "2406.13944",
+    "2612.00181",
+    "2512.22638",
+    "2606.02780",
+    "2612.12847",
+    "2608.06618"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.47,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "component of the pooled vector at 0.77-0.99, yet",
+   "expect": [
+    "2611.05565"
+   ],
+   "ids": [
+    "2611.05565"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.53,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Mahdi Mostajabdaveh discarded",
+   "expect": [
+    "2611.05565"
+   ],
+   "ids": [
+    "2611.05565"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.46,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "SCOPE: Compiling Natural-Language Policies into Neurosymbolic Predicate Programs",
+   "expect": [
+    "2610.31062"
+   ],
+   "ids": [
+    "2610.31062",
+    "2611.12041",
+    "2612.05184",
+    "2609.39118",
+    "2607.11012",
+    "2501.14851",
+    "2611.05039",
+    "2507.15778",
+    "2612.08167",
+    "2610.04950"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.37,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "SCOPE: Compiling Natural-Language Policies into Neurosymbolic Predicate Programs",
+   "expect": [
+    "2610.31062"
+   ],
+   "ids": [
+    "2610.31062"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.62,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "offer a natural alternative, decomposing the policy into",
+   "expect": [
+    "2610.31062"
+   ],
+   "ids": [
+    "2611.25258",
+    "2611.24083",
+    "2611.35969",
+    "2610.33357",
+    "2611.18367",
+    "2611.33794",
+    "2610.30469",
+    "2610.31062",
+    "2611.12587",
+    "2610.19731"
+   ],
+   "rank": 8,
+   "rr": 0.125,
+   "recall": 1.0,
+   "ms": 5.47,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "offer a natural alternative, decomposing the policy into",
+   "expect": [
+    "2610.31062"
+   ],
+   "ids": [
+    "2610.31062"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.65,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Arnon Mazza scope",
+   "expect": [
+    "2610.31062"
+   ],
+   "ids": [
+    "2610.31062"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.41,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Risk-Aware Alignment Must Incorporate Reward Uncertainty",
+   "expect": [
+    "2410.23726"
+   ],
+   "ids": [
+    "2410.23726",
+    "2611.39347",
+    "2301.12412",
+    "2612.06557",
+    "2605.04266",
+    "2611.11091",
+    "2610.22425",
+    "2611.16816",
+    "2610.31829",
+    "2510.02945"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.39,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Risk-Aware Alignment Must Incorporate Reward Uncertainty",
+   "expect": [
+    "2410.23726"
+   ],
+   "ids": [
+    "2410.23726"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.77,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "noisy reward function, we show that the regularizer",
+   "expect": [
+    "2410.23726"
+   ],
+   "ids": [
+    "2410.23726",
+    "2611.11998",
+    "2611.13480",
+    "2611.05942",
+    "2602.00986",
+    "2601.20071",
+    "2612.00694",
+    "2409.17625",
+    "2611.03260",
+    "2611.33825"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.42,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "noisy reward function, we show that the regularizer",
+   "expect": [
+    "2410.23726"
+   ],
+   "ids": [
+    "2410.23726"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.55,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Debangshu Banerjee risk-aware",
+   "expect": [
+    "2410.23726"
+   ],
+   "ids": [
+    "2410.23726"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.38,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "SysPilot: Cross-Library Performance Autotuning via Library Performance Contracts",
+   "expect": [
+    "2611.06078"
+   ],
+   "ids": [
+    "2611.06078",
+    "2611.31733",
+    "2611.05445",
+    "2611.31813",
+    "2612.03557",
+    "2611.10394",
+    "2606.17508",
+    "2611.01966",
+    "2611.36831",
+    "2611.31938"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.33,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "SysPilot: Cross-Library Performance Autotuning via Library Performance Contracts",
+   "expect": [
+    "2611.06078"
+   ],
+   "ids": [
+    "2611.06078"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.5,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "not directly investigate what resources are shared between",
+   "expect": [
+    "2611.06078"
+   ],
+   "ids": [
+    "2610.34945",
+    "2611.03020",
+    "2611.02571",
+    "2611.38579",
+    "2611.00484",
+    "2611.09658",
+    "2606.27510",
+    "2611.13339",
+    "2611.00635",
+    "2612.07784"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.5,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "not directly investigate what resources are shared between",
+   "expect": [
+    "2611.06078"
+   ],
+   "ids": [
+    "2611.06078",
+    "2612.14333"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.6,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Yineng Yan syspilot",
+   "expect": [
+    "2611.06078"
+   ],
+   "ids": [
+    "2611.06078"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.43,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "trajectory-judge: What Outcome-Only LLM Judges Miss on Agent Trajectories",
+   "expect": [
+    "2609.00038"
+   ],
+   "ids": [
+    "2609.00038",
+    "2611.16816",
+    "2612.05702",
+    "2610.34151",
+    "2611.30742",
+    "2611.14581",
+    "2612.03224",
+    "2610.41076",
+    "2611.31539",
+    "2610.38610"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.29,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "trajectory-judge: What Outcome-Only LLM Judges Miss on Agent Trajectories",
+   "expect": [
+    "2609.00038"
+   ],
+   "ids": [
+    "2609.00038"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.54,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "with a scripted oracle and a one-step fault",
+   "expect": [
+    "2609.00038"
+   ],
+   "ids": [
+    "2611.40782",
+    "2612.05996",
+    "2611.40322",
+    "2609.00038",
+    "2611.40820",
+    "2608.29967",
+    "2611.09802",
+    "2608.28553",
+    "2611.25567",
+    "2611.04507"
+   ],
+   "rank": 4,
+   "rr": 0.25,
+   "recall": 1.0,
+   "ms": 5.32,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "with a scripted oracle and a one-step fault",
+   "expect": [
+    "2609.00038"
+   ],
+   "ids": [
+    "2609.00038"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.46,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Hadi Mohammadi trajectory-judge",
+   "expect": [
+    "2609.00038"
+   ],
+   "ids": [
+    "2609.00038"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.41,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Text-to-SQL Models Make Choices Without Saying So",
+   "expect": [
+    "2611.04318"
+   ],
+   "ids": [
+    "2611.04318",
+    "2611.00960",
+    "2610.38076",
+    "2610.17256",
+    "2611.09803",
+    "2612.11688",
+    "2611.35121",
+    "2602.08874",
+    "2611.01043",
+    "2610.35826"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.29,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Text-to-SQL Models Make Choices Without Saying So",
+   "expect": [
+    "2611.04318"
+   ],
+   "ids": [
+    "2611.04318"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.45,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "SpecBridge, which tests such a choice by varying",
+   "expect": [
+    "2611.04318"
+   ],
+   "ids": [
+    "2611.04318",
+    "2612.06498",
+    "2611.08640",
+    "2610.27367",
+    "2612.09615",
+    "2611.00496",
+    "2610.35826",
+    "2611.28259",
+    "2611.18367",
+    "2611.03384"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.25,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "SpecBridge, which tests such a choice by varying",
+   "expect": [
+    "2611.04318"
+   ],
+   "ids": [
+    "2611.04318"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.58,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Yichen Xu text-to-sql",
+   "expect": [
+    "2611.04318"
+   ],
+   "ids": [
+    "2611.04318"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.38,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Post-Inference Model Chaining: A Problem Statement and a Model-based Bootstrap for Training End-to-End Digital Twins",
+   "expect": [
+    "2611.05225"
+   ],
+   "ids": [
+    "2611.05225",
+    "2505.03469",
+    "2612.11435",
+    "2611.11965",
+    "2601.21343",
+    "2612.00090",
+    "2610.32492",
+    "2610.03002",
+    "2610.28537",
+    "2611.00554"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.42,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Post-Inference Model Chaining: A Problem Statement and a Model-based Bootstrap for Training End-to-End Digital Twins",
+   "expect": [
+    "2611.05225"
+   ],
+   "ids": [
+    "2611.05225"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.82,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "deterministic. Analytical two-stage examples show persistent asymptotic interval",
+   "expect": [
+    "2611.05225"
+   ],
+   "ids": [
+    "2611.29737",
+    "2604.07055",
+    "2612.15215",
+    "2510.25569",
+    "2610.31551",
+    "2510.02945",
+    "2611.01914",
+    "2611.10969",
+    "2510.04189",
+    "2611.14926"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.42,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "deterministic. Analytical two-stage examples show persistent asymptotic interval",
+   "expect": [
+    "2611.05225"
+   ],
+   "ids": [
+    "2611.05225"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.76,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Lukas Madenach post-inference",
+   "expect": [
+    "2611.05225"
+   ],
+   "ids": [
+    "2611.05225"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.82,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Compression Through a Context Lens: Evaluating Adaptation, Quantization, and Distillation in Arabic Legal LLMs",
+   "expect": [
+    "2611.07988"
+   ],
+   "ids": [
+    "2611.07988",
+    "2611.30494",
+    "2608.17168",
+    "2612.14920",
+    "2612.03679",
+    "2609.38260",
+    "2611.15735",
+    "2611.18981",
+    "2610.34585",
+    "2610.33205"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.97,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Compression Through a Context Lens: Evaluating Adaptation, Quantization, and Distillation in Arabic Legal LLMs",
+   "expect": [
+    "2611.07988"
+   ],
+   "ids": [
+    "2611.07988"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.11,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "assesses performance without external context. Removing the context",
+   "expect": [
+    "2611.07988"
+   ],
+   "ids": [
+    "2612.07339",
+    "2611.10238",
+    "2502.11150",
+    "2612.11688",
+    "2611.10307",
+    "2611.07988",
+    "2611.24379",
+    "2611.31931",
+    "2610.35558",
+    "2612.00825"
+   ],
+   "rank": 6,
+   "rr": 0.16666666666666666,
+   "recall": 1.0,
+   "ms": 5.68,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "assesses performance without external context. Removing the context",
+   "expect": [
+    "2611.07988"
+   ],
+   "ids": [
+    "2611.07988"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.16,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Md. Rafiul Biswas compression",
+   "expect": [
+    "2611.07988"
+   ],
+   "ids": [
+    "2611.07988",
+    "2611.07949"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.6,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Dynamic Quadtree Tokenization and Transformer for Adaptive Mesh PDE Forecasting",
+   "expect": [
+    "2610.04044"
+   ],
+   "ids": [
+    "2610.04044",
+    "2611.23498",
+    "2612.07701",
+    "2602.18801",
+    "2609.32367",
+    "2610.36703",
+    "2612.05316",
+    "2610.34704",
+    "2612.13503",
+    "2610.37972"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.62,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Dynamic Quadtree Tokenization and Transformer for Adaptive Mesh PDE Forecasting",
+   "expect": [
+    "2610.04044"
+   ],
+   "ids": [
+    "2610.04044"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.71,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "tokenizes inputs as balanced quadtrees using a wavelet-inspired",
+   "expect": [
+    "2610.04044"
+   ],
+   "ids": [
+    "2612.07659",
+    "2611.36924",
+    "2611.08753",
+    "2612.10261",
+    "2610.32788",
+    "2612.13312",
+    "2612.14305",
+    "2610.04044",
+    "2611.27208",
+    "2611.38540"
+   ],
+   "rank": 8,
+   "rr": 0.125,
+   "recall": 1.0,
+   "ms": 5.65,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "tokenizes inputs as balanced quadtrees using a wavelet-inspired",
+   "expect": [
+    "2610.04044"
+   ],
+   "ids": [
+    "2610.04044"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.73,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Yilin Zhuang dynamic",
+   "expect": [
+    "2610.04044"
+   ],
+   "ids": [
+    "2610.04044"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.39,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Stand-In Effects and Pooling Amplification: Design-Based Tests of Whether Biological World Models Use Actions",
+   "expect": [
+    "2611.01666"
+   ],
+   "ids": [
+    "2611.01666",
+    "2606.23662",
+    "2610.31716",
+    "2611.24708",
+    "2606.14571",
+    "2612.09871",
+    "2612.15303",
+    "2612.11654",
+    "2611.07529",
+    "2606.01189"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.46,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Stand-In Effects and Pooling Amplification: Design-Based Tests of Whether Biological World Models Use Actions",
+   "expect": [
+    "2611.01666"
+   ],
+   "ids": [
+    "2611.01666",
+    "2608.14490",
+    "2611.14654",
+    "2611.21705",
+    "2611.40336",
+    "2610.04933",
+    "2611.26853",
+    "2610.35636",
+    "2611.33993",
+    "2611.28350"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 76.46,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "learns the stand-in better. When the design law",
+   "expect": [
+    "2611.01666"
+   ],
+   "ids": [
+    "2611.33794",
+    "2602.16033",
+    "2612.00814",
+    "2611.35183",
+    "2605.25240",
+    "2612.02860",
+    "2611.25653",
+    "2610.30592",
+    "2612.14355",
+    "2610.31918"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 6.1,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "learns the stand-in better. When the design law",
+   "expect": [
+    "2611.01666"
+   ],
+   "ids": [
+    "2611.01666",
+    "2612.08453",
+    "2609.23385",
+    "2611.16514",
+    "2610.42141",
+    "2612.00425",
+    "2605.10451",
+    "2409.08231",
+    "2611.36706",
+    "2611.19115"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 29.74,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Bowen Xu stand-in",
+   "expect": [
+    "2611.01666"
+   ],
+   "ids": [
+    "2611.01666"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.49,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Intent-Preserving Adversarial User Simulation for Multi-Turn Agent Evaluation",
+   "expect": [
+    "2610.35426"
+   ],
+   "ids": [
+    "2610.35426",
+    "2611.21095",
+    "2612.01195",
+    "2510.10937",
+    "2612.02238",
+    "2611.38531",
+    "2608.24069",
+    "2607.05775",
+    "2606.10389",
+    "2610.33861"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.79,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Intent-Preserving Adversarial User Simulation for Multi-Turn Agent Evaluation",
+   "expect": [
+    "2610.35426"
+   ],
+   "ids": [
+    "2610.35426"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.16,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "instance. Candidate planner prompts are evolved with a",
+   "expect": [
+    "2610.35426"
+   ],
+   "ids": [
+    "2610.34938",
+    "2404.08164",
+    "2611.41101",
+    "2612.00814",
+    "2612.10994",
+    "2610.27367",
+    "2610.41479",
+    "2611.14019",
+    "2611.36802",
+    "2612.07398"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.85,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "instance. Candidate planner prompts are evolved with a",
+   "expect": [
+    "2610.35426"
+   ],
+   "ids": [
+    "2610.35426"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.06,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Atri Vivek Sharma intent-preserving",
+   "expect": [
+    "2610.35426"
+   ],
+   "ids": [
+    "2610.35426"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.72,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "GatedV: Self-Gated Values for Transformer Language Models",
+   "expect": [
+    "2611.02145"
+   ],
+   "ids": [
+    "2611.02145",
+    "2611.20663",
+    "2605.03953",
+    "2610.35715",
+    "2610.39068",
+    "2611.04663",
+    "2605.28567",
+    "2610.39614",
+    "2610.37115",
+    "2611.10610"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.62,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "GatedV: Self-Gated Values for Transformer Language Models",
+   "expect": [
+    "2611.02145"
+   ],
+   "ids": [
+    "2611.02145"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.51,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "We evaluate GatedV against a standard decoder-only Transformer",
+   "expect": [
+    "2611.02145"
+   ],
+   "ids": [
+    "2611.02145",
+    "2605.03953",
+    "2610.32233",
+    "2611.10432",
+    "2611.04042",
+    "2611.20663",
+    "2611.19649",
+    "2610.21594",
+    "2611.22019",
+    "2611.14399"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.28,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "We evaluate GatedV against a standard decoder-only Transformer",
+   "expect": [
+    "2611.02145"
+   ],
+   "ids": [
+    "2611.02145"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.84,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Li-Ming Yu gatedv",
+   "expect": [
+    "2611.02145"
+   ],
+   "ids": [
+    "2611.02145"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.73,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "The Tower of Babel in artificial intelligence: who should speak, and when it pays to listen",
+   "expect": [
+    "2611.03020"
+   ],
+   "ids": [
+    "2611.03020",
+    "2612.12517",
+    "2611.34090",
+    "2611.04100",
+    "2607.27179",
+    "2611.16051",
+    "2610.25458",
+    "2608.01033",
+    "2611.13926",
+    "2611.17495"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.93,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "The Tower of Babel in artificial intelligence: who should speak, and when it pays to listen",
+   "expect": [
+    "2611.03020"
+   ],
+   "ids": [
+    "2611.03020"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.73,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "18.07 to 22.68 percentage points on average with",
+   "expect": [
+    "2611.03020"
+   ],
+   "ids": [
+    "2611.34991",
+    "2612.06889",
+    "2612.06496",
+    "2612.08439",
+    "2609.22183",
+    "2612.14466",
+    "2611.22027",
+    "2611.40059",
+    "2609.07729",
+    "2610.39009"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.55,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "18.07 to 22.68 percentage points on average with",
+   "expect": [
+    "2611.03020"
+   ],
+   "ids": [
+    "2611.03020"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.38,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Mohammad Salahshour tower",
+   "expect": [
+    "2611.03020"
+   ],
+   "ids": [
+    "2611.03020"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.32,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "MarkTune: Improving the Quality-Detectability Trade-off in Model-Embedded LLM Watermarking",
+   "expect": [
+    "2512.04044"
+   ],
+   "ids": [
+    "2512.04044",
+    "2611.21702",
+    "2611.18363",
+    "2610.37266",
+    "2610.09552",
+    "2611.15771",
+    "2610.34942",
+    "2605.16239",
+    "2611.41162",
+    "2610.36933"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.45,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "MarkTune: Improving the Quality-Detectability Trade-off in Model-Embedded LLM Watermarking",
+   "expect": [
+    "2512.04044"
+   ],
+   "ids": [
+    "2512.04044"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.9,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "prevalent open-weight model settings. In contrast, model-embedded watermarks",
+   "expect": [
+    "2512.04044"
+   ],
+   "ids": [
+    "2611.21702",
+    "2512.04044",
+    "2611.15771",
+    "2610.36933",
+    "2611.18363",
+    "2610.37266",
+    "2611.38283",
+    "2610.09552",
+    "2609.05881",
+    "2602.07814"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 5.49,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "prevalent open-weight model settings. In contrast, model-embedded watermarks",
+   "expect": [
+    "2512.04044"
+   ],
+   "ids": [
+    "2512.04044"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.61,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Yizhou Zhao marktune",
+   "expect": [
+    "2512.04044"
+   ],
+   "ids": [
+    "2611.35262",
+    "2512.04044"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 1.33,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "TamilEOT: A Dataset and Model for Semantic End-of-Turn Detection in Tamil Telephone Speech",
+   "expect": [
+    "2609.05631"
+   ],
+   "ids": [
+    "2609.05631",
+    "2610.39742",
+    "2611.25489",
+    "2608.22071",
+    "2611.30253",
+    "2612.01575",
+    "2609.20223",
+    "2611.18330",
+    "2611.26000",
+    "2611.09506"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.42,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "TamilEOT: A Dataset and Model for Semantic End-of-Turn Detection in Tamil Telephone Speech",
+   "expect": [
+    "2609.05631"
+   ],
+   "ids": [
+    "2609.05631"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.59,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "18,485 labelled turn boundaries from 116 real Tamil",
+   "expect": [
+    "2609.05631"
+   ],
+   "ids": [
+    "2609.05631",
+    "2611.11952",
+    "2504.02293",
+    "2612.01930",
+    "2611.40773",
+    "2611.13059",
+    "2609.05881",
+    "2608.22071",
+    "2612.12664",
+    "2605.27980"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.5,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "18,485 labelled turn boundaries from 116 real Tamil",
+   "expect": [
+    "2609.05631"
+   ],
+   "ids": [
+    "2609.05631"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.6,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Santhoshkumar V tamileot",
+   "expect": [
+    "2609.05631"
+   ],
+   "ids": [
+    "2609.05631"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.4,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Beyond Monotonicity: Stochastic Online Optimization under Semi-Bandit Feedback",
+   "expect": [
+    "2611.02739"
+   ],
+   "ids": [
+    "2611.02739",
+    "2612.06557",
+    "2607.17607",
+    "2610.40861",
+    "2611.36511",
+    "2611.11877",
+    "2612.09742",
+    "2612.08436",
+    "2610.00254",
+    "2611.08302"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.42,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Beyond Monotonicity: Stochastic Online Optimization under Semi-Bandit Feedback",
+   "expect": [
+    "2611.02739"
+   ],
+   "ids": [
+    "2611.02739"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.49,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "Our algorithm runs the dynamic program for the",
+   "expect": [
+    "2611.02739"
+   ],
+   "ids": [
+    "2612.04951",
+    "2612.00191",
+    "2610.36618",
+    "2610.02571",
+    "2611.09791",
+    "2611.16013",
+    "2612.05687",
+    "2612.03336",
+    "2610.27367",
+    "2611.33966"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.38,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "Our algorithm runs the dynamic program for the",
+   "expect": [
+    "2611.02739"
+   ],
+   "ids": [
+    "2611.02739"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.53,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Tsubasa Harada beyond",
+   "expect": [
+    "2611.02739"
+   ],
+   "ids": [
+    "2611.02739"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.51,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "CLARiTy: A Vision Transformer for Multi-Label Classification and Weakly-Supervised Localization of Chest X-ray Pathologies",
+   "expect": [
+    "2512.16700"
+   ],
+   "ids": [
+    "2512.16700",
+    "2404.14322",
+    "2612.05239",
+    "2611.10960",
+    "2605.20158",
+    "2610.35593",
+    "2611.05011",
+    "2612.05724",
+    "2611.07950",
+    "2610.37026"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.46,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "CLARiTy: A Vision Transformer for Multi-Label Classification and Weakly-Supervised Localization of Chest X-ray Pathologies",
+   "expect": [
+    "2512.16700"
+   ],
+   "ids": [
+    "2512.16700"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.61,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "for joint multi-label classification and weakly-supervised localization of",
+   "expect": [
+    "2512.16700"
+   ],
+   "ids": [
+    "2612.05239",
+    "2605.09857",
+    "2611.32200",
+    "2610.41464",
+    "2612.10475",
+    "2610.37292",
+    "2611.09342",
+    "2610.33846",
+    "2611.41129",
+    "2612.12803"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.32,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "for joint multi-label classification and weakly-supervised localization of",
+   "expect": [
+    "2512.16700"
+   ],
+   "ids": [
+    "2512.16700",
+    "2612.03312",
+    "2612.05239",
+    "2611.37515",
+    "2606.31976",
+    "2612.12803",
+    "2611.16264",
+    "2611.25194",
+    "2610.38551",
+    "2610.37292"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 34.89,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "John M. Statheros clarity",
+   "expect": [
+    "2512.16700"
+   ],
+   "ids": [
+    "2512.16700"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.54,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Provably Efficient Q-learning for Robust Reinforcement Learning",
+   "expect": [
+    "2610.35656"
+   ],
+   "ids": [
+    "2610.35656",
+    "2611.35520",
+    "2610.30954",
+    "2611.30255",
+    "2605.01242",
+    "2611.13480",
+    "2611.29904",
+    "2611.11091",
+    "2611.34678",
+    "2609.31016"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.5,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Provably Efficient Q-learning for Robust Reinforcement Learning",
+   "expect": [
+    "2610.35656"
+   ],
+   "ids": [
+    "2610.35656"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.55,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "is still lacking} for robust RL, particularly for",
+   "expect": [
+    "2610.35656"
+   ],
+   "ids": [
+    "2611.26818",
+    "2612.11363",
+    "2610.35656",
+    "2601.11420",
+    "2612.05120",
+    "2609.40115",
+    "2611.10307",
+    "2611.11833",
+    "2612.04093",
+    "2611.17796"
+   ],
+   "rank": 3,
+   "rr": 0.3333333333333333,
+   "recall": 1.0,
+   "ms": 6.27,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "is still lacking} for robust RL, particularly for",
+   "expect": [
+    "2610.35656"
+   ],
+   "ids": [
+    "2610.35656"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.57,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Yuchen Jiao provably",
+   "expect": [
+    "2610.35656"
+   ],
+   "ids": [
+    "2610.35656"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.31,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Camera Radar LiDAR Fusion via Point-Cloud Projection for Multi-Task Learning",
+   "expect": [
+    "2611.03942"
+   ],
+   "ids": [
+    "2611.03942",
+    "2611.35165",
+    "2610.38551",
+    "2611.04912",
+    "2612.06674",
+    "2610.34850",
+    "2612.05239",
+    "2610.31850",
+    "2611.32113",
+    "2611.24164"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.53,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Camera Radar LiDAR Fusion via Point-Cloud Projection for Multi-Task Learning",
+   "expect": [
+    "2611.03942"
+   ],
+   "ids": [
+    "2611.03942"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.52,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "delivers highly precise distance measurements and dense point",
+   "expect": [
+    "2611.03942"
+   ],
+   "ids": [
+    "2611.32718",
+    "2609.33457",
+    "2612.06674",
+    "2611.04479",
+    "2610.39009",
+    "2611.17126",
+    "2605.27769",
+    "2611.19529",
+    "2611.31208",
+    "2611.03200"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.36,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "delivers highly precise distance measurements and dense point",
+   "expect": [
+    "2611.03942"
+   ],
+   "ids": [
+    "2611.03942"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.68,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Kavin Chandrasekaran camera",
+   "expect": [
+    "2611.03942"
+   ],
+   "ids": [
+    "2611.03942"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.46,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech",
+   "expect": [
+    "2611.03718"
+   ],
+   "ids": [
+    "2611.03718",
+    "2611.26000",
+    "2504.02293",
+    "2611.17836",
+    "2611.10852",
+    "2610.36990",
+    "2606.04382",
+    "2611.11573",
+    "2612.05184",
+    "2612.09668"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.47,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech",
+   "expect": [
+    "2611.03718"
+   ],
+   "ids": [
+    "2611.03718"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.52,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "rated by 180 speakers. There are 6,962 ratings",
+   "expect": [
+    "2611.03718"
+   ],
+   "ids": [
+    "2612.12166",
+    "2610.37912",
+    "2612.00324",
+    "2611.03718",
+    "2611.13957",
+    "2611.41241",
+    "2611.15463",
+    "2611.18330",
+    "2611.15172",
+    "2610.36643"
+   ],
+   "rank": 4,
+   "rr": 0.25,
+   "recall": 1.0,
+   "ms": 5.56,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "rated by 180 speakers. There are 6,962 ratings",
+   "expect": [
+    "2611.03718"
+   ],
+   "ids": [
+    "2611.03718"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.41,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Ashish Thapa neptts-bench",
+   "expect": [
+    "2611.03718"
+   ],
+   "ids": [
+    "2611.03718"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.33,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Does Reasoning Make Language Models Agree?",
+   "expect": [
+    "2610.41691"
+   ],
+   "ids": [
+    "2610.41691",
+    "2605.05851",
+    "2612.14399",
+    "2611.40194",
+    "2601.23163",
+    "2606.01462",
+    "2610.30696",
+    "2607.26119",
+    "2607.18100",
+    "2609.34158"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.6,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Does Reasoning Make Language Models Agree?",
+   "expect": [
+    "2610.41691"
+   ],
+   "ids": [
+    "2610.41691",
+    "2610.34654"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.45,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "On the other hand, stochastic reasoning traces may",
+   "expect": [
+    "2610.41691"
+   ],
+   "ids": [
+    "2610.41691",
+    "2611.20803",
+    "2601.23163",
+    "2611.23403",
+    "2612.08417",
+    "2612.05074",
+    "2512.18792",
+    "2610.25760",
+    "2611.00166",
+    "2611.21799"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.46,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "On the other hand, stochastic reasoning traces may",
+   "expect": [
+    "2610.41691"
+   ],
+   "ids": [
+    "2610.41691"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.45,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Mila Gorecki reasoning",
+   "expect": [
+    "2610.41691"
+   ],
+   "ids": [
+    "2610.41691"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.35,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Knowing When the Evidence Is Enough: Requirement-Directed Search with Horn-Closure Certificates",
+   "expect": [
+    "2610.34684"
+   ],
+   "ids": [
+    "2610.34684",
+    "2611.20488",
+    "2611.10238",
+    "2611.11965",
+    "2603.19008",
+    "2611.27350",
+    "2611.09200",
+    "2611.01042",
+    "2612.03679",
+    "2611.32006"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.31,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Knowing When the Evidence Is Enough: Requirement-Directed Search with Horn-Closure Certificates",
+   "expect": [
+    "2610.34684"
+   ],
+   "ids": [
+    "2610.34684"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.67,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "raises two challenges: deriving requirements from the question",
+   "expect": [
+    "2610.34684"
+   ],
+   "ids": [
+    "2611.10642",
+    "2605.31561",
+    "2610.34503",
+    "2410.03124",
+    "2610.31148",
+    "2608.30468",
+    "2610.34684",
+    "2611.13062",
+    "2505.24622",
+    "2605.01097"
+   ],
+   "rank": 7,
+   "rr": 0.14285714285714285,
+   "recall": 1.0,
+   "ms": 5.48,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "raises two challenges: deriving requirements from the question",
+   "expect": [
+    "2610.34684"
+   ],
+   "ids": [
+    "2610.34684"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.44,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Xinyu Zhang knowing",
+   "expect": [
+    "2610.34684"
+   ],
+   "ids": [
+    "2605.30345",
+    "2607.17281",
+    "2610.34684"
+   ],
+   "rank": 3,
+   "rr": 0.3333333333333333,
+   "recall": 1.0,
+   "ms": 1.33,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Online Surrogate Repair: Decoupling High-Fidelity Feedback from Search Length in Closed-Loop Discovery",
+   "expect": [
+    "2609.07655"
+   ],
+   "ids": [
+    "2609.07655",
+    "2612.15230",
+    "2504.12971",
+    "2611.32917",
+    "2610.41173",
+    "2610.16927",
+    "2612.00733",
+    "2611.32037",
+    "2612.11854",
+    "2605.26352"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.39,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Online Surrogate Repair: Decoupling High-Fidelity Feedback from Search Length in Closed-Loop Discovery",
+   "expect": [
+    "2609.07655"
+   ],
+   "ids": [
+    "2609.07655"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.5,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "be amplified by optimization. We propose \\emph{online surrogate",
+   "expect": [
+    "2609.07655"
+   ],
+   "ids": [
+    "2609.07655",
+    "2607.17607",
+    "2611.25707",
+    "2610.11551",
+    "2504.12971",
+    "2607.02834",
+    "2611.10050",
+    "2610.41455",
+    "2604.14895",
+    "2611.02739"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.23,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "be amplified by optimization. We propose \\emph{online surrogate",
+   "expect": [
+    "2609.07655"
+   ],
+   "ids": [
+    "2609.07655"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.52,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Xiaotang Feng online",
+   "expect": [
+    "2609.07655"
+   ],
+   "ids": [
+    "2609.07655"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.4,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Predictive Maintenance at the Edge: An Embedded Anomaly Detection Pipeline Trained with Quantum Optimization",
+   "expect": [
+    "2610.40848"
+   ],
+   "ids": [
+    "2610.40848",
+    "2608.15617",
+    "2611.13815",
+    "2610.35190",
+    "2611.29903",
+    "2611.16903",
+    "2604.15214",
+    "2611.37934",
+    "2610.04543",
+    "2611.33806"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.49,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Predictive Maintenance at the Edge: An Embedded Anomaly Detection Pipeline Trained with Quantum Optimization",
+   "expect": [
+    "2610.40848"
+   ],
+   "ids": [
+    "2610.40848"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.47,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "selected by minimum redundancy and maximum relevance (mRMR)",
+   "expect": [
+    "2610.40848"
+   ],
+   "ids": [
+    "2611.38368",
+    "2602.21553",
+    "2611.10238",
+    "2611.39517",
+    "2612.11042",
+    "2611.21478",
+    "2611.02550",
+    "2611.07323",
+    "2611.27751",
+    "2603.19008"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.36,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "selected by minimum redundancy and maximum relevance (mRMR)",
+   "expect": [
+    "2610.40848"
+   ],
+   "ids": [
+    "2610.40848"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.38,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Filipe Chagas Ferraz predictive",
+   "expect": [
+    "2610.40848"
+   ],
+   "ids": [
+    "2610.40848"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.32,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Exact Spectral Uncertainty Decomposition for Linear-Gaussian Bayesian M/EEG Inverse Problems",
+   "expect": [
+    "2610.30207"
+   ],
+   "ids": [
+    "2610.30207",
+    "2611.00183",
+    "2611.33400",
+    "2611.31171",
+    "2611.36411",
+    "2605.10668",
+    "2512.04954",
+    "2511.08861",
+    "2611.39887",
+    "2611.24272"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.65,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Exact Spectral Uncertainty Decomposition for Linear-Gaussian Bayesian M/EEG Inverse Problems",
+   "expect": [
+    "2610.30207"
+   ],
+   "ids": [
+    "2610.30207"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.64,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "study this distinction for linear-Gaussian M/EEG models with",
+   "expect": [
+    "2610.30207"
+   ],
+   "ids": [
+    "2610.30207",
+    "2611.05652",
+    "2511.08861",
+    "2404.06966",
+    "2610.10850",
+    "2611.31171",
+    "2611.37346",
+    "2611.13758",
+    "2603.04478",
+    "2610.35540"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.43,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "study this distinction for linear-Gaussian M/EEG models with",
+   "expect": [
+    "2610.30207"
+   ],
+   "ids": [
+    "2610.30207"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.53,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Ismail Huseynov exact",
+   "expect": [
+    "2610.30207"
+   ],
+   "ids": [
+    "2610.30207"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.45,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Low-Margin Branch Points in Deterministic LLM Deliberatio",
+   "expect": [
+    "2611.00546"
+   ],
+   "ids": [
+    "2611.00546",
+    "2612.08372",
+    "2607.18100",
+    "2612.12665",
+    "2611.30675",
+    "2611.09803",
+    "2608.09898",
+    "2610.41089",
+    "2606.13221",
+    "2611.24213"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.33,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Low-Margin Branch Points in Deterministic LLM Deliberatio",
+   "expect": [
+    "2611.00546"
+   ],
+   "ids": [
+    "2611.00546",
+    "2612.11667",
+    "2612.08372",
+    "2606.15874",
+    "2611.37140",
+    "2612.10342",
+    "2606.13221",
+    "2611.22812",
+    "2612.06100",
+    "2611.41241"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 31.62,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "in a five-agent committee under greedy decoding. We",
+   "expect": [
+    "2611.00546"
+   ],
+   "ids": [
+    "2611.00546",
+    "2611.03868",
+    "2611.28173",
+    "2610.40758",
+    "2611.03600",
+    "2611.39123",
+    "2611.08971",
+    "2612.13140",
+    "2611.37528",
+    "2611.36123"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.92,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "in a five-agent committee under greedy decoding. We",
+   "expect": [
+    "2611.00546"
+   ],
+   "ids": [
+    "2611.00546"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.59,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Hajime Shimao low-margin",
+   "expect": [
+    "2611.00546"
+   ],
+   "ids": [
+    "2611.00546"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.39,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Graph Neural Networks for Supply Chain Management: A Framework and Real World Benchmark",
+   "expect": [
+    "2411.08550"
+   ],
+   "ids": [
+    "2411.08550",
+    "2611.28467",
+    "2611.23942",
+    "2611.15716",
+    "2610.33623",
+    "2406.01317",
+    "2611.10999",
+    "2611.10627",
+    "2611.20660",
+    "2612.14018"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.47,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Graph Neural Networks for Supply Chain Management: A Framework and Real World Benchmark",
+   "expect": [
+    "2411.08550"
+   ],
+   "ids": [
+    "2411.08550"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.65,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "foundations, familiarity with graph applications in SCM, and",
+   "expect": [
+    "2411.08550"
+   ],
+   "ids": [
+    "2612.01681",
+    "2605.07600",
+    "2502.09254",
+    "2612.14774",
+    "2611.35511",
+    "2611.33966",
+    "2611.01753",
+    "2609.24823",
+    "2612.13369",
+    "2608.02877"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.45,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "foundations, familiarity with graph applications in SCM, and",
+   "expect": [
+    "2411.08550"
+   ],
+   "ids": [
+    "2411.08550"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.37,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Azmine Toushik Wasi graph",
+   "expect": [
+    "2411.08550"
+   ],
+   "ids": [
+    "2411.08550"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.34,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Incorporating Machine-Others: An Enactive Exploration of Human-LLM Interactions",
+   "expect": [
+    "2610.39869"
+   ],
+   "ids": [
+    "2610.39869",
+    "2504.07840",
+    "2611.35470",
+    "2609.21857",
+    "2607.26853",
+    "2612.09258",
+    "2612.04711",
+    "2611.34328",
+    "2610.16460",
+    "2606.02754"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.45,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Incorporating Machine-Others: An Enactive Exploration of Human-LLM Interactions",
+   "expect": [
+    "2610.39869"
+   ],
+   "ids": [
+    "2610.39869"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.45,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "nor sociality as such. And yet, humans interact",
+   "expect": [
+    "2610.39869"
+   ],
+   "ids": [
+    "2610.39869",
+    "2607.27179",
+    "2509.05566",
+    "2611.16051",
+    "2609.21857",
+    "2611.35539",
+    "2611.29069",
+    "2610.33191",
+    "2406.14373",
+    "2611.21125"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.31,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "nor sociality as such. And yet, humans interact",
+   "expect": [
+    "2610.39869"
+   ],
+   "ids": [
+    "2610.39869",
+    "2505.12707",
+    "2612.06886"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.85,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Elena C. Cuffari incorporating",
+   "expect": [
+    "2610.39869"
+   ],
+   "ids": [
+    "2610.39869"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.4,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Nonparametric GARCH: An Iterated Neural Estimator",
+   "expect": [
+    "2611.04157"
+   ],
+   "ids": [
+    "2611.04157",
+    "2611.27978",
+    "2611.07746",
+    "2606.22993",
+    "2611.07282",
+    "2610.00793",
+    "2611.10237",
+    "2611.05728",
+    "2412.16175",
+    "2612.14033"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.47,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Nonparametric GARCH: An Iterated Neural Estimator",
+   "expect": [
+    "2611.04157"
+   ],
+   "ids": [
+    "2611.04157"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.42,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "to logarithmic factors. Under stationarity and mixing conditions",
+   "expect": [
+    "2611.04157"
+   ],
+   "ids": [
+    "2603.19657",
+    "2605.10668",
+    "2103.14029",
+    "2611.20877",
+    "2611.33950",
+    "2611.05277",
+    "2611.30635",
+    "2611.06166",
+    "2610.40383",
+    "2610.32265"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.25,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "to logarithmic factors. Under stationarity and mixing conditions",
+   "expect": [
+    "2611.04157"
+   ],
+   "ids": [
+    "2611.04157"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.42,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Ruizhi Deng nonparametric",
+   "expect": [
+    "2611.04157"
+   ],
+   "ids": [
+    "2611.05108",
+    "2611.04157"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 1.33,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Closed Gates Leak: Decomposing Adjacent-Layer Cancellation in Gated Language Models",
+   "expect": [
+    "2610.39068"
+   ],
+   "ids": [
+    "2610.39068",
+    "2605.22791",
+    "2606.16620",
+    "2612.07680",
+    "2612.14254",
+    "2611.05984",
+    "2610.35328",
+    "2601.22947",
+    "2612.03002",
+    "2610.31522"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.47,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Closed Gates Leak: Decomposing Adjacent-Layer Cancellation in Gated Language Models",
+   "expect": [
+    "2610.39068"
+   ],
+   "ids": [
+    "2610.39068"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.52,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "it writes anyway and how much less its",
+   "expect": [
+    "2610.39068"
+   ],
+   "ids": [
+    "2611.10307",
+    "2612.08864",
+    "2610.35942",
+    "2611.17605",
+    "2612.00901",
+    "2611.38925",
+    "2611.09802",
+    "2611.06840",
+    "2611.20566",
+    "2611.16477"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.34,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "it writes anyway and how much less its",
+   "expect": [
+    "2610.39068"
+   ],
+   "ids": [
+    "2610.39068",
+    "2609.36054",
+    "2612.05556",
+    "2605.22791",
+    "2611.23179",
+    "2611.16722",
+    "2611.34725",
+    "2612.05733",
+    "2611.01648",
+    "2609.22183"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 17.7,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Harvey Dam closed",
+   "expect": [
+    "2610.39068"
+   ],
+   "ids": [
+    "2610.39068"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.79,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Conservative Dueling Bandits: Preference Learning under Baseline Constraints",
+   "expect": [
+    "2610.36708"
+   ],
+   "ids": [
+    "2610.36708",
+    "2612.06557",
+    "2610.40861",
+    "2611.38654",
+    "2612.09742",
+    "2610.31239",
+    "2611.02739",
+    "2502.14379",
+    "2611.36511",
+    "2611.29808"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.73,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Conservative Dueling Bandits: Preference Learning under Baseline Constraints",
+   "expect": [
+    "2610.36708"
+   ],
+   "ids": [
+    "2610.36708"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.39,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "score is its probability of beating the best",
+   "expect": [
+    "2610.36708"
+   ],
+   "ids": [
+    "2610.41333",
+    "2611.03734",
+    "2611.24321",
+    "2611.09758",
+    "2611.25632",
+    "2612.04061",
+    "2611.04586",
+    "2212.10420",
+    "2606.29054",
+    "2611.24005"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.43,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "score is its probability of beating the best",
+   "expect": [
+    "2610.36708"
+   ],
+   "ids": [
+    "2610.36708",
+    "2610.02036"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.39,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Rohan Deb conservative",
+   "expect": [
+    "2610.36708"
+   ],
+   "ids": [
+    "2612.00944",
+    "2610.36708"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 1.3,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "The Cost of Coverage: Conformalising Native Forecast Uncertainty for GB Wind Power",
+   "expect": [
+    "2611.09815"
+   ],
+   "ids": [
+    "2611.09815",
+    "2612.03928",
+    "2608.30795",
+    "2612.07602",
+    "2611.12974",
+    "2610.22077",
+    "2611.06166",
+    "2611.18740",
+    "2611.24810",
+    "2506.04677"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.26,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "The Cost of Coverage: Conformalising Native Forecast Uncertainty for GB Wind Power",
+   "expect": [
+    "2611.09815"
+   ],
+   "ids": [
+    "2611.09815"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.7,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "two wind farms in Great Britain (GB) under",
+   "expect": [
+    "2611.09815"
+   ],
+   "ids": [
+    "2611.09815",
+    "2608.04706",
+    "2611.31789",
+    "2609.36056",
+    "2411.09459",
+    "2604.22787",
+    "2609.26683",
+    "2610.35693",
+    "2303.03496",
+    "2612.11400"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.5,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "two wind farms in Great Britain (GB) under",
+   "expect": [
+    "2611.09815"
+   ],
+   "ids": [
+    "2611.09815"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.35,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Carl Somers cost",
+   "expect": [
+    "2611.09815"
+   ],
+   "ids": [
+    "2611.09815"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.24,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Rethinking Data Selection: The Importance of Coverage over Difficulty in LLM Fine-Tuning",
+   "expect": [
+    "2611.07323"
+   ],
+   "ids": [
+    "2611.07323",
+    "2612.01182",
+    "2610.36983",
+    "2610.33969",
+    "2612.11042",
+    "2503.13383",
+    "2611.20643",
+    "2611.40760",
+    "2611.32294",
+    "2611.27543"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.33,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Rethinking Data Selection: The Importance of Coverage over Difficulty in LLM Fine-Tuning",
+   "expect": [
+    "2611.07323"
+   ],
+   "ids": [
+    "2611.07323"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.41,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "random selection performs better because it is more",
+   "expect": [
+    "2611.07323"
+   ],
+   "ids": [
+    "2611.07323",
+    "2611.25632",
+    "2306.10081",
+    "2610.41333",
+    "2612.09009",
+    "2610.35826",
+    "2611.04113",
+    "2612.04773",
+    "2611.27751",
+    "2612.13104"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.18,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "random selection performs better because it is more",
+   "expect": [
+    "2611.07323"
+   ],
+   "ids": [
+    "2611.07323"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.68,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Lalchand Pandia rethinking",
+   "expect": [
+    "2611.07323"
+   ],
+   "ids": [
+    "2611.28560",
+    "2611.07323"
+   ],
+   "rank": 2,
+   "rr": 0.5,
+   "recall": 1.0,
+   "ms": 1.41,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "The role of injected noise in diffusion model generalization",
+   "expect": [
+    "2611.03764"
+   ],
+   "ids": [
+    "2611.03764",
+    "2612.11381",
+    "2605.13175",
+    "2611.02170",
+    "2611.01562",
+    "2610.40383",
+    "2601.21104",
+    "2606.13796",
+    "2611.19587",
+    "2603.12554"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.48,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "The role of injected noise in diffusion model generalization",
+   "expect": [
+    "2611.03764"
+   ],
+   "ids": [
+    "2611.03764"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.44,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "it plays an important role in making or",
+   "expect": [
+    "2611.03764"
+   ],
+   "ids": [
+    "2611.05549",
+    "2611.16173",
+    "2611.30793",
+    "2611.35539",
+    "2611.26050",
+    "2611.35183",
+    "2610.37734",
+    "2612.01609",
+    "2610.40396",
+    "2610.39869"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.3,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "it plays an important role in making or",
+   "expect": [
+    "2611.03764"
+   ],
+   "ids": [
+    "2611.03764",
+    "2611.36483",
+    "2612.00126",
+    "2603.04528",
+    "2605.30058"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.42,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Vincent Emmerling role",
+   "expect": [
+    "2611.03764"
+   ],
+   "ids": [
+    "2611.03764"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.28,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Solver-Admitted Metamorphic Testing of Learned Network Optimization Surrogates",
+   "expect": [
+    "2611.08837"
+   ],
+   "ids": [
+    "2611.08837",
+    "2610.41173",
+    "2504.12971",
+    "2609.07655",
+    "2610.05037",
+    "2611.10627",
+    "2608.24735",
+    "2611.10487",
+    "2611.01317",
+    "2606.04033"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.55,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Solver-Admitted Metamorphic Testing of Learned Network Optimization Surrogates",
+   "expect": [
+    "2611.08837"
+   ],
+   "ids": [
+    "2611.08837"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.68,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "We study alternating-current optimal power flow (AC-OPF), the",
+   "expect": [
+    "2611.08837"
+   ],
+   "ids": [
+    "2605.23194",
+    "2611.27013",
+    "2609.26603",
+    "2611.10247",
+    "2611.28109",
+    "2611.32882",
+    "2611.00446",
+    "2611.08837",
+    "2608.05018",
+    "2612.00581"
+   ],
+   "rank": 8,
+   "rr": 0.125,
+   "recall": 1.0,
+   "ms": 5.61,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "We study alternating-current optimal power flow (AC-OPF), the",
+   "expect": [
+    "2611.08837"
+   ],
+   "ids": [
+    "2611.08837"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.61,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Vineet Jagadeesan Nair solver-admitted",
+   "expect": [
+    "2611.08837"
+   ],
+   "ids": [
+    "2611.08837"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.33,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Recursive Reasoning Exploration: Mathematical Research through Evolving Reasoning Graphs : case study: An Exact Certificate-Degree Theorem for Two-Term Tensor Decompositions : Phase III of the Math Instruments Program",
+   "expect": [
+    "2611.02186"
+   ],
+   "ids": [
+    "2611.02186",
+    "2603.04528",
+    "2611.33966",
+    "2605.07600",
+    "2611.14557",
+    "2611.31033",
+    "2609.38409",
+    "2611.11368",
+    "2607.26119",
+    "2611.29811"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.36,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Recursive Reasoning Exploration: Mathematical Research through Evolving Reasoning Graphs : case study: An Exact Certificate-Degree Theorem for Two-Term Tensor Decompositions : Phase III of the Math Instruments Program",
+   "expect": [
+    "2611.02186"
+   ],
+   "ids": [
+    "2611.02186"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 7.01,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "premises to research targets, attempted arguments, counterexamples, checks",
+   "expect": [
+    "2611.02186"
+   ],
+   "ids": [
+    "2612.05074",
+    "2611.39517",
+    "2611.20488",
+    "2608.17168",
+    "2611.25214",
+    "2603.19008",
+    "2611.13339",
+    "2611.21545",
+    "2602.08874",
+    "2611.05919"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.41,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "premises to research targets, attempted arguments, counterexamples, checks",
+   "expect": [
+    "2611.02186"
+   ],
+   "ids": [
+    "2611.02186"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.39,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Ying Xie recursive",
+   "expect": [
+    "2611.02186"
+   ],
+   "ids": [
+    "2611.02186"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.25,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Slower Generalization, Faster Memorization: A Sweet Spot in Algorithmic Learning",
+   "expect": [
+    "2605.14659"
+   ],
+   "ids": [
+    "2605.14659",
+    "2611.01564",
+    "2611.33825",
+    "2611.38437",
+    "2610.31551",
+    "2607.10430",
+    "2612.13660",
+    "2603.29262",
+    "2601.22766",
+    "2605.24168"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.24,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Slower Generalization, Faster Memorization: A Sweet Spot in Algorithmic Learning",
+   "expect": [
+    "2605.14659"
+   ],
+   "ids": [
+    "2605.14659"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.31,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "matrices before memorizing their random suffixes, suggesting that",
+   "expect": [
+    "2605.14659"
+   ],
+   "ids": [
+    "2605.14659",
+    "2611.38437",
+    "2611.01564",
+    "2611.01775",
+    "2605.12426",
+    "2605.10795",
+    "2605.16600",
+    "2610.32788",
+    "2611.04199",
+    "2605.12394"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.13,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "matrices before memorizing their random suffixes, suggesting that",
+   "expect": [
+    "2605.14659"
+   ],
+   "ids": [
+    "2605.14659"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.72,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Shin So slower",
+   "expect": [
+    "2605.14659"
+   ],
+   "ids": [
+    "2605.14659"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.35,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Logarithmic Regret for Alternating Mirror Descent",
+   "expect": [
+    "2611.05243"
+   ],
+   "ids": [
+    "2611.05243",
+    "2612.06557",
+    "2610.40165",
+    "2610.41023",
+    "2602.08151",
+    "2612.11358",
+    "2611.36511",
+    "2611.11973",
+    "2610.40861",
+    "2610.00254"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.41,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Logarithmic Regret for Alternating Mirror Descent",
+   "expect": [
+    "2611.05243"
+   ],
+   "ids": [
+    "2611.05243"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.29,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "the question of whether AltOMD achieves near-constant regret",
+   "expect": [
+    "2611.05243"
+   ],
+   "ids": [
+    "2611.05243",
+    "2612.09742",
+    "2612.06557",
+    "2612.11358",
+    "2610.36962",
+    "2611.29808",
+    "2611.17214",
+    "2612.14007",
+    "2610.41333",
+    "2611.05942"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.21,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "the question of whether AltOMD achieves near-constant regret",
+   "expect": [
+    "2611.05243"
+   ],
+   "ids": [
+    "2611.05243"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.45,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Tianlong Nan logarithmic",
+   "expect": [
+    "2611.05243"
+   ],
+   "ids": [
+    "2611.05243"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.25,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "Dependable Agents Need Hard and Fuzzy Rules",
+   "expect": [
+    "2611.01043"
+   ],
+   "ids": [
+    "2611.01043",
+    "2612.06954",
+    "2610.10285",
+    "2612.11547",
+    "2612.05227",
+    "2611.31539",
+    "2611.04507",
+    "2611.17460",
+    "2610.37734",
+    "2611.00838"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.53,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "Dependable Agents Need Hard and Fuzzy Rules",
+   "expect": [
+    "2611.01043"
+   ],
+   "ids": [
+    "2611.01043"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.92,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "exactly. Learned fuzzy rules cover the judgment that",
+   "expect": [
+    "2611.01043"
+   ],
+   "ids": [
+    "2611.01043",
+    "2610.41301",
+    "2409.16238",
+    "2612.02437",
+    "2604.02485",
+    "2611.05662",
+    "2605.20098",
+    "2607.08233",
+    "2611.01914",
+    "2611.35183"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.74,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "exactly. Learned fuzzy rules cover the judgment that",
+   "expect": [
+    "2611.01043"
+   ],
+   "ids": [
+    "2611.01043"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.73,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Frederick Roth dependable",
+   "expect": [
+    "2611.01043"
+   ],
+   "ids": [
+    "2611.01043"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.37,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "What Survives Distillation? A Mechanistic Interpretability Study of GPT-2 and DistilGPT-2",
+   "expect": [
+    "2610.37157"
+   ],
+   "ids": [
+    "2610.37157",
+    "2609.35699",
+    "2611.05179",
+    "2611.05609",
+    "2606.00306",
+    "2611.07488",
+    "2609.39118",
+    "2610.26397",
+    "2612.12524",
+    "2606.32008"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.58,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "What Survives Distillation? A Mechanistic Interpretability Study of GPT-2 and DistilGPT-2",
+   "expect": [
+    "2610.37157"
+   ],
+   "ids": [
+    "2610.37157"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.8,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "across two canonical circuits: the Indirect Object Identification",
+   "expect": [
+    "2610.37157"
+   ],
+   "ids": [
+    "2611.39629",
+    "2310.03186",
+    "2605.13675",
+    "2611.27715",
+    "2611.15046",
+    "2601.03500",
+    "2611.10565",
+    "2612.10685",
+    "2612.09309",
+    "2611.00783"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 6.14,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "across two canonical circuits: the Indirect Object Identification",
+   "expect": [
+    "2610.37157"
+   ],
+   "ids": [
+    "2610.37157"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.95,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Nabeelah Faumi what",
+   "expect": [
+    "2610.37157"
+   ],
+   "ids": [
+    "2610.37157"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.42,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "vector",
+   "query": "The Complexity of ReLU Network Synthesis from a Parameter Multiset",
+   "expect": [
+    "2611.04074"
+   ],
+   "ids": [
+    "2611.04074",
+    "2601.16764",
+    "2611.20346",
+    "2611.09887",
+    "2612.06200",
+    "2611.31666",
+    "2611.29120",
+    "2611.20663",
+    "2611.25867",
+    "2603.00064"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 5.52,
+   "prefix_applied": true
+  },
+  {
+   "kind": "title",
+   "mode": "keyword",
+   "query": "The Complexity of ReLU Network Synthesis from a Parameter Multiset",
+   "expect": [
+    "2611.04074"
+   ],
+   "ids": [
+    "2611.04074"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.56,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "vector",
+   "query": "and biases so that it meets the target",
+   "expect": [
+    "2611.04074"
+   ],
+   "ids": [
+    "2604.02485",
+    "2511.06148",
+    "2611.05662",
+    "2609.10060",
+    "2611.28259",
+    "2611.00496",
+    "2611.18996",
+    "2605.01006",
+    "2611.37292",
+    "2610.33849"
+   ],
+   "rank": 0,
+   "rr": 0.0,
+   "recall": 0.0,
+   "ms": 5.67,
+   "prefix_applied": true
+  },
+  {
+   "kind": "phrase",
+   "mode": "keyword",
+   "query": "and biases so that it meets the target",
+   "expect": [
+    "2611.04074"
+   ],
+   "ids": [
+    "2611.04074",
+    "2610.39395"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 6.75,
+   "prefix_applied": true
+  },
+  {
+   "kind": "author",
+   "mode": "author",
+   "query": "Dimitrios Myrisiotis complexity",
+   "expect": [
+    "2611.04074"
+   ],
+   "ids": [
+    "2611.04074"
+   ],
+   "rank": 1,
+   "rr": 1.0,
+   "recall": 1.0,
+   "ms": 1.33,
+   "prefix_applied": true
+  }
+ ]
+}
