@@ -2,74 +2,203 @@
 
 <h1>DocPulse</h1>
 
-<p><b>Paper search over arXiv that runs itself — and can show what it actually retrieves.</b><br/>
-Harvest → silver → Postgres → embeddings → three retrieval modes, each one measured.</p>
+<p><b>Search over arXiv papers that keeps itself up to date, and measures how well it retrieves.</b></p>
 
 <p>
   <a href="https://github.com/SavageVoid/paperScout/actions/workflows/ci.yml"><img src="https://github.com/SavageVoid/paperScout/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status on main"/></a>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12"/>
+  <img src="https://img.shields.io/badge/PostgreSQL_16-pgvector-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL 16 with pgvector"/>
+  <img src="https://img.shields.io/badge/model-bge--small--en--v1.5-FFD21E?logo=huggingface&logoColor=black" alt="bge-small-en-v1.5"/>
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11"/>
-  <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL 16"/>
-  <img src="https://img.shields.io/badge/pgvector-enabled-008BB9?style=for-the-badge&logo=postgresql&logoColor=white" alt="pgvector"/>
-  <img src="https://img.shields.io/badge/Airflow-%40daily-017CEE?style=for-the-badge&logo=apacheairflow&logoColor=white" alt="Apache Airflow"/>
-  <img src="https://img.shields.io/badge/FastAPI-3_modes-005571?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
-  <img src="https://img.shields.io/badge/Docker-compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"/>
-  <img src="https://img.shields.io/badge/BGE--small--en--v1.5-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="bge-small-en-v1.5"/>
-</p>
-
-<p>
-  <img src="https://img.shields.io/badge/23%2C161-PAPERS-0969da?style=for-the-badge" alt="23,161 papers"/>
-  <img src="https://img.shields.io/badge/23%2C161-VECTORS-0969da?style=for-the-badge" alt="23,161 vectors"/>
-  <img src="https://img.shields.io/badge/60-MONTHS-bf8700?style=for-the-badge" alt="60 months"/>
-  <img src="https://img.shields.io/badge/504-TESTS_IN_CI-1a7f37?style=for-the-badge" alt="504 tests in CI"/>
-  <img src="https://img.shields.io/badge/MRR_1.000-EXACT_TITLES-8250df?style=for-the-badge" alt="MRR 1.000 on exact titles"/>
-  <a href="#known-limits"><img src="https://img.shields.io/badge/0-QUARANTINED-57606a?style=for-the-badge" alt="0 quarantined: the gate has never fired on real data; make chaos fires it"/></a>
-</p>
-
-<p>
-  <a href="#quickstart">Quickstart</a> ·
+  <a href="#quickstart-the-demo-corpus">Quickstart</a> ·
+  <a href="#the-api">API</a> ·
+  <a href="#retrieval-quality">Results</a> ·
   <a href="#architecture">Architecture</a> ·
-  <a href="#retrieval-results">Results</a> ·
-  <a href="#how-it-stays-correct">Incrementality</a> ·
   <a href="#known-limits">Limits</a> ·
-  <a href="EVAL.md">Full eval</a> ·
-  <a href="EVIDENCE.md">Evidence</a>
+  <a href="EVAL.md">EVAL.md</a> ·
+  <a href="EVIDENCE.md">EVIDENCE.md</a>
 </p>
 
 </div>
 
 ---
 
-> **The claim, in three lines.**
-> A paper arXiv announces tonight is searchable tomorrow, with no human in the loop.
-> Only papers whose title or abstract actually changed are re-embedded — **92.3 % skipped** on a live pass (8,247 of 8,937); an unchanged rerun drops from 245.3 s to 1.4 s (99.4 % of the time, 175×).
-> Exact-match and author retrieval are solved; semantic retrieval is **measured**, and weak on hard queries. [`EVAL.md`](EVAL.md) says exactly where.
+DocPulse harvests new arXiv papers every night, embeds only the ones whose text changed, and
+serves them through one search API with three ranking modes. Every quality number below says
+which corpus it was measured on, and every claim has a command behind it in
+[`EVIDENCE.md`](EVIDENCE.md).
 
-**Not in scope, and not claimed:** there is no LLM and no RAG answer layer. Retrieval is the
-substrate; generation is the next milestone. Nothing in this repo needs to be taken on trust —
-every number below has a command behind it in [`EVIDENCE.md`](EVIDENCE.md).
+- **Runs without a person.** An Airflow DAG ingests each day's papers and refuses to publish a
+  corpus that fails its integrity checks. A timer embeds new papers every 30 minutes.
+- **Embeds only what changed.** Each paper is hashed on its title and abstract. On a rerun with
+  nothing new, the embedder finishes in 1.4 s instead of 245 s.
+- **Measured, including where it is weak.** Exact titles and author names are found every time;
+  questions phrased in other words are not. [`EVAL.md`](EVAL.md) lists the misses.
+
+**Not included:** there is no LLM and no generated answer. This is the retrieval layer only.
+
+## Quickstart: the demo corpus
+
+The fastest way to see it working. You need Docker (with Compose), `make` and about 4 GB of
+disk. Nothing is harvested: the demo downloads a 10.5 MB database dump of **4,160 papers**
+from the [`demo-data-v1`](https://github.com/SavageVoid/paperScout/releases/tag/demo-data-v1)
+release and checks its SHA-256 before loading it.
+
+```bash
+git clone https://github.com/SavageVoid/paperScout.git docpulse
+```
+
+```bash
+cd docpulse && make init && make demo
+```
+
+`make init` writes `.env` with fresh secrets. `make demo` loads the dump, builds the search
+image (the first build downloads PyTorch, so allow a few minutes) and waits until the API is
+ready on `http://localhost:8090`.
+
+Search it:
+
+```bash
+curl -s 'localhost:8090/v1/search?q=sparse+attention&limit=3' | jq '.results[] | {arxiv_id, title, score}'
+```
+
+Check the quality yourself. This scores 280 queries against the running API and compares them
+with the committed baseline; it exits 1 only if a mode got significantly worse:
+
+```bash
+make eval
+```
+
+Interactive API docs are at `http://localhost:8090/docs`. Scores on the demo corpus run higher
+than on the full corpus, because a smaller corpus has fewer near neighbours to outrank the
+right paper.
+
+<details>
+<summary><b>Run the full pipeline instead</b> (harvests from arXiv)</summary>
+
+<br/>
+
+1. `make init`, then set `ARXIV_CONTACT_EMAIL` in `.env`. arXiv asks API clients for a contact.
+2. `make up` builds and starts everything: Postgres, the object store, Airflow (UI on
+   `http://localhost:8080`) and the search API.
+3. `make -f make/day3.mk embed-db-init` creates the `docpulse_embed` database and its tables.
+4. `make trigger` runs the ingest DAG once, for the most recent complete day.
+5. `make -f make/day3.mk embed` embeds the new papers. In normal operation
+   [`scripts/embed_new.sh`](scripts/embed_new.sh) does this from cron every 30 minutes.
+
+The DAG then runs daily at 00:00 UTC on its own. The live corpus has grown this way since
+October 2026.
+
+</details>
+
+The search image is also published, so the API can run without building anything. It needs a
+Postgres database with the DocPulse schema to answer queries:
+
+```bash
+docker pull ghcr.io/savagevoid/docpulse-search:main
+```
+
+## The API
+
+| endpoint | what it returns |
+|---|---|
+| `GET /v1/search` | ranked papers for a query or an author |
+| `GET /v1/papers/{arxiv_id}` | one paper's metadata |
+| `GET /v1/stats` | corpus size, model, cache counters |
+| `GET /livez` | 200 while the process is up; never touches the database |
+| `GET /readyz` | 200 only if Postgres answers **and** the stored vectors match the running model; otherwise 503 with the reason. `/health` is an alias |
+| `GET /docs` | interactive docs; the `/v1` schema is pinned in [`contracts/openapi.json`](contracts/openapi.json) |
+
+`/v1/search` parameters:
+
+| parameter | values | default |
+|---|---|---|
+| `q` | 1 to 512 characters | (required unless `author` is set) |
+| `mode` | `vector` (meaning), `keyword` (Postgres full text), `hybrid` (both, fused with RRF) | `vector` |
+| `author` | a first-author name; a full name matches exactly, otherwise it falls back to a partial match and says so in `author.mode` | |
+| `limit` | 1 to 100 | 10 |
+| `include_abstract` | `true` or `false` | `false` |
+
+Setting `author` switches to author search: there is no `mode=author`, and sending one returns
+422. Every response carries an `X-Request-ID` header (yours if you sent one) and writes one JSON
+log line with that ID, the route, status and timing. The query text is never logged.
+
+The unversioned paths `/search`, `/papers/{id}` and `/stats` still answer for old scripts, but
+are not validated against the schema. Use `/v1`.
+
+## Retrieval quality
+
+Two query sets, two questions:
+
+- [`eval/golden.json`](eval/golden.json) (180 queries): can it find a paper from its **exact
+  words**? An exact title, eight consecutive words of the abstract, or the first author's name.
+- [`eval/paraphrase100.json`](eval/paraphrase100.json) (100 queries): can it find a paper from a
+  **question that describes it in other words**? Easy, medium and hard tiers, fixed and committed
+  before anything was scored.
+
+Recall@10 is the share of queries whose target paper appears in the top 10 results.
+
+**On the demo corpus (4,160 papers).** Anyone can reproduce these with `make demo` and
+`make eval`; they are the committed baselines in [`eval/baselines/`](eval/baselines/).
+
+| query set | query type | vector | keyword |
+|---|---|:---:|:---:|
+| golden | exact title | **1.000** | **1.000** |
+| golden | 8 consecutive words | 0.550 | **1.000** |
+| golden | author name | 1.000 (author search) | |
+| paraphrase100 | easy | **1.000** | **1.000** |
+| paraphrase100 | medium | **0.818** | 0.667 |
+| paraphrase100 | hard | **0.727** | 0.485 |
+| paraphrase100 | all 100 | **0.850** | 0.720 |
+
+**On the full corpus** (the live system; numbers and dates from [`EVAL.md`](EVAL.md)):
+
+| query set | corpus | query type | vector | hybrid | keyword |
+|---|---|---|:---:|:---:|:---:|
+| golden | 15,485 papers | exact title | **1.000** | | **1.000** |
+| golden | 15,485 papers | 8 consecutive words | 0.400 | | **0.983** |
+| golden | 15,485 papers | author name (author search) | 0.983 | | |
+| paraphrase100 | 23,161 papers | easy | **1.000** | 0.971 | 0.882 |
+| paraphrase100 | 23,161 papers | medium | 0.636 | **0.697** | 0.606 |
+| paraphrase100 | 23,161 papers | hard | **0.606** | 0.485 | 0.424 |
+| paraphrase100 | 23,161 papers | all 100 | **0.750** | 0.720 | 0.640 |
+
+**What this means:**
+- **Exact words: use `keyword`.** It finds exact titles and quoted passages almost every time.
+  Vector search finds titles but loses passages as the corpus grows (0.550 on 4,160 papers,
+  0.400 on 15,485), because more papers sit close to the target.
+- **Describing a topic: use `vector`, the default.** On the full corpus, vector found the paper
+  for 17 queries keyword missed, against 6 the other way (paired test, p ≈ 0.035).
+- **Hybrid** ties vector (8 against 5 queries, p ≈ 0.58) at about 7× the latency. A
+  [pre-registered test](eval/E1_PREREG.md) decided it stays opt-in.
+- **Caveat:** the paraphrase queries were written by an LLM, which may phrase things the way an
+  embedding model understands them. A human-written set is the open test.
+
+Every change can be checked against these baselines: `make eval` scores both sets in vector and
+keyword mode and fails on a statistically significant loss (exact McNemar test, two-sided,
+p < 0.05). With the query instruction switched off, vector search on 8-word passages lost 7
+queries and gained 1 (p = 0.070): worse, but not significantly at that bar, so the gate passes
+it. The decision is recorded in [`EVAL.md`](EVAL.md).
 
 ## Architecture
 
-<img src="docs/architecture.svg" alt="DocPulse architecture: arXiv API into Bronze, Silver and Postgres under the Airflow DAG; a host cron embedder writes vectors; FastAPI serves three retrieval modes" width="100%"/>
+<img src="docs/architecture.svg" alt="DocPulse architecture: arXiv API into Bronze, Silver and Postgres under the Airflow DAG; a cron embedder writes vectors; FastAPI serves vector, keyword, hybrid and author search" width="100%"/>
 
-| band | what it does | why it lives there |
+| part | what it does | why it is separate |
 |---|---|---|
-| **Airflow DAG** | 7 tasks, `@daily` 00:00 UTC, `catchup=False`, ends at an integrity gate | ingest is long and network-bound; it belongs in something with retries and history |
-| **Host cron** | every 30 min: compare counts, embed only what is missing | the Airflow image has no torch; the embedder image owns the model |
-| **FastAPI** | `/v1/search`, `/v1/papers/{id}`, `/v1/stats`, `/health`, `/livez`, `/readyz`, `/status`, `/docs` | `/v1` responses are validated against typed models and pinned in [`contracts/openapi.json`](contracts/openapi.json) (a test fails on any unreviewed change; regenerate with `scripts/export_openapi.py`); the unversioned `/search`, `/papers/{id}` and `/stats` still answer, unvalidated, for old scripts. `/readyz` (alias `/health`) probes Postgres *and* compares model fingerprints; `/livez` never touches the database, so an outage does not look like a dead process. Every response carries `X-Request-ID` (yours, or a new one), and each request writes one JSON log line with that ID, route, status, `took_ms`, search mode, `n_returned` and model fingerprint, never the query text. Runs from its own image, [`docker/search/Dockerfile`](docker/search/Dockerfile): source baked in, non-root, no bind mounts, so it runs outside this stack too |
+| **Airflow DAG** | 7 tasks, daily at 00:00 UTC: fetch from arXiv, store raw XML (bronze), validate into Parquet (silver), load Postgres, run an integrity gate | ingest is long and depends on the network; it needs retries and history |
+| **Embedding timer** | every 30 minutes, embeds papers that have no vector for the current model | the Airflow image has no PyTorch; the embedder image owns the model |
+| **Search API** | FastAPI over Postgres and pgvector, from its own image ([`docker/search/Dockerfile`](docker/search/Dockerfile)): source baked in, non-root, no bind mounts | it runs anywhere a database is reachable, including outside this stack |
 
 ### The life of one paper
 
-*Diagrams in this README are Mermaid: on GitHub you can drag, zoom and open them full screen.*
-
 ```mermaid
 flowchart LR
-    A(["arXiv API"]) --> P{"window deeper<br/>than 10,000?"}
+    A(["arXiv API"]) --> P{"more than<br/>10,000 results?"}
     P -- no --> R["page by last-updated<br/>new + revised papers"]
-    P -- yes --> B["one query per UTC day<br/>new papers only"]
+    P -- yes --> B["one query per day<br/>new papers only"]
     R --> BR[("Bronze<br/>raw XML")]
     B --> BR
     BR --> C{"data contract"}
@@ -79,347 +208,172 @@ flowchart LR
     S --> M[("Postgres<br/>paper_meta")]
     M -- "every 30 min,<br/>changed text only" --> E["embedder<br/>bge-small"]
     E --> V[("pgvector")]
-    V --> API["FastAPI /search<br/>vector, keyword, hybrid"]
+    V --> API["/v1/search<br/>vector · keyword · hybrid"]
     M --> API
-    M --> G[("gold tables<br/>dbt, nightly")]
+    M --> G[("gold tables<br/>dbt")]
 ```
 
-arXiv's API stops paging at 10,000 results, so a window deeper than that (a missed week,
-say) is fetched one submission day at a time: every new paper arrives, revisions of older
-ones that day do not, and the manifest records which mode ran.
-
-**Corpus growth.** Every new paper in the configured categories since late October 2026;
-earlier papers are present only because they were later revised.
-
-```mermaid
-xychart-beta
-    title "New papers per week (week of Nov 30 runs to Dec 3)"
-    x-axis ["Oct 19", "Oct 26", "Nov 2", "Nov 9", "Nov 16", "Nov 23", "Nov 30"]
-    y-axis "papers" 0 --> 3000
-    bar [1376, 2544, 2589, 2079, 2458, 2671, 1968]
-```
-
-<!-- Optional: if you capture the Swagger page, save it as docs/img/swagger.png and uncomment:
-<p align="center"><img src="docs/img/swagger.png" width="80%" alt="Interactive API docs"/></p>
--->
-
-## Quickstart
-
-```bash
-dc up -d
-```
-
-```bash
-curl -sS localhost:8090/health | jq '{ok, db, n_vectors, model_matches, query_prefix}'
-```
-
-Expect `ok: true`, `n_vectors: 8937`, `model_matches: true`. This endpoint probes the database
-**and** compares the stored model fingerprint against the encoder's, returning **503 with a
-reason** when either disagrees — the one check that notices a container that is `Up` on top of
-a dead or stale database.
-
-```bash
-curl -sS 'localhost:8090/search?q=graph+neural+networks&mode=vector&limit=5' \
-  | jq '.results[] | {arxiv_id, title}'
-```
-
-```bash
-curl -sS 'localhost:8090/search?author=Yann+LeCun' | jq '{mode, n: .n_returned}'
-```
-
-Interactive docs at **`localhost:8090/docs`**, schema at `/openapi.json`.
-
-> [!IMPORTANT]
-> `mode` accepts only `vector` or `keyword`. Author mode is inferred from the presence of
-> `author=`; sending `mode=author` returns **422**. Author search needs the **full** first-author
-> name — partial names are the single biggest cause of empty results.
-
-## Retrieval results
-
-Two golden sets, both grounded in the corpus rather than written from memory, and they answer
-different questions: `eval/golden.json` measures **literal** retrieval (the query's words are in
-the paper); `eval/paraphrase30.json` measures **concept** retrieval (shared meaning, not words).
-Full tables, the misses, and the instrument faults found on the way: [`EVAL.md`](EVAL.md).
-
-### Latest: 100 new topical queries, 23,161 papers
-
-One question-shaped query per paper for 100 papers drawn by a fixed hash, tiers fixed and the
-file committed before anything was searched ([P2-5](EVAL.md#paraphrase-tier-n--100-p2-5-2026-12-06)).
-
-```mermaid
-xychart-beta
-    title "Recall@10, 100 paraphrase queries (higher is better)"
-    x-axis [vector, hybrid, keyword]
-    y-axis "recall@10" 0 --> 1
-    bar [0.750, 0.720, 0.640]
-```
-
-| tier | n | vector | hybrid | keyword |
-|---|:---:|:---:|:---:|:---:|
-| easy | 34 | **1.000** | 0.971 | 0.882 |
-| med | 33 | 0.636 | **0.697** | 0.606 |
-| hard | 33 | **0.606** | 0.485 | 0.424 |
-
-Head to head on graded relevance (nDCG@10 over 130 queries; grades **provisional**, proposed
-by an LLM and not yet checked by a person, see [EVAL.md](EVAL.md#graded-relevance-ndcg10-and-p10-provisional)):
-
-```mermaid
-pie showData
-    title "vector vs keyword, per query"
-    "vector better" : 79
-    "keyword better" : 38
-    "tie" : 13
-```
-
-```mermaid
-pie showData
-    title "vector vs hybrid, per query"
-    "vector better" : 53
-    "hybrid better" : 52
-    "tie" : 25
-```
-
-**Read plainly:** vector beats keyword on topical queries (79-38, p = 0.0002), and hybrid
-ties vector (53-52) at about 7x the latency, which is why `vector` stays the default
-([E1, pre-registered](eval/E1_PREREG.md)). The queries were written by an LLM, which may
-flatter an embedding model; a human-written set is the open test.
-
-### Earlier baselines
-
-**Literal set, `eval/golden.json`** — 180 queries, current corpus of **15,485** papers
-(the generated baseline in [`EVAL.md`](EVAL.md)):
-
-| query kind | mode | recall@10 | MRR | mean latency |
-|---|---|:---:|:---:|:---:|
-| exact title | keyword | 1.000 | **1.000** | 5.9 ms |
-| 8 consecutive words | keyword | 0.983 | 0.958 | 4.5 ms |
-| exact title | vector | 1.000 | **1.000** | 17.1 ms |
-| 8 consecutive words | vector | 0.400 | 0.290 | 17.5 ms |
-| full author name | author | 0.983 | 0.813 | 0.8 ms |
-
-On the earlier 8,937-paper corpus the same set gave 0.617 / 0.455 for 8 words via vector: a
-larger corpus means more near neighbours to outrank the target. Latency is quoted from single
-runs and moves by ±50 % between identical runs; the quality columns are deterministic.
-
-<img src="docs/results_recall.svg" alt="Recall@10 by query difficulty: vector wins easy queries 0.90 against 0.60, keyword wins med 0.50 against 0.40 and hard 0.30 against 0.20" width="100%"/>
-
-<details>
-<summary><b>Concept set and the anatomy of misses</b> (8,937-paper corpus) — click to expand</summary>
-
-<br/>
-
-**Concept set, `eval/paraphrase30.json`** — 30 queries, same 10 papers in each tier, measured on the 8,937-paper corpus:
-
-| difficulty | example | keyword | vector |
-|---|---|:---:|:---:|
-| easy — title restated plainly | "detecting fake reviews with language models" | 0.600 / 0.420 | **0.900 / 0.783** |
-| med — the core claim, no jargon | "a model that learns without labelled data" | **0.500 / 0.450** | 0.400 / 0.400 |
-| hard — oblique, no shared words | "what makes a paper memorable" | **0.300 / 0.124** | 0.200 / 0.111 |
-
-*(recall@10 / MRR)*
-
-**Read plainly:** keyword owns literal queries, vector wins when a person describes what they
-want, and **both fail on riddles**. Vector latency is ~52 ms warm and flat; keyword ranges from
-4.5 ms on a title to 120–168 ms on a nine-word question, because Postgres widens the scan.
-
-**Where the misses actually live**, searched 100 deep (`limit` is capped at 100) of 8,937:
-
-| missed paper | under MiniLM | under bge | diagnosis |
-|---|:---:|:---:|---|
-| 2611.04805 | rank 83 | **rank 42** | retrievable but outranked — a **ranking** problem |
-| 2611.05277 | absent | **absent** | never in the top 100 — a **representation** problem |
-
-The obvious fix for the first class was a reranker, and it was built and measured: a
-cross-encoder moved the target from rank 16 to **41** at +1.75 s, so it ships **off**. RRF fusion
-with the keyword arm was also built and measured (rank 16 → 18), and ships as `mode=hybrid`,
-not the default. Chunking, the candidate fix for the second class, is not built (40 minutes of
-re-embedding per attempt). Details and the numbers: [`EVIDENCE.md`](EVIDENCE.md).
-
-</details>
+arXiv's API stops paging at 10,000 results. A window deeper than that (a missed week, say) is
+fetched one submission day at a time: every new paper arrives, but revisions of older papers
+made that day do not, and the partition's manifest records which way it was fetched.
 
 ## How it stays correct
 
-The pipeline is not "scheduled"; it is **scheduled and gated**.
+**An integrity gate inside the DAG.** The last task, `check_meta`, fails the run if any paper
+has no authors, an empty author list, or is missing from the author or full-text indexes. A
+corpus that cannot answer author queries fails at load time, not at query time.
 
-```
-ensure_bucket → ingest_to_bronze → verify_bronze → build_silver → verify_silver
-              → load_meta → check_meta
-```
+**Only changed text is re-embedded.** `text_hash` covers the title and abstract only, so a new
+category or version costs nothing while an edited abstract costs one vector. Two independent
+counters agreed on a live pass: the embedding planner and the silver build both counted exactly
+65 papers whose text had changed. Measured runs:
 
-`check_meta` asserts four counts — null authors, empty author arrays, missing case-insensitive
-author index, missing text-search column — and **fails the run** rather than publish a corpus
-that cannot answer author queries.
+| run | result |
+|---|---|
+| full build, 4,271 papers | 245.3 s |
+| same papers, nothing changed | 1.4 s, all 4,271 skipped (99.4 % less time) |
+| live pass, 8,937 papers | 8,247 skipped (92.3 %), 690 embedded |
 
-**Incrementality, with independent evidence.** `text_hash` covers title and abstract only, so a
-category or version bump costs nothing while an edited abstract costs one vector. A no-op rerun
-proves a skip path exists; it does not prove it discriminates. This does:
-
-| measurement | code path | value |
-|---|---|:---:|
-| `n_changed` | embedding planner | **65** |
-| `n_text_changed_papers` | silver build | **65** |
-
-Two counters, different code, same announcement, same answer — 4,206 of 8,274 papers correctly
-skipped, exactly 65 re-embedded because the text had genuinely changed.
-
-**Two guards, both learned from a real incident:**
-
-- The cron embedder asks `/health` first and **exits 4** on a model mismatch. Row counts cannot
-  see a model swap: during the MiniLM → bge change it reported "nothing new" with 8,937 stale
-  vectors behind it.
-- A 40-minute re-embed is a **decision**, not a cron job's business, so the build refuses unless
-  `EMBED_ALLOW_MODEL_CHANGE=1` is passed deliberately.
+**Two guards, each from a real incident:**
+- The embedding timer asks the API's readiness check (`/health`) first and **exits 4** if the database holds vectors from a
+  different model. Row counts cannot see a model swap: during the MiniLM to bge change it reported
+  "nothing new" with 8,937 stale vectors behind it.
+- Re-embedding everything takes about 40 minutes, so it is a deliberate decision: the build
+  refuses unless `EMBED_ALLOW_MODEL_CHANGE=1` is set.
 
 ### Chaos suite
 
-`make chaos` injects six faults and runs the **real** code end to end: `ArxivClient` (retries,
-backoff, `Retry-After`), the depth probe, `ingest_window`, `verify_partition`, `build_silver` with
-the real contract and Parquet, `verify_silver`. Only the network and the object store are fake, and
-DNS is not even that: a real resolver fails on a reserved `.invalid` name. It runs offline
-(`--network none`) in the Airflow image, and in CI as `tests/test_chaos.py`.
+`make chaos` injects six faults and runs the real ingest and silver code end to end. Only the
+network and the object store are fake. It runs offline in the Airflow image, and in CI as
+`tests/test_chaos.py`.
 
-| scenario | fault | invariant asserted |
+| scenario | fault | what must hold |
 |---|---|---|
-| `duplicate_batch` | same day re-ingested; next day's window overlaps, one paper now v2 | rerun is byte-identical; no duplicate `arxiv_id`; v2 replaces v1 |
-| `malformed_xml` | 2 truncated responses, then garbage forever | transient: absorbed by retries. Persistent: run fails retryably, last good partition byte-identical |
-| `missing_fields` | 2 of 60 entries lack title / abstract; then 12 of 60 | **quarantine > 0**, with reasons, 58 rows land; at 20 % the 5 % breaker fails the build and silver is untouched |
+| `duplicate_batch` | the same day ingested twice; the next day overlaps, with one paper now at v2 | the rerun is byte-identical; no duplicate `arxiv_id`; v2 replaces v1 |
+| `malformed_xml` | 2 truncated responses, then garbage forever | brief faults are absorbed by retries; persistent ones fail the run and leave the last good partition untouched |
+| `missing_fields` | 2 of 60 entries lack a title or abstract; then 12 of 60 | 58 rows land and 2 are quarantined with reasons; at 20 % the 5 % breaker fails the build and silver is untouched |
 | `schema_drift` | an entry carries an element the contract does not know | quarantined as `schema_drift`, never loaded |
-| `storm_503` | 3 × 503 with `Retry-After: 30`; then 503 forever | every backoff ≥ 30 s; endless storm gives up after 8 requests, nothing written, Airflow retries |
-| `dns_failure` | `export.arxiv.invalid` | `ConnectionError` → retryable failure in < 1 s, previous partition intact |
+| `storm_503` | 3 × 503 with `Retry-After: 30`, then 503 forever | every backoff is at least 30 s; an endless storm gives up after 8 requests and writes nothing |
+| `dns_failure` | a host name that cannot resolve | a retryable failure in under 1 s; the previous partition is intact |
 
-Each invariant was checked by breaking the code it guards (dedupe order, breaker limit, drift
-check, `Retry-After`, parse-error and network-error retry): each break fails its scenario and only
-its scenario.
-
-<details>
-<summary><b>What one unattended night looks like</b> — click to expand</summary>
-
-<br/>
-
-```
-00:00 UTC  scheduled__2026-11-09   success  (7 tasks, 98 s)
-00:30 UTC  papers=8937 vectors=8274 -> 663 embedded, 0 failed, 53 s
-01:00 UTC  papers=8937 vectors=8937 -> nothing new (1.4 s)
-```
-
-Nobody touched anything between the first line and the last. The gap in the middle
-(`8274` -> `8937`) is the timer closing the loop the DAG deliberately left open.
-
-</details>
+Each check was itself tested by breaking the code it guards: each break fails its own scenario
+and no other.
 
 ## Known limits
 
-1. **No RAG, no generation.** Retrieval only; nothing writes an answer.
-2. **Semantic retrieval is weak on abstract-level and oblique queries** — 0.400 and 0.200 recall@10. Measured, published, and attributed to two known causes.
-3. **Precision is measured only provisionally.** nDCG@10 / P@10 exist for 130 topical queries ([EVAL.md](EVAL.md#graded-relevance-ndcg10-and-p10-provisional)), but 2,731 of 2,861 grades are proposed and unconfirmed by a person, and 100 of the queries were written by an LLM.
-4. **Quarantine has never fired on real data.** 0 of 13,000 entries were bad. It fires in `make chaos` (see [Chaos suite](#chaos-suite)), through the real build — not yet on anything arXiv sent.
-5. **Backfilled days lack revisions.** arXiv stops paging at 10,000 results (~2 weeks), so an older day is re-fetched by submission date, one query per day: every new paper, but not revisions made that day to older papers. The partition's manifest says `"mode": "submitted_by_day"` when this happened (Nov 16–18 2026 so far).
-6. **No ANN index, by design.** `paper_embeddings` has only its primary key and a `model_fp` btree, so every vector query is an exact scan (~50 ms at 15,485 rows). Right at this size; not at a million.
-7. **Accents are not folded:** `Herve Panetto` will not find `Hervé Panetto`. **Homonyms are unresolvable** — arXiv ships no author identifiers.
-8. **No authentication.** Dev-grade: unauthenticated object store, default Airflow credentials, single node.
+1. **No answers, only results.** There is no LLM or RAG layer.
+2. **Questions phrased in other words are the weak spot.** On the full corpus, vector search finds
+   the paper for 0.606 of hard paraphrase questions and 0.400 of 8-word passages (see
+   [Retrieval quality](#retrieval-quality)).
+3. **Precision is measured only provisionally.** nDCG@10 exists for 130 queries, but 2,731 of its
+   2,861 relevance grades were proposed by an LLM and not yet checked by a person
+   ([EVAL.md](EVAL.md#graded-relevance-ndcg10-and-p10-provisional)).
+4. **Quarantine has never fired on real data.** 0 of about 13,000 entries arXiv sent were bad. It
+   fires in `make chaos`, through the real build.
+5. **Back-filled days lack revisions** (see [the life of one paper](#the-life-of-one-paper)). This
+   happened for 16 to 18 November 2026.
+6. **No approximate-nearest-neighbour index, by design.** Every vector query is an exact scan,
+   about 20 ms at 26,000 papers. Fine at this size; not at a million.
+7. **Accents are not folded and namesakes are not told apart.** `Herve Panetto` does not find
+   `Hervé Panetto`, and arXiv provides no author identifiers.
+8. **No authentication.** Single node, development-grade: the object store is open and Airflow
+   uses default credentials.
 
 ## Design decisions
 
 <details>
-<summary><b>Why each of these choices, and what it cost</b> — click to expand</summary>
+<summary><b>Each choice and what it cost</b></summary>
 
 <br/>
 
 | decision | reason |
 |---|---|
-| Fingerprint entries, not page bytes | raw responses embed request time; only entries are a valid idempotency measure |
-| 144-hour lookback, 3.1 s spacing | arXiv visibility lags submission by up to ~78 h; config rejects anything under 3.0 s |
-| Newest version wins in silver | otherwise a revision leaves a stale author list — measured at 6 gained / 1 lost |
+| Fingerprint entries, not page bytes | raw responses embed the request time; only entries say whether the data changed |
+| 144-hour lookback, 3.1 s between requests | arXiv visibility lags submission by up to ~78 h; config rejects anything under 3.0 s |
+| Newest version wins in silver | otherwise a revision leaves a stale author list (measured: 6 gained, 1 lost) |
 | Circuit breaker at 5 % bad records | fail the build and write nothing, rather than publish a partial corpus |
-| `text_hash(title, abstract)` | the embedded text is the searchable text; metadata churn must not cost a vector |
-| Model pinned by fingerprint | an unpinned upgrade is a silent change in every result |
-| Gate inside the DAG | a corpus that cannot answer author queries must fail at load, not at query time |
-| bge-small over MiniLM | MiniLM's 256-token window silently discarded ~33 % of every abstract; bge covers it at 512 tokens, same 384 dims |
-| Query instruction on the query side only | bge is trained that way; documents must never receive it, so it is applied at one call site |
-| Query prefix kept out of the fingerprint | it changes nothing in the table; including it would force a pointless full re-embed |
-| RRF fusion built, not the default | `mode=hybrid` measured neutral-to-negative (rank 16 → 18): the strict-AND keyword arm returns ~2 rows on long queries, too few to fuse |
-| Reranker built, off by default; chunking not built | the cross-encoder demoted the target (16 → 41, +1.75 s); chunking addresses a different failure and is unmeasured |
+| `text_hash(title, abstract)` | the embedded text is the searchable text; metadata changes must not cost a vector |
+| Model pinned by fingerprint | an unpinned upgrade silently changes every result |
+| bge-small over MiniLM | MiniLM's 256-token window dropped about a third of every abstract; bge reads 512 tokens at the same 384 dimensions |
+| Query instruction on queries only | bge is trained that way; documents never receive it, so it is applied in one place |
+| Query instruction kept out of the fingerprint | it changes nothing stored; including it would force a pointless re-embed |
+| Hybrid built, not the default | measured as a tie with vector at about 7× the latency |
+| Reranker built, off by default | a cross-encoder moved a target from rank 16 to 41 and added 1.75 s |
+| Chunking not built | it addresses papers that never reach the top 100, and costs about 40 minutes of re-embedding per attempt |
 
 </details>
 
 ## Operations
 
 <details>
-<summary><b>The things that broke, and the rule each one produced</b> — click to expand</summary>
+<summary><b>Backups, the run ledger, gold tables, and lessons from incidents</b></summary>
 
 <br/>
 
-| symptom | rule |
+**Never run `docker compose down -v` or `docker volume prune` on the real stack.** The volumes hold
+the corpus. (`make reset` does exactly that, which is why it says so.)
+
+**Backups are tested, not assumed.** `make backup` dumps `docpulse_embed` to `~/docpulse-backups/`
+with a sidecar of row counts, fingerprints and SHA-256, keeping 7. `make restore-drill` restores
+the newest dump into a scratch database and fails unless counts, fingerprints and a
+nearest-neighbour query match the sidecar. Both run from cron, and a watchdog alerts when either
+is stale or failing. They live on the same disk as the database, so they protect against
+mistakes, not disk loss.
+
+**Every run is in one ledger.** The `pipeline_runs` table holds DAG runs, embedder builds,
+backups, drills and failed timer runs. `make success-rate SINCE=2026-12-06` prints the success
+rate per job, always with its time window and run count.
+
+**Gold tables are rebuilt, not live.** `make gold` runs `dbt build` over the `gold` schema: papers
+per topic per week, trending title terms, per-paper novelty and daily run metrics, then 21 tests.
+
+| what went wrong | the rule it produced |
 |---|---|
-| `paper_meta does not exist` while the API answered fine | the live database is **`docpulse_embed`**, not `docpulse` |
-| Postgres down 11 h with the API container `Up`; two containers dead 37 h unnoticed | container status says nothing about the database — `restart: unless-stopped` on the four long-lived services, `/health` for the truth |
-| A run frozen for two days | a **paused DAG does not schedule task instances either** — unpausing resumed at the exact task it stopped on |
-| `docker cp` into `./src` failed | the mount is **read-only**; new files need `chcon -t container_file_t` |
-| `SignatureDoesNotMatch` from a host shell | run S3-facing code through `dc run`; host credentials or clock, not the pipeline |
-| a model quietly kept 256 tokens while config said 4,000 chars | **truncation is silent** — check `max_seq_length` on any model change |
-| the repo could not rebuild its own vectors | the embedding operating point lived only in the untracked `.env`; it is now in `.env.example`, and `tests/test_env_example.py` fails if it goes missing |
-
-**Never `dc down -v`, never `docker volume prune`.** The volumes are the corpus.
-
-**Backups are tested, not assumed.** `scripts/backup.sh` (nightly) dumps `docpulse_embed` to
-`~/docpulse-backups/` with a `.meta` sidecar of row counts, fingerprints and sha256, keeping 7.
-`scripts/restore_drill.sh` (weekly) restores the newest dump into a scratch database and fails
-unless counts, fingerprints and a nearest-neighbour query match the sidecar. The watchdog
-alerts when either is stale or failing. Both live on the same disk as the database: they
-protect against mistakes, not against losing the disk. The object store (bronze XML, silver
-Parquet) is not covered; it can be re-harvested, at arXiv's politeness rate.
-
-**Every run is in one ledger.** `pipeline_runs` holds the DAG's runs (synced hourly from
-Airflow, with papers added), embedder builds (with estimated seconds saved by skipping),
-backups, drills and failed timer ticks. `scripts/success_rate.sh` prints the success rate per
-job, and refuses to print it without its window and denominator. The watchdog also reads the
-DAG's run history directly, because papers == vectors stays true when both stop growing.
-
-**Gold tables are rebuilt, not live.** `scripts/gold_build.sh` (or `make gold`) runs `dbt
-build` over the `gold` schema: papers per topic per week, title terms trending between the
-last two fortnights (log-odds z with a Bonferroni flag; on current data no term clears it),
-per-paper novelty and per-day run metrics, then 21 tests. It is cron-ready (`30 4 * * *`,
-after the ingest and embedding) and records job `gold` in the ledger; until it is scheduled
-the tables are as old as their last manual build.
+| `paper_meta does not exist` while the API answered fine | the live database is `docpulse_embed`, not `docpulse` |
+| Postgres down 11 h while its API container showed `Up` | container status says nothing about the database; ask `/readyz` |
+| a run frozen for two days | a paused DAG does not run its tasks either; unpausing resumed where it stopped |
+| a model quietly kept 256 tokens while config said 4,000 characters | truncation is silent; check `max_seq_length` on any model change |
+| the repo could not rebuild its own vectors | the embedding settings lived only in the untracked `.env`; they are now in `.env.example`, and a test fails if they go missing |
 
 </details>
 
 ## Repository map
 
 <details>
-<summary><b>Where everything lives</b> — click to expand</summary>
+<summary><b>Where everything lives</b></summary>
 
 <br/>
 
 ```
+src/docpulse/         ingest, silver, embed and search packages
 dags/                 the Airflow DAG
-src/docpulse/         bronze, silver, embed, search packages
-tests/                unit and DB-backed tests
-contracts/            the YAML contract for silver
-dbt/                  the gold layer: dbt models, stop-list seed, tests
-docker/               airflow and embed images
-eval/                 golden question sets (JSON, corpus-derived)
-docs/                 architecture diagram, results chart
-scripts/              the embed timer, watchdog, stack check, evaluation, schema tools
-scripts/history/      one-shot patch appliers, kept as a record
-EVIDENCE.md           every claim, with the command behind it
+tests/                unit tests and database-backed tests
+contracts/            the silver data contract and the /v1 OpenAPI snapshot
+docker/               the Airflow, embedder and search images, and compose files
+make/                 Makefiles for the embed, search and operations targets
+dbt/                  the gold layer: models, seed and tests
+eval/                 query sets, baselines for make eval, the E1 pre-registration
+demo/                 the demo corpus manifest (URL and SHA-256 of the release asset)
+scripts/              timers, watchdog, backups, eval, demo export and load
+docs/                 architecture diagram, eval write-ups, day-by-day journal
 EVAL.md               retrieval quality per query type, including the failures
-docs/journal/         day-by-day narratives and checkpoints
+EVIDENCE.md           every claim, with the command behind it
 ```
 
 </details>
 
-## Tests
+## Development
 
 ```bash
-PYTHONPATH=src python3 -m pytest -q      # 496 pass, 8 DB tests skip without DOCPULSE_TEST_PG_DSN (CI runs all 504: see the badge)
-ruff check . && ruff format --check .  # clean; same as make lint and CI
+make test
 ```
 
-DB-backed suites run against a scratch `docpulse_test` database, so they never touch the corpus.
+```bash
+make lint
+```
 
----
-
-<div align="center">
-<sub>Built as a pipeline with a paper trail: <a href="EVIDENCE.md">EVIDENCE.md</a> · <a href="EVAL.md">EVAL.md</a> · numbers measured on up to 23,161 real arXiv papers</sub>
-</div>
+Locally 555 tests pass and 8 skip: the skipped ones need a scratch Postgres
+(`DOCPULSE_TEST_PG_DSN`) and never touch the corpus. CI runs all 563, plus `ruff check` and
+`ruff format --check`, and publishes the search image to
+[GHCR](https://github.com/SavageVoid/paperScout/pkgs/container/docpulse-search) on every push to
+`main`.

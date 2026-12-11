@@ -238,6 +238,35 @@ result appended after it. Hybrid loses 2 phrase queries net to keyword (the rule
 Against vector alone, hybrid would win 34-0 on phrase and lose 4-3 on paraphrase, at 7x the
 latency on long queries; whether that makes it the better default is a separate experiment.
 
+## Demo corpus and the regression gate (`make eval`, 2026-12-11)
+
+The demo corpus is 4,160 papers: the 160 targets of both query sets plus 4,000 others chosen by
+a fixed hash ([`demo/manifest.json`](demo/manifest.json)). Anyone can load it with `make demo`.
+These are the committed baselines in [`eval/baselines/`](eval/baselines/), model
+`7e978d0139627414`, query instruction on. They are not comparable with the full-corpus tables
+in this file: a smaller corpus has fewer near neighbours, so scores run higher.
+
+| set | kind | vector recall@10 / MRR | keyword recall@10 / MRR |
+|---|---|---|---|
+| golden | title | 1.000 / 1.000 | 1.000 / 1.000 |
+| golden | phrase | 0.550 / 0.384 | 1.000 / 0.988 |
+| golden | author (author search) | 1.000 / 0.926 | |
+| paraphrase100 | easy (34) | 1.000 / 0.949 | 1.000 / 0.842 |
+| paraphrase100 | med (33) | 0.818 / 0.626 | 0.667 / 0.509 |
+| paraphrase100 | hard (33) | 0.727 / 0.555 | 0.485 / 0.358 |
+
+`make eval` reruns both sets against the API and compares each kind and mode with its baseline
+(`compare_eval.py --fail-on-regression`). Rule, fixed before any run: exit 1 if a group has more
+queries lost than gained with exact two-sided McNemar p < 0.05; exit 2 if the runs are not
+comparable (different corpus or model, request errors, unpaired queries).
+
+Measured on the demo stack: the same build twice exits 0. With the query instruction off,
+phrase/vector lost 7 queries and gained 1 (recall@10 0.550 to 0.450, two-sided p = 0.070) and
+nothing else moved significantly, so the gate passes it. A one-sided test would give p = 0.035;
+it was not adopted, because switching tests after seeing the result is the post-hoc choice the
+pre-stated rule exists to prevent. The failing path is covered by synthetic runs in
+`tests/test_compare_eval.py`.
+
 ## Paraphrase tier, n = 100 (P2-5, 2026-12-06)
 
 [`eval/paraphrase100.json`](eval/paraphrase100.json): 100 papers drawn by a fixed hash, one
