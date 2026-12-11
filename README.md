@@ -357,7 +357,7 @@ Nobody touched anything between the first line and the last. The gap in the midd
 | `docker cp` into `./src` failed | the mount is **read-only**; new files need `chcon -t container_file_t` |
 | `SignatureDoesNotMatch` from a host shell | run S3-facing code through `dc run`; host credentials or clock, not the pipeline |
 | a model quietly kept 256 tokens while config said 4,000 chars | **truncation is silent** — check `max_seq_length` on any model change |
-| the repo could not rebuild its own vectors | the embedding operating point lives in `.env`, which is untracked — mirror it in `.env.example` |
+| the repo could not rebuild its own vectors | the embedding operating point lived only in the untracked `.env`; it is now in `.env.example`, and `tests/test_env_example.py` fails if it goes missing |
 
 **Never `dc down -v`, never `docker volume prune`.** The volumes are the corpus.
 
