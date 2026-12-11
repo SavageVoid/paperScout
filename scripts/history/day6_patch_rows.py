@@ -29,38 +29,38 @@ import sys
 
 TARGET = pathlib.Path("src/docpulse/search/db.py")
 
-SEARCH_OLD = '''       m.categories,
+SEARCH_OLD = """       m.categories,
        m.published,
        m.updated
-  FROM {table} e'''
+  FROM {table} e"""
 
-SEARCH_NEW = '''       m.categories,
+SEARCH_NEW = """       m.categories,
        m.published,
        m.updated,
        m.authors
-  FROM {table} e'''
+  FROM {table} e"""
 
-KEYWORD_OLD = '''SELECT m.arxiv_id, m.title, m.abstract, m.categories, m.published, m.updated,
+KEYWORD_OLD = """SELECT m.arxiv_id, m.title, m.abstract, m.categories, m.published, m.updated,
        m.version
-  FROM {meta} m'''
+  FROM {meta} m"""
 
-KEYWORD_NEW = '''SELECT m.arxiv_id, m.title, m.abstract, m.categories, m.published, m.updated,
+KEYWORD_NEW = """SELECT m.arxiv_id, m.title, m.abstract, m.categories, m.published, m.updated,
        m.version, m.authors
-  FROM {meta} m'''
+  FROM {meta} m"""
 
-PAPER_OLD = '''SELECT m.arxiv_id, m.title, m.abstract, m.categories, m.published, m.updated,
-       e.version, e.model_fp, (e.embedding IS NOT NULL) AS has_vector'''
+PAPER_OLD = """SELECT m.arxiv_id, m.title, m.abstract, m.categories, m.published, m.updated,
+       e.version, e.model_fp, (e.embedding IS NOT NULL) AS has_vector"""
 
-PAPER_NEW = '''SELECT m.arxiv_id, m.title, m.abstract, m.categories, m.published, m.updated,
+PAPER_NEW = """SELECT m.arxiv_id, m.title, m.abstract, m.categories, m.published, m.updated,
        m.authors,
-       e.version, e.model_fp, (e.embedding IS NOT NULL) AS has_vector'''
+       e.version, e.model_fp, (e.embedding IS NOT NULL) AS has_vector"""
 
-RESULT_OLD = '''            "version": row.get("version"),
-            "score": round(float(row["score"]), 6),'''
+RESULT_OLD = """            "version": row.get("version"),
+            "score": round(float(row["score"]), 6),"""
 
-RESULT_NEW = '''            "version": row.get("version"),
+RESULT_NEW = """            "version": row.get("version"),
             "authors": row.get("authors") or [],
-            "score": round(float(row["score"]), 6),'''
+            "score": round(float(row["score"]), 6),"""
 
 EDITS = (
     ("vector SQL selects m.authors", SEARCH_OLD, SEARCH_NEW),

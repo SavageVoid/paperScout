@@ -17,6 +17,7 @@ reflow your file and destroy the comments that document why each choice exists.
 Anything it cannot insert safely (e.g. a searchapi block that already has its
 own depends_on) is reported and left alone.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -161,8 +162,11 @@ def main() -> int:
         for n in notes:
             print(f"  {n}")
         diff = difflib.unified_diff(
-            old.splitlines(keepends=True), new.splitlines(keepends=True),
-            fromfile=f"a/{rel}", tofile=f"b/{rel}", n=3,
+            old.splitlines(keepends=True),
+            new.splitlines(keepends=True),
+            fromfile=f"a/{rel}",
+            tofile=f"b/{rel}",
+            n=3,
         )
         sys.stdout.writelines(diff)
         if args.apply:

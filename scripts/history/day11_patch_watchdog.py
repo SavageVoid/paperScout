@@ -18,6 +18,7 @@ Two new signals, both cheap:
 Idempotent: refuses if the marker is already present, refuses if the anchor is
 missing, and prints every line it changes before writing.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -25,14 +26,14 @@ import pathlib
 
 TARGET = pathlib.Path("scripts/watchdog.sh")
 
-OLD = '''if [ ! -f "$EMBED_LOG" ]; then
+OLD = """if [ ! -f "$EMBED_LOG" ]; then
     p+=("timer-never-ran")
 else
     age_m=$(( ($(date +%s) - $(stat -c %Y "$EMBED_LOG")) / 60 ))
     [ "$age_m" -ge "$TIMER_M" ] && p+=("timer-stale: last write ${age_m}m ago")
-fi'''
+fi"""
 
-NEW = '''STATUS=${DOCPULSE_TIMER_STATUS:-logs/embed_new.status}
+NEW = """STATUS=${DOCPULSE_TIMER_STATUS:-logs/embed_new.status}
 if [ ! -f "$EMBED_LOG" ]; then
     p+=("timer-never-ran")
 else
@@ -52,7 +53,7 @@ else
             *[Ee]rror*|*Traceback*) p+=("timer-failing: ${last:0:120}") ;;
         esac
     fi
-fi'''
+fi"""
 
 
 def main() -> int:

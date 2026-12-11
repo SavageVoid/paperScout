@@ -97,8 +97,7 @@ class ExactArmTests(unittest.TestCase):
     def test_authors_are_returned_in_their_original_order(self):
         cur = FakeCursor([[hit(authors=["Randall Balestriero", "Yann LeCun"])]])
         found = search_author(cur, "Yann LeCun")
-        self.assertEqual(found["rows"][0]["authors"],
-                         ["Randall Balestriero", "Yann LeCun"])
+        self.assertEqual(found["rows"][0]["authors"], ["Randall Balestriero", "Yann LeCun"])
 
 
 class PartialFallbackTests(unittest.TestCase):
@@ -164,8 +163,7 @@ class SafetyTests(unittest.TestCase):
 
     def test_filters_are_bound(self):
         cur = FakeCursor([[hit()]])
-        search_author(cur, "Yann LeCun", category="cs.LG",
-                      since="2026-01-01", until="2026-11-01", limit=5)
+        search_author(cur, "Yann LeCun", category="cs.LG", since="2026-01-01", until="2026-11-01", limit=5)
         params = cur.calls[0][1]
         self.assertEqual(params["category"], "cs.LG")
         self.assertEqual(params["since"], "2026-01-01")

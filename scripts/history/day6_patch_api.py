@@ -25,29 +25,29 @@ import pathlib
 import sys
 
 TARGET = pathlib.Path("src/docpulse/search/api.py")
-APPLIED_MARKER = 'author: str | None = Query(None'
+APPLIED_MARKER = "author: str | None = Query(None"
 
-PARAMS_OLD = '''        q: str = Query(..., min_length=MIN_QUERY_CHARS, max_length=MAX_QUERY_CHARS),'''
+PARAMS_OLD = """        q: str = Query(..., min_length=MIN_QUERY_CHARS, max_length=MAX_QUERY_CHARS),"""
 
-PARAMS_NEW = '''        q: str | None = Query(None, min_length=MIN_QUERY_CHARS, max_length=MAX_QUERY_CHARS),
-        author: str | None = Query(None, max_length=200, description="author name"),'''
+PARAMS_NEW = """        q: str | None = Query(None, min_length=MIN_QUERY_CHARS, max_length=MAX_QUERY_CHARS),
+        author: str | None = Query(None, max_length=200, description="author name"),"""
 
-GUARD_OLD = '''        text = normalise_query(q)
+GUARD_OLD = """        text = normalise_query(q)
         if not text:
-            raise HTTPException(status_code=422, detail="query is empty after trimming")'''
+            raise HTTPException(status_code=422, detail="query is empty after trimming")"""
 
-GUARD_NEW = '''        text = normalise_query(q or "")
+GUARD_NEW = """        text = normalise_query(q or "")
         wanted_author = " ".join((author or "").split())
         if not text and not wanted_author:
             # Neither was given, so there is nothing to search. A blank q with a
             # real author is fine: the author arm never looks at q.
             raise HTTPException(
                 status_code=422, detail="q or author is required (q cannot be blank)"
-            )'''
+            )"""
 
-BRANCH_OLD = '''        if mode == "keyword":'''
+BRANCH_OLD = """        if mode == "keyword":"""
 
-BRANCH_NEW = '''        author_info: dict[str, Any] | None = None
+BRANCH_NEW = """        author_info: dict[str, Any] | None = None
 
         if wanted_author:
             # A separate arm: "this person is in the author list" is a stronger
@@ -71,14 +71,14 @@ BRANCH_NEW = '''        author_info: dict[str, Any] | None = None
                 "key": found["key"],
                 "total_matches": found["total_matches"],
             }
-        elif mode == "keyword":'''
+        elif mode == "keyword":"""
 
-ECHO_OLD = '''            "min_score": min_score,
-            "keyword": keyword_info,'''
+ECHO_OLD = """            "min_score": min_score,
+            "keyword": keyword_info,"""
 
-ECHO_NEW = '''            "min_score": min_score,
+ECHO_NEW = """            "min_score": min_score,
             "keyword": keyword_info,
-            "author": author_info,'''
+            "author": author_info,"""
 
 EDITS = (
     ("q optional, author added", PARAMS_OLD, PARAMS_NEW),

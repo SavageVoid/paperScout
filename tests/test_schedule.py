@@ -17,10 +17,14 @@ class CutoffTests(unittest.TestCase):
 
     def test_skipped_announcement_day_is_ignored(self):
         self.assertEqual(latest_announced_cutoff(z(2026, 10, 29, 18, 24)), z(2026, 10, 27, 18, 0))
-        self.assertEqual(latest_announced_cutoff(z(2026, 10, 29, 18, 24), skipped=frozenset()), z(2026, 10, 28, 18, 0))
+        self.assertEqual(
+            latest_announced_cutoff(z(2026, 10, 29, 18, 24), skipped=frozenset()), z(2026, 10, 28, 18, 0)
+        )
 
     def test_just_before_and_after_an_announcement(self):
-        self.assertEqual(latest_announced_cutoff(z(2026, 10, 29, 23, 59)), z(2026, 10, 27, 18, 0))  # Wed skipped
+        self.assertEqual(
+            latest_announced_cutoff(z(2026, 10, 29, 23, 59)), z(2026, 10, 27, 18, 0)
+        )  # Wed skipped
         self.assertEqual(latest_announced_cutoff(z(2026, 10, 30, 0, 0)), z(2026, 10, 29, 18, 0))
 
     def test_weekend_still_points_at_thursday_cutoff(self):
@@ -30,7 +34,9 @@ class CutoffTests(unittest.TestCase):
     def test_sunday_announcement_covers_friday_cutoff_across_dst_change(self):
         # DST ends Sun 1 Nov 2026. Sun 20:00 EST = Mon 01:00 UTC.
         self.assertEqual(latest_announced_cutoff(z(2026, 11, 1, 23, 59)), z(2026, 10, 29, 18, 0))
-        self.assertEqual(latest_announced_cutoff(z(2026, 11, 2, 1, 0)), z(2026, 10, 30, 18, 0))  # Fri 14:00 EDT
+        self.assertEqual(
+            latest_announced_cutoff(z(2026, 11, 2, 1, 0)), z(2026, 10, 30, 18, 0)
+        )  # Fri 14:00 EDT
 
     def test_monday_announcement_in_winter_time(self):
         # Mon 20:00 EST = Tue 01:00 UTC; Monday cutoff 14:00 EST = 19:00 UTC
@@ -70,7 +76,9 @@ class FreshnessTests(unittest.TestCase):
 
     def test_api_grace_period_right_after_an_announcement(self):
         # 01:00Z Fri, one hour after Thu's announcement: previous cycle is still acceptable
-        f = freshness(z(2026, 10, 27, 17, 59, 59), z(2026, 10, 30, 1, 0))  # 1 h after the deferred announcement
+        f = freshness(
+            z(2026, 10, 27, 17, 59, 59), z(2026, 10, 30, 1, 0)
+        )  # 1 h after the deferred announcement
         self.assertFalse(f["behind_schedule"])
 
     def test_no_entries_is_behind(self):

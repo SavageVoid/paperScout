@@ -31,18 +31,14 @@ class VectorLiteralTests(unittest.TestCase):
 
 class SqlRenderTests(unittest.TestCase):
     def test_search_sql_uses_day3s_id_column(self):
-        sql = search_db.SEARCH_SQL.format(
-            table="paper_embeddings", meta="paper_meta", idcol="paper_id"
-        )
+        sql = search_db.SEARCH_SQL.format(table="paper_embeddings", meta="paper_meta", idcol="paper_id")
         self.assertIn("e.paper_id AS arxiv_id", sql)
         self.assertIn("m.arxiv_id = e.paper_id", sql)
         self.assertNotIn("e.arxiv_id", sql)
         self.assertNotIn("{", sql)  # every placeholder was filled
 
     def test_paper_sql_uses_day3s_id_column(self):
-        sql = search_db.PAPER_SQL.format(
-            table="paper_embeddings", meta="paper_meta", idcol="paper_id"
-        )
+        sql = search_db.PAPER_SQL.format(table="paper_embeddings", meta="paper_meta", idcol="paper_id")
         self.assertIn("e.paper_id = m.arxiv_id", sql)
         self.assertNotIn("{", sql)
 

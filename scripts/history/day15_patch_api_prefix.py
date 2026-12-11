@@ -21,6 +21,7 @@ run is a no-op:
   3. the vector arm honours it
   4. the echo reports what was actually sent to the encoder
 """
+
 from __future__ import annotations
 
 import argparse
@@ -34,87 +35,87 @@ HUNKS: list[tuple[str, str, str]] = [
     # 1. the parameter
     (
         "prefix: bool = Query(",
-        '''        rerank: bool = Query(
+        """        rerank: bool = Query(
             False, description="re-score the top candidates with a cross-encoder"
-        ),''',
-        '''        rerank: bool = Query(
+        ),""",
+        """        rerank: bool = Query(
             False, description="re-score the top candidates with a cross-encoder"
         ),
         prefix: bool = Query(
             True, description="apply the bge query instruction before encoding"
-        ),''',
+        ),""",
     ),
     # 2. the hybrid arm -- the actual bug
     (
-        '''                vector = query_encoder.encode(
+        """                vector = query_encoder.encode(
                     f"{QUERY_PREFIX}{text}" if prefix else text
                 )
             except Exception as exc:  # pragma: no cover - model failure
                 raise HTTPException(
                     status_code=503, detail=f"encoder failed: {exc}"
                 ) from exc
-            # Both arms get the same width''',
-        '''                vector = query_encoder.encode(text)
+            # Both arms get the same width""",
+        """                vector = query_encoder.encode(text)
             except Exception as exc:  # pragma: no cover - model failure
                 raise HTTPException(
                     status_code=503, detail=f"encoder failed: {exc}"
                 ) from exc
-            # Both arms get the same width''',
-        '''                vector = query_encoder.encode(
+            # Both arms get the same width""",
+        """                vector = query_encoder.encode(
                     f"{QUERY_PREFIX}{text}" if prefix else text
                 )
             except Exception as exc:  # pragma: no cover - model failure
                 raise HTTPException(
                     status_code=503, detail=f"encoder failed: {exc}"
                 ) from exc
-            # Both arms get the same width''',
+            # Both arms get the same width""",
     ),
     # 3. the vector arm
     (
-        '''                vector = query_encoder.encode(
+        """                vector = query_encoder.encode(
                     f"{QUERY_PREFIX}{text}" if prefix else text
                 )
             except Exception as exc:  # pragma: no cover - model failure
                 raise HTTPException(
                     status_code=503, detail=f"encoder failed: {exc}"
                 ) from exc
-            # sort=updated re-orders''',
-        '''                vector = query_encoder.encode(f"{QUERY_PREFIX}{text}")
+            # sort=updated re-orders""",
+        """                vector = query_encoder.encode(f"{QUERY_PREFIX}{text}")
             except Exception as exc:  # pragma: no cover - model failure
                 raise HTTPException(
                     status_code=503, detail=f"encoder failed: {exc}"
                 ) from exc
-            # sort=updated re-orders''',
-        '''                vector = query_encoder.encode(
+            # sort=updated re-orders""",
+        """                vector = query_encoder.encode(
                     f"{QUERY_PREFIX}{text}" if prefix else text
                 )
             except Exception as exc:  # pragma: no cover - model failure
                 raise HTTPException(
                     status_code=503, detail=f"encoder failed: {exc}"
                 ) from exc
-            # sort=updated re-orders''',
+            # sort=updated re-orders""",
     ),
     # 4. the echo
     (
         '"query_prefix": {',
-        '''            "fusion": fusion_info,''',
-        '''            "fusion": fusion_info,
+        """            "fusion": fusion_info,""",
+        """            "fusion": fusion_info,
             "query_prefix": {
                 "applied": bool(prefix),
                 "text": QUERY_PREFIX if prefix else "",
-            },''',
+            },""",
     ),
 ]
 
 # if the hybrid patch was never applied, hang the echo off min_score instead
 FALLBACK = (
     '"query_prefix": {',
-    '''            "min_score": min_score,''',
-    '''            "min_score": min_score,
+    """            "min_score": min_score,""",
+    """            "min_score": min_score,
             "query_prefix": {
                 "applied": bool(prefix),
                 "text": QUERY_PREFIX if prefix else "",
-            },''',
+            },""",
 )
 
 

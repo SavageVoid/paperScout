@@ -78,12 +78,9 @@ guarantees every `paper_meta` row is present and gated; it does not guarantee a 
 
 """
 
-CLAIM_ROWS_ANCHOR = (
-    "| \"Pipeline success rate\" | No measured series; early runs failed for bugs now fixed |"
-)
+CLAIM_ROWS_ANCHOR = '| "Pipeline success rate" | No measured series; early runs failed for bugs now fixed |'
 CLAIM_ROWS_NEW = (
-    CLAIM_ROWS_ANCHOR
-    + "\n| \"The DAG produces embeddings\" | It deliberately stops at `check_meta`; "
+    CLAIM_ROWS_ANCHOR + '\n| "The DAG produces embeddings" | It deliberately stops at `check_meta`; '
     "vectors come from `make embed` in the embedder image |"
 )
 
@@ -92,8 +89,7 @@ REVERIFY_ANCHOR = (
     'n_skipped, seconds from embedding_runs order by started_at desc limit 2"'
 )
 REVERIFY_NEW = (
-    REVERIFY_ANCHOR
-    + "\ndc run --rm --entrypoint python airflow-scheduler -c \"from docpulse.silver.load "
+    REVERIFY_ANCHOR + '\ndc run --rm --entrypoint python airflow-scheduler -c "from docpulse.silver.load '
     "import _connect; c = _connect(); cur = c.cursor(); cur.execute('select (select "
     "count(*) from paper_meta) as papers, (select count(*) from paper_embeddings) as "
     "embeddings'); print(cur.fetchone())\""

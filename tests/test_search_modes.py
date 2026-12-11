@@ -56,13 +56,11 @@ class UpdatedOrderTests(unittest.TestCase):
     def test_ties_keep_their_similarity_order(self):
         same = datetime(2026, 10, 28, tzinfo=timezone.utc)
         rows = [row("first", updated=same), row("second", updated=same)]
-        self.assertEqual([r["arxiv_id"] for r in order_by_updated(rows, 2)],
-                         ["first", "second"])
+        self.assertEqual([r["arxiv_id"] for r in order_by_updated(rows, 2)], ["first", "second"])
 
     def test_limit_truncates_after_ordering(self):
         new = datetime(2026, 10, 28, tzinfo=timezone.utc)
-        rows = [row("old", updated=datetime(2025, 1, 1, tzinfo=timezone.utc)),
-                row("new", updated=new)]
+        rows = [row("old", updated=datetime(2025, 1, 1, tzinfo=timezone.utc)), row("new", updated=new)]
         self.assertEqual([r["arxiv_id"] for r in order_by_updated(rows, 1)], ["new"])
 
 
@@ -84,8 +82,10 @@ class MinScoreTests(unittest.TestCase):
         self.assertEqual(len(apply_min_score([{"arxiv_id": "a", "score": "0.9"}], 0.5)), 1)
 
     def test_zero_floor_drops_everything_negative(self):
-        self.assertEqual(apply_min_score([row("a", -0.2), row("b", 0.0)], 0.0),
-                         [{"arxiv_id": "b", "score": 0.0, "updated": None}])
+        self.assertEqual(
+            apply_min_score([row("a", -0.2), row("b", 0.0)], 0.0),
+            [{"arxiv_id": "b", "score": 0.0, "updated": None}],
+        )
 
 
 class MergeTests(unittest.TestCase):
@@ -127,8 +127,11 @@ class MergeTests(unittest.TestCase):
 
 class ReportTests(unittest.TestCase):
     def test_strict_reports_how_many_were_exact(self):
-        found = {"mode": "strict", "stems": ["bert", "mask"],
-                 "rows": [{"arxiv_id": "a", "coverage": 2, "total": 2}]}
+        found = {
+            "mode": "strict",
+            "stems": ["bert", "mask"],
+            "rows": [{"arxiv_id": "a", "coverage": 2, "total": 2}],
+        }
         report = keyword_report(found, [{"arxiv_id": "a"}])
         self.assertEqual(report["mode"], "strict")
         self.assertEqual(report["n_exact"], 1)
@@ -136,16 +139,16 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(report["coverage"][0]["matched"], 2)
 
     def test_relaxed_never_claims_an_exact_match(self):
-        found = {"mode": "relaxed", "stems": ["bert"],
-                 "rows": [{"arxiv_id": "a", "coverage": 1, "total": 3}]}
+        found = {"mode": "relaxed", "stems": ["bert"], "rows": [{"arxiv_id": "a", "coverage": 1, "total": 3}]}
         report = keyword_report(found, [{"arxiv_id": "a"}])
         self.assertEqual(report["mode"], "relaxed")
         self.assertEqual(report["n_exact"], 0)
 
     def test_empty_result(self):
         report = keyword_report({"mode": "empty", "stems": [], "rows": []}, [])
-        self.assertEqual(report, {"mode": "empty", "stems": [], "n_exact": 0,
-                                  "n_returned": 0, "coverage": []})
+        self.assertEqual(
+            report, {"mode": "empty", "stems": [], "n_exact": 0, "n_returned": 0, "coverage": []}
+        )
 
     def test_missing_keys_do_not_raise(self):
         report = keyword_report({}, [])

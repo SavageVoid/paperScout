@@ -89,23 +89,28 @@ def main(argv: list[str] | None = None) -> int:
                 stems = result["stems"]
                 mode = result["mode"]
                 print(f"=== {query!r}")
-                print(f"    stems    {' | '.join(stems) if stems else '(none)'}   "
-                      f"({len(stems)} term(s))")
+                print(f"    stems    {' | '.join(stems) if stems else '(none)'}   ({len(stems)} term(s))")
                 label = {"strict": "strict ", "relaxed": "relaxed", "empty": "empty  "}[mode]
-                print(f"    {label}  {len(rows):2d} row(s)   {ms:7.2f} ms"
-                      + ("" if mode != "relaxed" else "   (strict found nothing)"))
+                print(
+                    f"    {label}  {len(rows):2d} row(s)   {ms:7.2f} ms"
+                    + ("" if mode != "relaxed" else "   (strict found nothing)")
+                )
                 for rank, hit in enumerate(rows[: args.show], start=1):
-                    print(f"    #{rank}  {hit['arxiv_id']:<12} "
-                          f"{hit['coverage']}/{hit['total']}  {(hit['title'] or '')[:58]}")
+                    print(
+                        f"    #{rank}  {hit['arxiv_id']:<12} "
+                        f"{hit['coverage']}/{hit['total']}  {(hit['title'] or '')[:58]}"
+                    )
                 print("")
-                report.append({
-                    "query": query,
-                    "mode": mode,
-                    "stems": stems,
-                    "ms": round(ms, 2),
-                    "n": len(rows),
-                    "rows": rows[: args.show],
-                })
+                report.append(
+                    {
+                        "query": query,
+                        "mode": mode,
+                        "stems": stems,
+                        "ms": round(ms, 2),
+                        "n": len(rows),
+                        "rows": rows[: args.show],
+                    }
+                )
 
             # Is the GIN index dead weight at this size, or just not chosen? Ask the
             # planner directly, with the same query, seq scans disabled.
@@ -123,8 +128,7 @@ def main(argv: list[str] | None = None) -> int:
                     plan = [r[0] for r in cur.fetchall()]
                     ms = (time.perf_counter() - started) * 1000
                     index = any("Index Scan" in line for line in plan)
-                    print(f"   {label:<12} index scan: {'yes' if index else 'no ':<4} "
-                          f"{ms:7.2f} ms")
+                    print(f"   {label:<12} index scan: {'yes' if index else 'no ':<4} {ms:7.2f} ms")
                     for line in plan:
                         if "Scan" in line or "Execution Time" in line:
                             print("      " + line.strip())
@@ -135,7 +139,8 @@ def main(argv: list[str] | None = None) -> int:
     # are present, so the AND should have found it. This is how double stemming was
     # caught once; it must never fire again.
     contradictions = [
-        r["query"] for r in report
+        r["query"]
+        for r in report
         if r["mode"] == "relaxed" and any(h["coverage"] == h["total"] for h in r["rows"])
     ]
     if contradictions:
@@ -152,18 +157,17 @@ def main(argv: list[str] | None = None) -> int:
         sizes = [r["n"] for r in strict]
         short = [r for r in strict if r["n"] <= SHORT_ANSWER]
         print(f"  answer set sizes   {sorted(sizes)}")
-        print(f"  <= {SHORT_ANSWER} rows       {len(short)}/{len(strict)} "
-              f"(the exact-match experience)")
+        print(f"  <= {SHORT_ANSWER} rows       {len(short)}/{len(strict)} (the exact-match experience)")
         if not relaxed and all(s <= args.limit for s in sizes):
-            print("  note               every strict answer fit under --limit, so relaxed "
-                  "never had to run")
+            print("  note               every strict answer fit under --limit, so relaxed never had to run")
     if relaxed:
-        print(f"relaxed fallback     {len(relaxed)}: "
-              f"{[r['query'] for r in relaxed]}")
+        print(f"relaxed fallback     {len(relaxed)}: {[r['query'] for r in relaxed]}")
     if empty:
         print(f"no match at all      {len(empty)}: {[r['query'] for r in empty]}")
-        print("  (expected: this probe reads title+abstract only; authors live in"
-              " paper_meta.authors and are found with /search?author=)")
+        print(
+            "  (expected: this probe reads title+abstract only; authors live in"
+            " paper_meta.authors and are found with /search?author=)"
+        )
     times = {m: [r["ms"] for r in report if r["mode"] == m] for m in ("strict", "relaxed")}
     for mode, values in times.items():
         if values:

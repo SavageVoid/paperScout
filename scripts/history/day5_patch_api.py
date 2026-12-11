@@ -26,10 +26,10 @@ import sys
 TARGET = pathlib.Path("src/docpulse/search/api.py")
 APPLIED_MARKER = 'mode: str = Query("vector"'
 
-PARAMS_OLD = '''        include_abstract: bool = Query(False),
-    ) -> dict[str, Any]:'''
+PARAMS_OLD = """        include_abstract: bool = Query(False),
+    ) -> dict[str, Any]:"""
 
-PARAMS_NEW = '''        include_abstract: bool = Query(False),
+PARAMS_NEW = """        include_abstract: bool = Query(False),
         mode: str = Query("vector", description="vector | keyword"),
         sort: str = Query("relevance", description="relevance | updated"),
         min_score: float | None = Query(
@@ -45,9 +45,9 @@ PARAMS_NEW = '''        include_abstract: bool = Query(False),
             candidate_pool,
             order_by_updated,
         )
-'''
+"""
 
-BODY_OLD = '''        started = time.perf_counter()
+BODY_OLD = """        started = time.perf_counter()
         try:
             vector = query_encoder.encode(text)
         except Exception as exc:  # pragma: no cover - model failure
@@ -65,9 +65,9 @@ BODY_OLD = '''        started = time.perf_counter()
             )
         except Exception as exc:
             raise HTTPException(status_code=503, detail=f"database unavailable: {exc}") from exc
-'''
+"""
 
-BODY_NEW = '''        if mode not in MODES:
+BODY_NEW = """        if mode not in MODES:
             raise HTTPException(
                 status_code=422, detail=f"mode must be one of {', '.join(MODES)}"
             )
@@ -124,27 +124,27 @@ BODY_NEW = '''        if mode not in MODES:
             # A cosine floor means nothing to a ts_rank_cd score, so it is applied
             # to the vector arm only.
             rows = apply_min_score(rows, min_score)[:clamped]
-'''
+"""
 
-ECHO_OLD = '''        results = rows_to_results(rows, include_abstract=include_abstract)
+ECHO_OLD = """        results = rows_to_results(rows, include_abstract=include_abstract)
         return {
             "query": text,
-            "model": {'''
+            "model": {"""
 
-ECHO_NEW = '''        results = rows_to_results(rows, include_abstract=include_abstract)
+ECHO_NEW = """        results = rows_to_results(rows, include_abstract=include_abstract)
         return {
             "query": text,
             "mode": mode,
             "sort": sort,
-            "model": {'''
+            "model": {"""
 
-FLOOR_OLD = '''            "filters": {"category": category, "since": since, "until": until},
-            "n_returned": len(results),'''
+FLOOR_OLD = """            "filters": {"category": category, "since": since, "until": until},
+            "n_returned": len(results),"""
 
-FLOOR_NEW = '''            "filters": {"category": category, "since": since, "until": until},
+FLOOR_NEW = """            "filters": {"category": category, "since": since, "until": until},
             "min_score": min_score,
             "keyword": keyword_info,
-            "n_returned": len(results),'''
+            "n_returned": len(results),"""
 
 EDITS = (
     ("query parameters", PARAMS_OLD, PARAMS_NEW),

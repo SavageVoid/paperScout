@@ -94,12 +94,12 @@ def run(
                 # A missing table on a dry run is expected before the first build.
                 if dry_run:
                     existing = {}
-                    summary["warnings"].append(f"could not read existing state ({type(exc).__name__}); assuming empty")
+                    summary["warnings"].append(
+                        f"could not read existing state ({type(exc).__name__}); assuming empty"
+                    )
                 else:
                     raise
-        plan: Plan = build_plan(
-            silver.rows, existing, encoder.fingerprint, max_chars=settings.max_chars
-        )
+        plan: Plan = build_plan(silver.rows, existing, encoder.fingerprint, max_chars=settings.max_chars)
         summary["plan"] = plan.summary()
 
         targets = plan.targets
@@ -118,7 +118,7 @@ def run(
         db.ensure_model(encoder.info())
         if rebuild:
             dropped = 0
-            for fp in (list(others) + [encoder.fingerprint]):
+            for fp in list(others) + [encoder.fingerprint]:
                 dropped += db.delete_model_rows(fp)
             summary["n_dropped_for_rebuild"] = dropped
         elif others and settings.allow_model_change:
@@ -134,9 +134,7 @@ def run(
                 batch = targets[offset : offset + batch_size]
                 vectors = encoder.encode([t.text for t in batch])
                 if len(vectors) != len(batch):
-                    raise RuntimeError(
-                        f"encoder returned {len(vectors)} vectors for {len(batch)} texts"
-                    )
+                    raise RuntimeError(f"encoder returned {len(vectors)} vectors for {len(batch)} texts")
                 rows = [
                     (t.paper_id, t.version, t.text_hash, encoder.fingerprint, vec, t.chars)
                     for t, vec in zip(batch, vectors, strict=True)
@@ -147,9 +145,7 @@ def run(
         except Exception as exc:
             counters["n_failed"] = len(targets) - counters["n_embedded"]
             counters["seconds"] = round(time.monotonic() - started, 3)
-            db.finish_run(
-                run_id, "failed", counters, {"error": f"{type(exc).__name__}: {exc}"}
-            )
+            db.finish_run(run_id, "failed", counters, {"error": f"{type(exc).__name__}: {exc}"})
             summary.update(counters)
             summary["status"] = "failed"
             summary["error"] = f"{type(exc).__name__}: {exc}"

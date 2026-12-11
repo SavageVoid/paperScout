@@ -132,20 +132,14 @@ def create_app(
         from fastapi.encoders import jsonable_encoder
 
         report = _status_report()
-        return JSONResponse(
-            jsonable_encoder(report), status_code=200 if report["verdict"]["ok"] else 503
-        )
+        return JSONResponse(jsonable_encoder(report), status_code=200 if report["verdict"]["ok"] else 503)
 
     @app.get("/search")
     def search(
         q: str | None = Query(None, min_length=MIN_QUERY_CHARS, max_length=MAX_QUERY_CHARS),
         author: str | None = Query(None, max_length=200, description="author name"),
-        rerank: bool = Query(
-            False, description="re-score the top candidates with a cross-encoder"
-        ),
-        prefix: bool = Query(
-            True, description="apply the bge query instruction before encoding"
-        ),
+        rerank: bool = Query(False, description="re-score the top candidates with a cross-encoder"),
+        prefix: bool = Query(True, description="apply the bge query instruction before encoding"),
         limit: int | None = Query(None, ge=1),
         category: str | None = Query(None, max_length=64),
         since: str | None = Query(None, max_length=32, description="YYYY-MM-DD"),
@@ -153,9 +147,7 @@ def create_app(
         include_abstract: bool = Query(False),
         mode: str = Query("vector", description="vector | keyword"),
         sort: str = Query("relevance", description="relevance | updated"),
-        min_score: float | None = Query(
-            None, ge=-1.0, le=1.0, description="cosine floor, vector mode only"
-        ),
+        min_score: float | None = Query(None, ge=-1.0, le=1.0, description="cosine floor, vector mode only"),
     ) -> dict[str, Any]:
         # Imported here so this patch touches one region of the file instead of
         # also editing an import block it has never seen.
@@ -172,18 +164,12 @@ def create_app(
         if not text and not wanted_author:
             # Neither was given, so there is nothing to search. A blank q with a
             # real author is fine: the author arm never looks at q.
-            raise HTTPException(
-                status_code=422, detail="q or author is required (q cannot be blank)"
-            )
+            raise HTTPException(status_code=422, detail="q or author is required (q cannot be blank)")
 
         if mode not in MODES:
-            raise HTTPException(
-                status_code=422, detail=f"mode must be one of {', '.join(MODES)}"
-            )
+            raise HTTPException(status_code=422, detail=f"mode must be one of {', '.join(MODES)}")
         if sort not in SORTS:
-            raise HTTPException(
-                status_code=422, detail=f"sort must be one of {', '.join(SORTS)}"
-            )
+            raise HTTPException(status_code=422, detail=f"sort must be one of {', '.join(SORTS)}")
 
         started = time.perf_counter()
         clamped = settings.clamp_limit(limit)
@@ -205,9 +191,7 @@ def create_app(
                     until=until,
                 )
             except Exception as exc:
-                raise HTTPException(
-                    status_code=503, detail=f"database unavailable: {exc}"
-                ) from exc
+                raise HTTPException(status_code=503, detail=f"database unavailable: {exc}") from exc
             rows = found["rows"]
             mode = "author"
             author_info = {
@@ -223,13 +207,9 @@ def create_app(
             from .modes import fusion_report, rrf_fuse
 
             try:
-                vector = query_encoder.encode(
-                    f"{QUERY_PREFIX}{text}" if prefix else text
-                )
+                vector = query_encoder.encode(f"{QUERY_PREFIX}{text}" if prefix else text)
             except Exception as exc:  # pragma: no cover - model failure
-                raise HTTPException(
-                    status_code=503, detail=f"encoder failed: {exc}"
-                ) from exc
+                raise HTTPException(status_code=503, detail=f"encoder failed: {exc}") from exc
             # Both arms get the same width, or one arm simply sees more corpus
             # and wins by arithmetic rather than by being right.
             pool_width = candidate_pool(clamped)
@@ -251,9 +231,7 @@ def create_app(
                     sort="relevance",
                 )
             except Exception as exc:
-                raise HTTPException(
-                    status_code=503, detail=f"database unavailable: {exc}"
-                ) from exc
+                raise HTTPException(status_code=503, detail=f"database unavailable: {exc}") from exc
             rows = rrf_fuse(vector_rows, keyword_rows, limit=clamped)
             fusion_info = fusion_report(vector_rows, keyword_rows, rows)
             # No min_score here on purpose: a cosine floor cannot judge a rank
@@ -273,18 +251,12 @@ def create_app(
                     sort=sort,
                 )
             except Exception as exc:
-                raise HTTPException(
-                    status_code=503, detail=f"database unavailable: {exc}"
-                ) from exc
+                raise HTTPException(status_code=503, detail=f"database unavailable: {exc}") from exc
         else:
             try:
-                vector = query_encoder.encode(
-                    f"{QUERY_PREFIX}{text}" if prefix else text
-                )
+                vector = query_encoder.encode(f"{QUERY_PREFIX}{text}" if prefix else text)
             except Exception as exc:  # pragma: no cover - model failure
-                raise HTTPException(
-                    status_code=503, detail=f"encoder failed: {exc}"
-                ) from exc
+                raise HTTPException(status_code=503, detail=f"encoder failed: {exc}") from exc
             # sort=updated re-orders the most similar rows; it does not scan the
             # corpus by date, which would ignore the query entirely.
             # rerank widens the pool: the cross-encoder can only promote rows it
@@ -308,9 +280,7 @@ def create_app(
                     until=until,
                 )
             except Exception as exc:
-                raise HTTPException(
-                    status_code=503, detail=f"database unavailable: {exc}"
-                ) from exc
+                raise HTTPException(status_code=503, detail=f"database unavailable: {exc}") from exc
             if rerank:
                 scorer = get_scorer()
                 if scorer is None:
@@ -325,9 +295,7 @@ def create_app(
                 else:
                     # The abstract, because a cross-encoder's advantage is reading
                     # the document; titles alone throw most of it away.
-                    docs = [
-                        (row.get("abstract") or row.get("title") or "") for row in rows
-                    ]
+                    docs = [(row.get("abstract") or row.get("title") or "") for row in rows]
                     rerank_started = time.perf_counter()
                     scores: list[float] = []
                     try:
@@ -341,9 +309,7 @@ def create_app(
                             "applied": True,
                             "model": MODEL_NAME,
                             "n_in": n_in,
-                            "took_ms": round(
-                                (time.perf_counter() - rerank_started) * 1000, 1
-                            ),
+                            "took_ms": round((time.perf_counter() - rerank_started) * 1000, 1),
                             "movement": movement(rows),
                         }
             if sort == "updated":

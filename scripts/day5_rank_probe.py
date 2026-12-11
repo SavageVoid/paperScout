@@ -61,7 +61,8 @@ DEFAULT_QUERIES = (
 
 # Postgres' english config drops these anyway; stripping them here keeps the
 # document-frequency table readable ("for" is in 4,176 of 4,271 papers).
-STOPWORDS = frozenset("""
+STOPWORDS = frozenset(
+    """
 a about above after again against all also am an and any are as at be because been before
 being below between both but by can could did do does doing down during each few for from
 further had has have having he her here hers herself him himself his how i if in into is it
@@ -69,7 +70,8 @@ its itself just me more most my myself no nor not now of off on once only or oth
 ourselves out over own same she should so some such than that the their theirs them themselves
 then there these they this those through to too under until up very via was we were what when
 where which while who whom why will with would you your yours
-""".split())
+""".split()
+)
 
 MIN_TOKEN = 2
 MAX_DF_RATIO = 0.10  # a token in >10% of the corpus carries no discriminating power
@@ -88,8 +90,10 @@ SELECT e.paper_id AS arxiv_id, 1 - (e.embedding <=> %(vec)s::vector) AS score
 TSV = "to_tsvector('english', coalesce(m.title, '') || ' ' || coalesce(m.abstract, ''))"
 # Title in class A, abstract in class B: a query term found in the title is worth
 # more than the same term buried in the abstract.
-TSV_W = ("setweight(to_tsvector('english', coalesce(m.title, '')), 'A') || "
-         "setweight(to_tsvector('english', coalesce(m.abstract, '')), 'B')")
+TSV_W = (
+    "setweight(to_tsvector('english', coalesce(m.title, '')), 'A') || "
+    "setweight(to_tsvector('english', coalesce(m.abstract, '')), 'B')"
+)
 # {D, C, B, A}: abstract 0.3, title 1.0. A constant, never formatted.
 WEIGHTS = "'{0.05,0.2,0.3,1.0}'::float4[]"
 Q = "to_tsquery('english', %(tsq)s)"
@@ -259,8 +263,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--queries", nargs="*", default=None, help="override the built-in queries")
     parser.add_argument("--top", type=int, default=3, help="titles to print per arm")
     parser.add_argument("--fetch", type=int, default=20, help="rows pulled from each arm")
-    parser.add_argument("--max-df", type=float, default=MAX_DF_RATIO,
-                        help="drop tokens present in more than this fraction of the corpus")
+    parser.add_argument(
+        "--max-df",
+        type=float,
+        default=MAX_DF_RATIO,
+        help="drop tokens present in more than this fraction of the corpus",
+    )
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--explain", action="store_true", help="print the SQL and exit")
     args = parser.parse_args(argv)
@@ -385,18 +393,21 @@ def main(argv: list[str] | None = None) -> int:
 
             # ---- print
             print(f"=== {query!r}")
-            print("    df       " + "  ".join(
-                f"{t} {df[t]} ({df[t] / total:.1%})" for t in tokens))
-            print(f"    coverage papers matching all {len(tokens)}: {cov['full']}   "
-                  f"{len(tokens) - 1}: {cov['near']}   any: {cov['any']}   ({df_ms:.0f} ms)")
+            print("    df       " + "  ".join(f"{t} {df[t]} ({df[t] / total:.1%})" for t in tokens))
+            print(
+                f"    coverage papers matching all {len(tokens)}: {cov['full']}   "
+                f"{len(tokens) - 1}: {cov['near']}   any: {cov['any']}   ({df_ms:.0f} ms)"
+            )
             if anchored:
                 print("    anchors  " + ", ".join(f"{a}({df[a]})" for a in anchors))
             else:
                 print("    anchors  none - every query token is absent from the corpus")
             if dropped:
-                print("    pruned   dropped " + ", ".join(
-                    f"{t} ({df[t] / total:.0%})" for t in dropped)
-                    + f"   -> {' | '.join(kept)}")
+                print(
+                    "    pruned   dropped "
+                    + ", ".join(f"{t} ({df[t] / total:.0%})" for t in dropped)
+                    + f"   -> {' | '.join(kept)}"
+                )
             else:
                 print("    pruned   nothing dropped - same query as weighted")
             header = f"    {'arm':<9}{'n':>4}{'anchor@5':>10}{'top1':>8}{'top5':>8}{'ms':>9}"
@@ -405,42 +416,48 @@ def main(argv: list[str] | None = None) -> int:
                 arm = arms[name]
                 scores = arm["scores"]
                 rate = "-" if arm["anchor_at_5"] is None else f"{arm['anchor_at_5']}/5"
-                print(f"    {name:<9}{len(arm['ids']):>4}{rate:>10}"
-                      f"{(scores[0] if scores else 0.0):>8.3f}"
-                      f"{(scores[4] if len(scores) > 4 else 0.0):>8.3f}{arm['ms']:>9.0f}")
+                print(
+                    f"    {name:<9}{len(arm['ids']):>4}{rate:>10}"
+                    f"{(scores[0] if scores else 0.0):>8.3f}"
+                    f"{(scores[4] if len(scores) > 4 else 0.0):>8.3f}{arm['ms']:>9.0f}"
+                )
             for name in ("vector", "pruned"):
                 for rank, arxiv_id in enumerate(arms[name]["ids"][: args.top], start=1):
                     title = (titles.get(arxiv_id) or "")[:62]
                     print(f"    {name:<7}#{rank} {arxiv_id:<12} {title}")
             print("")
 
-            report.append({
-                "query": query,
-                "tokens": tokens,
-                "df": df,
-                "df_ratio": {t: round(df[t] / total, 4) for t in tokens},
-                "coverage": cov,
-                "anchors": anchors,
-                "kept": kept,
-                "dropped": dropped,
-                "arms": {
-                    name: {
-                        "n": len(arm["ids"]),
-                        "anchor_at_5": arm["anchor_at_5"],
-                        "top1": round(arm["scores"][0], 4) if arm["scores"] else None,
-                        "top5": round(arm["scores"][4], 4) if len(arm["scores"]) > 4 else None,
-                        "ms": round(arm["ms"], 1),
-                        "top": [{"id": i, "title": titles.get(i)} for i in arm["ids"][: args.top]],
-                    }
-                    for name, arm in arms.items()
-                },
-            })
+            report.append(
+                {
+                    "query": query,
+                    "tokens": tokens,
+                    "df": df,
+                    "df_ratio": {t: round(df[t] / total, 4) for t in tokens},
+                    "coverage": cov,
+                    "anchors": anchors,
+                    "kept": kept,
+                    "dropped": dropped,
+                    "arms": {
+                        name: {
+                            "n": len(arm["ids"]),
+                            "anchor_at_5": arm["anchor_at_5"],
+                            "top1": round(arm["scores"][0], 4) if arm["scores"] else None,
+                            "top5": round(arm["scores"][4], 4) if len(arm["scores"]) > 4 else None,
+                            "ms": round(arm["ms"], 1),
+                            "top": [{"id": i, "title": titles.get(i)} for i in arm["ids"][: args.top]],
+                        }
+                        for name, arm in arms.items()
+                    },
+                }
+            )
 
     # ---- summary
     judged = [r for r in report if r["anchors"]]
     absent = [r["query"] for r in report if r["tokens"] and not r["anchors"]]
-    print(f"judgeable queries: {len(judged)}/{len(report)} "
-          f"(anchor tokens must exist in the corpus to score anything)")
+    print(
+        f"judgeable queries: {len(judged)}/{len(report)} "
+        f"(anchor tokens must exist in the corpus to score anything)"
+    )
     if judged:
         print(f"  {'arm':<9}{'mean anchor@5':>15}")
         means: dict[str, float] = {}
@@ -462,8 +479,10 @@ def main(argv: list[str] | None = None) -> int:
             print("           ranking is not the right tool here; keyword earns a place only as")
             print("           an exact title/term filter, not as a fused arm.")
         if means["vector"] > means["pruned"]:
-            print(f"  note: vectors still win on anchor@5 ({means['vector']:.1f} vs "
-                  f"{means['pruned']:.1f}) - do not build fusion to 'rescue' vectors.")
+            print(
+                f"  note: vectors still win on anchor@5 ({means['vector']:.1f} vs "
+                f"{means['pruned']:.1f}) - do not build fusion to 'rescue' vectors."
+            )
     if absent:
         print(f"  absent terms (df 0 for every token): {absent}")
         print("    title+abstract cannot answer these. If the schema dump above shows no")
@@ -475,19 +494,23 @@ def main(argv: list[str] | None = None) -> int:
     print("")
     print("vector score profile (floor calibration for min_score):")
     for r in ranked_by_top1:
-        print(f"  {r['arms']['vector']['top1']:.3f}  top1   "
-              f"{(r['arms']['vector']['top5'] or 0.0):.3f}  top5   {r['query']}")
+        print(
+            f"  {r['arms']['vector']['top1']:.3f}  top1   "
+            f"{(r['arms']['vector']['top5'] or 0.0):.3f}  top5   {r['query']}"
+        )
     junk = [r["arms"]["vector"]["top1"] for r in ranked_by_top1 if not r["anchors"]]
     good = [r["arms"]["vector"]["top1"] for r in ranked_by_top1 if r["anchors"]]
     if junk and good:
-        print(f"  best 'nothing relevant exists' top1: {max(junk):.3f}   "
-              f"worst 'something exists' top1: {min(good):.3f}")
+        print(
+            f"  best 'nothing relevant exists' top1: {max(junk):.3f}   "
+            f"worst 'something exists' top1: {min(good):.3f}"
+        )
         if min(good) > max(junk):
-            print(f"  -> a floor between {max(junk):.2f} and {min(good):.2f} separates them "
-                  f"on this sample")
+            print(f"  -> a floor between {max(junk):.2f} and {min(good):.2f} separates them on this sample")
         else:
-            print("  -> the two overlap: no single cosine floor separates absent-topic "
-                  "queries from real ones")
+            print(
+                "  -> the two overlap: no single cosine floor separates absent-topic queries from real ones"
+            )
 
     if args.json:
         print(json.dumps(report, indent=2))

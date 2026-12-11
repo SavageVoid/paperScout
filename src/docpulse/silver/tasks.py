@@ -53,8 +53,15 @@ def run_build_silver(
 def summarize(report: dict[str, Any]) -> dict[str, Any]:
     """The small subset that travels through XCom."""
     keys = (
-        "n_entries", "n_valid_entries", "n_quarantined", "quarantine_by_reason", "n_unique_papers_in_bronze",
-        "n_new_papers", "n_revised_papers", "n_text_changed_papers", "n_papers_total",
+        "n_entries",
+        "n_valid_entries",
+        "n_quarantined",
+        "quarantine_by_reason",
+        "n_unique_papers_in_bronze",
+        "n_new_papers",
+        "n_revised_papers",
+        "n_text_changed_papers",
+        "n_papers_total",
     )
     return {k: report[k] for k in keys if k in report} | {"contract_version": report["contract"]["version"]}
 
@@ -66,7 +73,9 @@ def run_verify_silver(
     contract: Contract | None = None,
     codec_factory: CodecFactory = ParquetCodec,
 ) -> dict[str, Any]:
-    verified = verify_silver(store or _store(), contract or load_contract(default_contract_path()), codec_factory)
+    verified = verify_silver(
+        store or _store(), contract or load_contract(default_contract_path()), codec_factory
+    )
     if summary is not None and summary.get("n_papers_total") != verified["n_papers_total"]:
         raise RuntimeError(f"verified silver differs from build summary: {verified} vs {summary}")
     return verified

@@ -7,9 +7,7 @@ import unittest
 try:  # the API tests need fastapi + httpx, which live in the search image
     from fastapi.testclient import TestClient
 except ModuleNotFoundError:  # pragma: no cover - host venv without the API deps
-    raise unittest.SkipTest(
-        "fastapi/httpx not installed — pip install -r requirements-search.txt"
-    ) from None
+    raise unittest.SkipTest("fastapi/httpx not installed — pip install -r requirements-search.txt") from None
 
 from _day4_fakes import FakeSearchDb
 from docpulse.embed.encoder import HashEncoder
@@ -83,9 +81,7 @@ class SearchTests(unittest.TestCase):
         self.assertTrue(first["published"].startswith("2026-01-01"))
 
     def test_abstract_only_when_asked(self):
-        body = client().get(
-            "/search", params={"q": "x", "include_abstract": "true"}
-        ).json()
+        body = client().get("/search", params={"q": "x", "include_abstract": "true"}).json()
         self.assertIn("abstract", body["results"][0])
 
     def test_limit_is_clamped_to_max(self):
@@ -95,9 +91,7 @@ class SearchTests(unittest.TestCase):
 
     def test_filters_reach_the_database(self):
         db = FakeSearchDb()
-        client(db).get(
-            "/search", params={"q": "x", "category": "cs.LG", "since": "2024-01-01"}
-        )
+        client(db).get("/search", params={"q": "x", "category": "cs.LG", "since": "2024-01-01"})
         call = db.calls[-1]
         self.assertEqual(call["category"], "cs.LG")
         self.assertEqual(call["since"], "2024-01-01")
@@ -147,9 +141,7 @@ class PaperAndStatsTests(unittest.TestCase):
     def test_stats_exposes_settings_without_the_password(self):
         from docpulse.embed.config import EmbeddingSettings
 
-        cfg = settings(
-            embedding=EmbeddingSettings(dsn="postgresql://u:hunter2@h/db", dim=8)
-        )
+        cfg = settings(embedding=EmbeddingSettings(dsn="postgresql://u:hunter2@h/db", dim=8))
         res = client(cfg=cfg).get("/stats")
         self.assertEqual(res.status_code, 200)
         body = res.json()

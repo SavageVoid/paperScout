@@ -151,8 +151,10 @@ def main(argv: list[str] | None = None) -> int:
         with conn.cursor() as cur:
             cur.execute("SELECT version()")
             print(f"postgres      {cur.fetchone()[0].split(',')[0]}")
-        print(f"model         {settings.model_id} @ {settings.model_revision[:7]} "
-              f"({getattr(encoder, 'dim', '?')}d)")
+        print(
+            f"model         {settings.model_id} @ {settings.model_revision[:7]} "
+            f"({getattr(encoder, 'dim', '?')}d)"
+        )
         print(f"queries       {len(queries)}   fetch {args.fetch} per arm   show {args.top}")
         print("")
 
@@ -180,8 +182,9 @@ def main(argv: list[str] | None = None) -> int:
             kw_rows: dict[str, list] = {}
             kw_ms: dict[str, float] = {}
             for mode in ("and", "or"):
-                sql = KEYWORD_SQL.format(table="paper_embeddings", meta="paper_meta",
-                                         idcol="paper_id", query_expr=QUERY_EXPR[mode])
+                sql = KEYWORD_SQL.format(
+                    table="paper_embeddings", meta="paper_meta", idcol="paper_id", query_expr=QUERY_EXPR[mode]
+                )
                 kw_rows[mode], kw_ms[mode] = timed(sql, dict(base, q=query, tsq=tsquery_or(query)))
 
             vec_ids = [r[0] for r in vec_rows]
@@ -193,8 +196,10 @@ def main(argv: list[str] | None = None) -> int:
 
             ids = list(dict.fromkeys(vec_ids + or_ids + and_ids + list(fused)))
             with conn.cursor() as cur:
-                cur.execute(titles_sql.format(table="paper_embeddings", meta="paper_meta",
-                                              idcol="paper_id"), {"ids": ids})
+                cur.execute(
+                    titles_sql.format(table="paper_embeddings", meta="paper_meta", idcol="paper_id"),
+                    {"ids": ids},
+                )
                 titles = dict(cur.fetchall())
 
             overlap_or = len(set(vec_ids[:5]) & set(or_ids[:5]))
@@ -211,23 +216,30 @@ def main(argv: list[str] | None = None) -> int:
                     "n_keyword_or": len(or_ids),
                     "overlap_at_5_and": overlap_and,
                     "overlap_at_5_or": overlap_or,
-                    "vector": [{"id": i, "score": round(float(vec_score[i]), 4),
-                                "title": titles.get(i)} for i in vec_ids[: args.top]],
-                    "keyword_or": [{"id": i, "score": round(float(or_score[i]), 4),
-                                    "title": titles.get(i)} for i in or_ids[: args.top]],
-                    "fused": [{"id": i, "title": titles.get(i), "rrf": round(v, 6)}
-                              for i, v in list(fused.items())[: args.top]],
+                    "vector": [
+                        {"id": i, "score": round(float(vec_score[i]), 4), "title": titles.get(i)}
+                        for i in vec_ids[: args.top]
+                    ],
+                    "keyword_or": [
+                        {"id": i, "score": round(float(or_score[i]), 4), "title": titles.get(i)}
+                        for i in or_ids[: args.top]
+                    ],
+                    "fused": [
+                        {"id": i, "title": titles.get(i), "rrf": round(v, 6)}
+                        for i, v in list(fused.items())[: args.top]
+                    ],
                 }
             )
 
             print(f"=== {query!r}")
             print(f"    tsquery: {tsquery_or(query)!r}")
-            print("    corpus mentions (ILIKE): " +
-                  "  ".join(f"{k}={v}" for k, v in ilike.items()))
-            print(f"    vector {len(vec_ids):<3} ({t_vec:5.1f} ms)   "
-                  f"kw-and {len(and_ids):<3} ({kw_ms['and']:5.1f} ms)   "
-                  f"kw-or {len(or_ids):<3} ({kw_ms['or']:5.1f} ms)   "
-                  f"overlap@5 vec~or: {overlap_or}")
+            print("    corpus mentions (ILIKE): " + "  ".join(f"{k}={v}" for k, v in ilike.items()))
+            print(
+                f"    vector {len(vec_ids):<3} ({t_vec:5.1f} ms)   "
+                f"kw-and {len(and_ids):<3} ({kw_ms['and']:5.1f} ms)   "
+                f"kw-or {len(or_ids):<3} ({kw_ms['or']:5.1f} ms)   "
+                f"overlap@5 vec~or: {overlap_or}"
+            )
             for i in vec_ids[: args.top]:
                 print(f"    vec    {float(vec_score[i]):.3f}  {i:<12} {(titles.get(i) or '')[:64]}")
             if or_ids:

@@ -42,4 +42,8 @@ def digest(store, day: date) -> dict:
 
 if __name__ == "__main__":
     day = date.fromisoformat(sys.argv[1])
-    print(" | ".join(f"{k}: {v}" for k, v in digest(S3Store.from_settings(StorageSettings.from_env()), day).items()))
+    print(
+        " | ".join(
+            f"{k}: {v}" for k, v in digest(S3Store.from_settings(StorageSettings.from_env()), day).items()
+        )
+    )

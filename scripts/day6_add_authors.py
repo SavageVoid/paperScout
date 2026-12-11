@@ -29,9 +29,7 @@ import re
 import sys
 from xml.sax.saxutils import unescape
 
-ARXIV_ID_RE = re.compile(
-    r"(?:abs/)?([0-9]{4}\.[0-9]{4,5}|[a-z\-]+(?:\.[A-Z]{2})?/[0-9]{7})(?:v([0-9]+))?"
-)
+ARXIV_ID_RE = re.compile(r"(?:abs/)?([0-9]{4}\.[0-9]{4,5}|[a-z\-]+(?:\.[A-Z]{2})?/[0-9]{7})(?:v([0-9]+))?")
 ENTRY_SPLIT_RE = re.compile(r"<entry\b.*?</entry>", re.S)
 AUTHOR_RE = re.compile(r"<author\b.*?<name>\s*(.*?)\s*</name>.*?</author>", re.S)
 ID_RE = re.compile(r"<id>\s*(.*?)\s*</id>", re.S)
@@ -41,14 +39,20 @@ ID_RE = re.compile(r"<id>\s*(.*?)\s*</id>", re.S)
 SINGLE_CHAR_BRACES_RE = re.compile(r"\{([^{}\\\\])\}")
 # The older LaTeX spelling: M{\"u}ller, Dvo{\v r}{\'a}k.
 LATEX_ACCENT_RE = re.compile(r"\{\\([`'^\"~=.])\s*\{?([A-Za-z])\}?\}")
-ACCENT_MAP = {"'": "\u0301", "`": "\u0300", "^": "\u0302", '"': "\u0308",
-              "~": "\u0303", "=": "\u0304", ".": "\u0307"}
+ACCENT_MAP = {
+    "'": "\u0301",
+    "`": "\u0300",
+    "^": "\u0302",
+    '"': "\u0308",
+    "~": "\u0303",
+    "=": "\u0304",
+    ".": "\u0307",
+}
 
 
 def clean_name(name: str) -> str:
     name = unescape(name)
-    name = LATEX_ACCENT_RE.sub(
-        lambda m: _compose(m.group(2), ACCENT_MAP.get(m.group(1), "")), name)
+    name = LATEX_ACCENT_RE.sub(lambda m: _compose(m.group(2), ACCENT_MAP.get(m.group(1), "")), name)
     name = SINGLE_CHAR_BRACES_RE.sub(r"\1", name)
     name = name.replace("{", "").replace("}", "").replace("\\", "")
     return " ".join(name.split())
@@ -56,6 +60,7 @@ def clean_name(name: str) -> str:
 
 def _compose(letter: str, combining: str) -> str:
     import unicodedata
+
     return unicodedata.normalize("NFC", letter + combining) if combining else letter
 
 
@@ -120,10 +125,8 @@ DDL = (
     "ALTER TABLE paper_meta ADD COLUMN IF NOT EXISTS authors_tsv tsvector "
     "GENERATED ALWAYS AS (to_tsvector('simple', "
     "coalesce(array_to_string(authors, ' '), ''))) STORED",
-    "CREATE INDEX IF NOT EXISTS paper_meta_authors_idx "
-    "ON paper_meta USING GIN (authors)",
-    "CREATE INDEX IF NOT EXISTS paper_meta_authors_tsv_idx "
-    "ON paper_meta USING GIN (authors_tsv)",
+    "CREATE INDEX IF NOT EXISTS paper_meta_authors_idx ON paper_meta USING GIN (authors)",
+    "CREATE INDEX IF NOT EXISTS paper_meta_authors_tsv_idx ON paper_meta USING GIN (authors_tsv)",
 )
 
 CHECKS = (
@@ -131,8 +134,10 @@ CHECKS = (
     ("papers with an empty authors array", "SELECT count(*) FROM paper_meta WHERE authors = '{}'"),
     ("Yann LeCun", "SELECT count(*) FROM paper_meta WHERE authors @> ARRAY['Yann LeCun']"),
     ("Geoffrey Hinton", "SELECT count(*) FROM paper_meta WHERE authors @> ARRAY['Geoffrey Hinton']"),
-    ("partial: 'lecun' via simple tsvector",
-     "SELECT count(*) FROM paper_meta WHERE authors_tsv @@ plainto_tsquery('simple', 'lecun')"),
+    (
+        "partial: 'lecun' via simple tsvector",
+        "SELECT count(*) FROM paper_meta WHERE authors_tsv @@ plainto_tsquery('simple', 'lecun')",
+    ),
 )
 
 
@@ -154,17 +159,17 @@ def report(newest: dict, stats: dict, check: list[str]) -> None:
     first_seen = stats["first_seen"]
     all_names = [n for _, names in newest.values() for n in names]
     sizes = [len(names) for _, names in newest.values()]
-    grew = [pid for pid, (_, names) in newest.items()
-            if len(names) > len(first_seen.get(pid, []))]
-    shrank = [pid for pid, (_, names) in newest.items()
-              if len(names) < len(first_seen.get(pid, []))]
+    grew = [pid for pid, (_, names) in newest.items() if len(names) > len(first_seen.get(pid, []))]
+    shrank = [pid for pid, (_, names) in newest.items() if len(names) < len(first_seen.get(pid, []))]
     braced = collections.Counter(n for n in all_names if "{" in n or "\\" in n)
 
     print("\n== collected ==")
     print(f"objects read            {stats['objects']}")
     print(f"records parsed          {stats['entries']}")
     print(f"papers                  {len(newest)}")
-    print(f"duplicate records       {stats['entries'] - len(newest)}  ({stats['entries'] / max(len(newest), 1):.2f}x per paper)")
+    print(
+        f"duplicate records       {stats['entries'] - len(newest)}  ({stats['entries'] / max(len(newest), 1):.2f}x per paper)"
+    )
     print(f"authors per paper       mean {sum(sizes) / len(sizes):.2f}  max {max(sizes)}")
     print(f"name entries            {len(all_names)}   distinct {len(set(all_names))}")
 
@@ -192,11 +197,11 @@ def main(argv=None) -> int:
     parser.add_argument("--limit", type=int, default=500, help="max objects to read")
     parser.add_argument("--dry-run", action="store_true", default=True)
     parser.add_argument("--apply", dest="dry_run", action="store_false")
-    parser.add_argument("--check", nargs="*",
-                        default=["Yann LeCun", "Geoffrey Hinton"])
+    parser.add_argument("--check", nargs="*", default=["Yann LeCun", "Geoffrey Hinton"])
     parser.add_argument("--s3", action="store_true", default=True)
-    parser.add_argument("--emit", metavar="TSV",
-                        help="write arxiv_id/ord/name rows here and exit (no database)")
+    parser.add_argument(
+        "--emit", metavar="TSV", help="write arxiv_id/ord/name rows here and exit (no database)"
+    )
     args = parser.parse_args(argv)
 
     from docpulse.config import StorageSettings
@@ -240,8 +245,7 @@ def main(argv=None) -> int:
                 cur.execute(statement)
                 print(f"  ok  {statement.split('(')[0].strip()[:70]}")
             payload = [(names, pid) for pid, (_, names) in newest.items()]
-            cur.executemany(
-                "UPDATE paper_meta SET authors = %s WHERE arxiv_id = %s", payload)
+            cur.executemany("UPDATE paper_meta SET authors = %s WHERE arxiv_id = %s", payload)
             print(f"  sent {len(payload)} rows; the checks below say how many landed")
         conn.commit()
         with conn.cursor() as cur:

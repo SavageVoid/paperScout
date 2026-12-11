@@ -22,7 +22,7 @@ def encoder(dim=16):
 
 def unit(dim: int) -> list[float]:
     """A correctly normalised vector, so the fixture is not what fails V3."""
-    return [1.0 / (dim ** 0.5)] * dim
+    return [1.0 / (dim**0.5)] * dim
 
 
 def seeded_db(rows=None, dim=16):

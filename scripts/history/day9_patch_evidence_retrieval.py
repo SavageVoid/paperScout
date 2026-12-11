@@ -27,8 +27,7 @@ ANCHOR = (
 )
 
 ROWS = (
-    ANCHOR
-    + "\n| Model swap | 8,937 rows re-embedded with `BAAI/bge-small-en-v1.5` @ "
+    ANCHOR + "\n| Model swap | 8,937 rows re-embedded with `BAAI/bge-small-en-v1.5` @ "
     "`5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`; `n_dropped_for_model_change 8937`, new "
     "`model_fp 7e978d0139627414`, 13,610,365 chars, **2,433.652 s**, `n_failed 0`, run "
     "`embed-06b3da897fc7` | `embedding_runs` | **Verified** |"
@@ -77,8 +76,7 @@ def main(argv: list[str] | None = None) -> int:
     hits = before.count(ANCHOR)
     if hits != 1:
         raise SystemExit(
-            f"anchor matched {hits} times, expected exactly 1. EVIDENCE.md has changed; "
-            "nothing was written."
+            f"anchor matched {hits} times, expected exactly 1. EVIDENCE.md has changed; nothing was written."
         )
 
     after = before.replace(ANCHOR, ROWS, 1)

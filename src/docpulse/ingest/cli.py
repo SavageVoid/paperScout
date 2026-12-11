@@ -24,8 +24,12 @@ from docpulse.storage import LocalStore, ObjectStore, S3Store
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     yesterday = (datetime.now(timezone.utc) - timedelta(days=1)).date()
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--ingest-date", type=date.fromisoformat, default=yesterday,
-                   help="day of data to ingest, UTC (default: yesterday)")
+    p.add_argument(
+        "--ingest-date",
+        type=date.fromisoformat,
+        default=yesterday,
+        help="day of data to ingest, UTC (default: yesterday)",
+    )
     p.add_argument("--store", choices=("local", "s3"), default="local")
     p.add_argument("--local-root", default="./data/lake")
     p.add_argument("--max-pages", type=int, help="override ARXIV_MAX_PAGES (note: exceeding it is an error)")
@@ -37,7 +41,11 @@ def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     settings = ArxivSettings.from_env()
-    overrides = {k: v for k, v in (("max_pages", args.max_pages), ("lookback_hours", args.lookback_hours)) if v is not None}
+    overrides = {
+        k: v
+        for k, v in (("max_pages", args.max_pages), ("lookback_hours", args.lookback_hours))
+        if v is not None
+    }
     if overrides:
         settings = dataclasses.replace(settings, **overrides)
     if not settings.has_contact_email:

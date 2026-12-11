@@ -174,15 +174,19 @@ def collect_pages(
             return Collection(pages, "exhausted_results", total)
 
 
-def window_reachable(client: Any, settings: ArxivSettings, window: IngestWindow,
-                     *, max_offset: int = MAX_RESULTS_PER_QUERY) -> bool | None:
+def window_reachable(
+    client: Any, settings: ArxivSettings, window: IngestWindow, *, max_offset: int = MAX_RESULTS_PER_QUERY
+) -> bool | None:
     """One request for the deepest reachable entry. False when even that entry is newer
     than the window start (newest-first paging cannot get there), True when it is older
     or the result list is shorter than the limit, None when the probe itself failed."""
     try:
         fetched = client.fetch_page(
-            search_query=build_search_query(settings.categories), start=max_offset - 1,
-            max_results=1, sort_by=SORT_BY, sort_order=SORT_ORDER,
+            search_query=build_search_query(settings.categories),
+            start=max_offset - 1,
+            max_results=1,
+            sort_by=SORT_BY,
+            sort_order=SORT_ORDER,
         )
     except ArxivError as exc:
         log.warning("depth probe failed (%s); paging newest-first and falling back if too deep", exc)
@@ -191,8 +195,9 @@ def window_reachable(client: Any, settings: ArxivSettings, window: IngestWindow,
     return oldest is None or oldest < window.start
 
 
-def collect_backfill(client: Any, settings: ArxivSettings, window: IngestWindow,
-                     *, max_offset: int = MAX_RESULTS_PER_QUERY) -> Collection:
+def collect_backfill(
+    client: Any, settings: ArxivSettings, window: IngestWindow, *, max_offset: int = MAX_RESULTS_PER_QUERY
+) -> Collection:
     """Every paper first submitted in the window, one submittedDate query per day.
     Misses revisions of older papers made in the window; see the module docstring."""
     pages: list[CollectedPage] = []
@@ -214,8 +219,11 @@ def collect_backfill(client: Any, settings: ArxivSettings, window: IngestWindow,
                 )
             size = min(settings.page_size, max_offset - start)
             fetched: FetchedPage = client.fetch_page(
-                search_query=query, start=start, max_results=size,
-                sort_by=BACKFILL_SORT_BY, sort_order=BACKFILL_SORT_ORDER,
+                search_query=query,
+                start=start,
+                max_results=size,
+                sort_by=BACKFILL_SORT_BY,
+                sort_order=BACKFILL_SORT_ORDER,
             )
             page = fetched.page
             total = page.total_results
@@ -232,17 +240,24 @@ def collect_backfill(client: Any, settings: ArxivSettings, window: IngestWindow,
         queries.append({"search_query": query, "total_results_reported": total})
         chunk_start = chunk_end
     return Collection(
-        pages, "exhausted_results", sum(q["total_results_reported"] for q in queries),
-        mode=MODE_BACKFILL, queries=tuple(queries),
+        pages,
+        "exhausted_results",
+        sum(q["total_results_reported"] for q in queries),
+        mode=MODE_BACKFILL,
+        queries=tuple(queries),
     )
 
 
-def collect_window(client: Any, settings: ArxivSettings, window: IngestWindow,
-                   *, max_offset: int = MAX_RESULTS_PER_QUERY) -> Collection:
+def collect_window(
+    client: Any, settings: ArxivSettings, window: IngestWindow, *, max_offset: int = MAX_RESULTS_PER_QUERY
+) -> Collection:
     """Newest-first paging when the window is within reach, backfill when it is not."""
     if window_reachable(client, settings, window, max_offset=max_offset) is False:
-        log.warning("window %s..%s is beyond newest-first reach: backfill mode (new papers only)",
-                    window.start, window.end)
+        log.warning(
+            "window %s..%s is beyond newest-first reach: backfill mode (new papers only)",
+            window.start,
+            window.end,
+        )
         return collect_backfill(client, settings, window, max_offset=max_offset)
     try:
         return collect_pages(client, settings, window, max_offset=max_offset)
@@ -349,8 +364,11 @@ def publish_partition(
 ) -> dict[str, Any]:
     prefix = partition_prefix(ingest_date)
     manifest = build_manifest(
-        ingest_date=ingest_date, window=window, settings=settings,
-        collection=collection, fetched_at=fetched_at,
+        ingest_date=ingest_date,
+        window=window,
+        settings=settings,
+        collection=collection,
+        fetched_at=fetched_at,
     )
     # Guards run BEFORE anything is deleted, so a bad fetch never destroys a good partition.
     if manifest["n_entries_in_window"] == 0:

@@ -225,9 +225,7 @@ def _authors(raw: dict) -> list[str]:
                 parsed = ast.literal_eval(text)
             except (ValueError, SyntaxError):
                 parsed = None
-            items = ([str(v) for v in parsed]
-                     if isinstance(parsed, (list, tuple))
-                     else text.split(","))
+            items = [str(v) for v in parsed] if isinstance(parsed, (list, tuple)) else text.split(",")
         elif "," in text:
             items = text.split(",")
         else:
@@ -308,7 +306,7 @@ def load_meta(
         with conn.cursor() as cur:
             cur.execute(SCHEMA.format(meta=meta_table))
             for start in range(0, len(rows), max(1, batch)):
-                chunk = rows[start:start + max(1, batch)]
+                chunk = rows[start : start + max(1, batch)]
                 cur.executemany(upsert, chunk)
                 written += len(chunk)
         conn.commit()
@@ -344,7 +342,6 @@ def check_meta(
         )
     if bad:
         raise MetaIntegrityError(
-            f"{meta_table} is not loadable by author search: {bad} "
-            f"(authors_fp={report['authors_fp']})"
+            f"{meta_table} is not loadable by author search: {bad} (authors_fp={report['authors_fp']})"
         )
     return report

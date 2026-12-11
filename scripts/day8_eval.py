@@ -51,7 +51,15 @@ from pathlib import Path
 LIST_KEYS = ("hits", "results", "rows", "items", "papers", "data")
 ID_KEYS = ("arxiv_id", "arxivId", "id", "paper_id")
 
-MODE_FOR_KIND = {"title": ("keyword", "vector"), "phrase": ("vector", "keyword"), "paraphrase": ("vector", "keyword"), "para_easy": ("vector", "keyword"), "para_med": ("vector", "keyword"), "para_hard": ("vector", "keyword"), "author": ("author",)}
+MODE_FOR_KIND = {
+    "title": ("keyword", "vector"),
+    "phrase": ("vector", "keyword"),
+    "paraphrase": ("vector", "keyword"),
+    "para_easy": ("vector", "keyword"),
+    "para_med": ("vector", "keyword"),
+    "para_hard": ("vector", "keyword"),
+    "author": ("author",),
+}
 
 
 #: None leaves the API's own default alone; True/False forces the bge query
@@ -182,9 +190,18 @@ def run(
             ids = [row_id(row) for row in hits(payload)]
             recall, rr, rank = score(ids, expect, k)
             rows.append(
-                {"kind": kind, "mode": mode, "query": item["query"], "expect": expect,
-                 "ids": ids[:k], "rank": rank, "rr": rr, "recall": recall,
-                 "ms": round(ms, 2), "prefix_applied": prefix_applied(payload)}
+                {
+                    "kind": kind,
+                    "mode": mode,
+                    "query": item["query"],
+                    "expect": expect,
+                    "ids": ids[:k],
+                    "rank": rank,
+                    "rr": rr,
+                    "recall": recall,
+                    "ms": round(ms, 2),
+                    "prefix_applied": prefix_applied(payload),
+                }
             )
             bucket["n"] += 1
             bucket["hit1"] += 1 if rank == 1 else 0
@@ -195,8 +212,7 @@ def run(
                 bucket["empty"] += 1
             if recall == 0.0:
                 misses.append(
-                    {"kind": kind, "mode": mode, "query": item["query"],
-                     "expect": expect, "got": ids[:5]}
+                    {"kind": kind, "mode": mode, "query": item["query"], "expect": expect, "got": ids[:5]}
                 )
     return {"results": results, "misses": misses, "errors": errors, "rows": rows}
 
@@ -267,9 +283,14 @@ def report_block(header: dict, n_items: int, report: str, misses: list[dict], k:
         report,
     ]
     if misses:
-        body += [f"Misses (recall 0 at k={k}): {len(misses)}.", "",
-                 "<details><summary>The misses</summary>", "",
-                 "| kind | mode | query | expected | got |", "|---|---|---|---|---|"]
+        body += [
+            f"Misses (recall 0 at k={k}): {len(misses)}.",
+            "",
+            "<details><summary>The misses</summary>",
+            "",
+            "| kind | mode | query | expected | got |",
+            "|---|---|---|---|---|",
+        ]
         for miss in misses[:60]:
             query = miss["query"][:60].replace("|", "\\|")
             body.append(
@@ -306,7 +327,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--write", default="", help="markdown file to write, e.g. EVAL.md")
     parser.add_argument("--json", default="", help="per-query results for compare_eval.py")
     parser.add_argument(
-        "--modes", default="",
+        "--modes",
+        default="",
         help="comma list replacing the modes of every non-author kind, e.g. vector,hybrid",
     )
     args = parser.parse_args(argv)
@@ -336,8 +358,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.json:
         out = Path(args.json)
-        doc = {**header, "n_rows": len(run_out["rows"]), "errors": run_out["errors"],
-               "rows": run_out["rows"]}
+        doc = {**header, "n_rows": len(run_out["rows"]), "errors": run_out["errors"], "rows": run_out["rows"]}
         out.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         print(f"wrote {out} ({len(run_out['rows'])} rows)")
 

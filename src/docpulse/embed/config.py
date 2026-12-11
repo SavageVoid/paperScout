@@ -98,13 +98,9 @@ class EmbeddingSettings:
         return cls(
             dsn=dsn_from_env(env),
             table=(env.get("DOCPULSE_EMBED_TABLE") or "paper_embeddings").strip(),
-            manifest_key=(
-                env.get("DOCPULSE_EMBED_MANIFEST_KEY") or "gold/embeddings/_manifest.json"
-            ).strip(),
+            manifest_key=(env.get("DOCPULSE_EMBED_MANIFEST_KEY") or "gold/embeddings/_manifest.json").strip(),
             model_id=(env.get("EMBED_MODEL_ID") or DEFAULT_MODEL_ID).strip(),
-            model_revision=(
-                env.get("EMBED_MODEL_REVISION") or DEFAULT_MODEL_REVISION
-            ).strip(),
+            model_revision=(env.get("EMBED_MODEL_REVISION") or DEFAULT_MODEL_REVISION).strip(),
             dim=_int(env.get("EMBED_DIM"), DEFAULT_DIM),
             normalize=_bool(env.get("EMBED_NORMALIZE"), True),
             encoder=(env.get("EMBED_ENCODER") or "auto").strip().lower(),

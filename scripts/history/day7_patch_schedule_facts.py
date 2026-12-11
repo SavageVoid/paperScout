@@ -46,8 +46,7 @@ INSERT_AFTER = (
     "| **Verified** |"
 )
 INSERT_ROW = (
-    INSERT_AFTER
-    + "\n| What was already automated | `scheduled__2026-10-29`, `10-30`, `10-31` all "
+    INSERT_AFTER + "\n| What was already automated | `scheduled__2026-10-29`, `10-30`, `10-31` all "
     "**success** — but the chain ended at `verify_silver`, one layer short of the "
     "database. This is the gap Day 7 closed, not a claim that scheduling was new "
     "| `dags list-runs` | **Verified** |"

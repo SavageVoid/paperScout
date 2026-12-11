@@ -85,9 +85,9 @@ HELPER_IMPORT_NEW = '''    """
 
     value = raw.get("authors")'''
 
-LOADER_CALL_OLD = r'''        name = " ".join(item.strip().strip("'\"").split())'''
+LOADER_CALL_OLD = r"""        name = " ".join(item.strip().strip("'\"").split())"""
 
-LOADER_CALL_NEW = r'''        name = clean_name(item.strip().strip("'\""))'''
+LOADER_CALL_NEW = r"""        name = clean_name(item.strip().strip("'\""))"""
 
 EDITS = (
     ("authors.py imports unicodedata and unescape", AUTHORS, AUTHORS_IMPORT_OLD, AUTHORS_IMPORT_NEW),
@@ -142,13 +142,15 @@ def main(argv: list[str] | None = None) -> int:
         for which in targets:
             if before[which] == after[which]:
                 continue
-            sys.stdout.writelines(difflib.unified_diff(
-                before[which].splitlines(keepends=True),
-                after[which].splitlines(keepends=True),
-                fromfile=f"{targets[which]} (current)",
-                tofile=f"{targets[which]} (patched)",
-                n=2,
-            ))
+            sys.stdout.writelines(
+                difflib.unified_diff(
+                    before[which].splitlines(keepends=True),
+                    after[which].splitlines(keepends=True),
+                    fromfile=f"{targets[which]} (current)",
+                    tofile=f"{targets[which]} (patched)",
+                    n=2,
+                )
+            )
         print("--dry-run: nothing written.")
         return 0
 

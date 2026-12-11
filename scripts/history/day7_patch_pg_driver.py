@@ -74,21 +74,21 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     hits = before.count(OLD)
     if hits != 1:
-        raise SystemExit(
-            f"ERROR: anchor appears {hits} times, expected exactly 1. Nothing was written."
-        )
+        raise SystemExit(f"ERROR: anchor appears {hits} times, expected exactly 1. Nothing was written.")
     after = before.replace(OLD, NEW, 1)
     ast.parse(after)
     print("  + _connect falls back to psycopg2 when psycopg is absent")
 
     if args.dry_run:
-        sys.stdout.writelines(difflib.unified_diff(
-            before.splitlines(keepends=True),
-            after.splitlines(keepends=True),
-            fromfile=f"{path} (current)",
-            tofile=f"{path} (patched)",
-            n=3,
-        ))
+        sys.stdout.writelines(
+            difflib.unified_diff(
+                before.splitlines(keepends=True),
+                after.splitlines(keepends=True),
+                fromfile=f"{path} (current)",
+                tofile=f"{path} (patched)",
+                n=3,
+            )
+        )
         print("--dry-run: nothing written.")
         return 0
 

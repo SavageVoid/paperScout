@@ -144,7 +144,9 @@ class _Scan:
         self.quarantine.setdefault(day, []).append(record)
         self.reasons.update(record["reasons"])
         if len(self.examples) < 3:
-            self.examples.append({k: record[k] for k in ("ingest_date", "arxiv_id_hint", "reasons", "detail")})
+            self.examples.append(
+                {k: record[k] for k in ("ingest_date", "arxiv_id_hint", "reasons", "detail")}
+            )
 
 
 def _scan_partition(store: ObjectStore, day: date, contract: Contract, scan: _Scan) -> None:
@@ -342,7 +344,9 @@ def verify_silver(store: ObjectStore, contract: Contract, codec_factory: CodecFa
             "the contract changed since silver was last built; rebuild silver before verifying"
         )
     if manifest["codec"] != codec.extension:
-        raise SilverVerificationError(f"silver was written with codec {manifest['codec']!r}, not {codec.extension!r}")
+        raise SilverVerificationError(
+            f"silver was written with codec {manifest['codec']!r}, not {codec.extension!r}"
+        )
 
     seen: dict[str, str] = {}
     total = 0
@@ -382,4 +386,8 @@ def verify_silver(store: ObjectStore, contract: Contract, codec_factory: CodecFa
         raise SilverVerificationError(f"files differ from manifest: {sorted(actual ^ expected_keys)[:3]}")
     if total != manifest["n_papers_total"]:
         raise SilverVerificationError("total row count differs from manifest")
-    return {"n_months": len(manifest["months"]), "n_papers_total": total, "contract_version": contract.version}
+    return {
+        "n_months": len(manifest["months"]),
+        "n_papers_total": total,
+        "contract_version": contract.version,
+    }

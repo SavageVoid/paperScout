@@ -26,9 +26,13 @@ class FingerprintTests(unittest.TestCase):
         self.assertEqual(entries_fingerprint(a), entries_fingerprint(b))  # ...the fingerprint does not
 
     def test_ignores_page_boundaries_and_order(self):
-        self.assertEqual(entries_fingerprint(pages_of(self.data, 40)), entries_fingerprint(pages_of(self.data, 25)))
-        self.assertEqual(entries_fingerprint(pages_of(self.data, 40)),
-                         entries_fingerprint(list(reversed(pages_of(self.data, 40)))))
+        self.assertEqual(
+            entries_fingerprint(pages_of(self.data, 40)), entries_fingerprint(pages_of(self.data, 25))
+        )
+        self.assertEqual(
+            entries_fingerprint(pages_of(self.data, 40)),
+            entries_fingerprint(list(reversed(pages_of(self.data, 40)))),
+        )
 
     def test_duplicate_entry_across_pages_counts_once(self):
         with_overlap = pages_of(self.data[:60], 60) + pages_of(self.data[59:], 61)  # entry 59 appears twice

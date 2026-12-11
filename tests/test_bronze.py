@@ -41,7 +41,9 @@ class WindowTests(unittest.TestCase):
             IngestWindow(datetime(2026, 1, 2, tzinfo=UTC), datetime(2026, 1, 2, tzinfo=UTC))
 
     def test_for_interval_applies_lookback_to_start_only(self):
-        w = IngestWindow.for_interval(datetime(2026, 10, 26, tzinfo=UTC), datetime(2026, 10, 27, tzinfo=UTC), 6)
+        w = IngestWindow.for_interval(
+            datetime(2026, 10, 26, tzinfo=UTC), datetime(2026, 10, 27, tzinfo=UTC), 6
+        )
         self.assertEqual(w.start, datetime(2026, 10, 25, 18, tzinfo=UTC))
         self.assertEqual(w.end, datetime(2026, 10, 27, tzinfo=UTC))
 

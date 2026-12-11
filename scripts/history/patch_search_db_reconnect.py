@@ -13,19 +13,20 @@ handle is handed out, and every query raises
 /health reports ``db: down`` and the container stays unhealthy until someone
 restarts it. A dead handle has to be discarded, not reused.
 """
+
 from __future__ import annotations
 
 import argparse
 import difflib
 from pathlib import Path
 
-OLD = '''    def connect(self):
+OLD = """    def connect(self):
         if self._conn is None:
             import psycopg
 
             self._conn = psycopg.connect(self.dsn, connect_timeout=10, autocommit=True)
         return self._conn
-'''
+"""
 
 NEW = '''    def connect(self):
         """A connection that survives postgres restarting underneath us.
@@ -79,8 +80,11 @@ def main() -> int:
 
     new_text = text.replace(OLD, NEW, 1)
     diff = difflib.unified_diff(
-        text.splitlines(keepends=True), new_text.splitlines(keepends=True),
-        fromfile=f"a/{p}", tofile=f"b/{p}", n=3,
+        text.splitlines(keepends=True),
+        new_text.splitlines(keepends=True),
+        fromfile=f"a/{p}",
+        tofile=f"b/{p}",
+        n=3,
     )
     print("".join(diff))
 

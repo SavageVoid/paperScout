@@ -54,13 +54,13 @@ CREATE INDEX IF NOT EXISTS {meta}_authors_ci_idx  ON {meta} USING GIN (authors_c
 CREATE INDEX IF NOT EXISTS {meta}_authors_tsv_idx ON {meta} USING GIN (authors_tsv);
 """'''
 
-UPSERT_OLD = '''INSERT INTO {meta} (arxiv_id, title, abstract, categories, primary_category,
+UPSERT_OLD = """INSERT INTO {meta} (arxiv_id, title, abstract, categories, primary_category,
                     published, updated, version, text_hash)
 VALUES (%(arxiv_id)s, %(title)s, %(abstract)s, %(categories)s, %(primary_category)s,
         %(published)s::timestamptz, %(updated)s::timestamptz, %(version)s, %(text_hash)s)
-ON CONFLICT (arxiv_id) DO UPDATE SET'''
+ON CONFLICT (arxiv_id) DO UPDATE SET"""
 
-UPSERT_NEW = '''INSERT INTO {meta} (arxiv_id, title, abstract, categories, primary_category,
+UPSERT_NEW = """INSERT INTO {meta} (arxiv_id, title, abstract, categories, primary_category,
                     published, updated, version, text_hash,
                     authors, authors_ci, authors_tsv)
 VALUES (%(arxiv_id)s, %(title)s, %(abstract)s, %(categories)s, %(primary_category)s,
@@ -68,18 +68,18 @@ VALUES (%(arxiv_id)s, %(title)s, %(abstract)s, %(categories)s, %(primary_categor
         %(authors)s::text[], %(authors_ci)s::text[],
         to_tsvector('simple',
                     array_to_string(coalesce(%(authors)s::text[], ARRAY[]::text[]), ' ')))
-ON CONFLICT (arxiv_id) DO UPDATE SET'''
+ON CONFLICT (arxiv_id) DO UPDATE SET"""
 
-SET_OLD = '''       text_hash = excluded.text_hash,
-       loaded_at = now()'''
+SET_OLD = """       text_hash = excluded.text_hash,
+       loaded_at = now()"""
 
-SET_NEW = '''       text_hash = excluded.text_hash,
+SET_NEW = """       text_hash = excluded.text_hash,
        authors = excluded.authors,
        authors_ci = excluded.authors_ci,
        authors_tsv = excluded.authors_tsv,
-       loaded_at = now()'''
+       loaded_at = now()"""
 
-HELPER_OLD = '''def build_rows(raw_rows: list[dict], *, id_keys, version_keys, hash_keys) -> list[dict]:'''
+HELPER_OLD = """def build_rows(raw_rows: list[dict], *, id_keys, version_keys, hash_keys) -> list[dict]:"""
 
 HELPER_NEW = '''def _authors(raw: dict) -> list[str]:
     """Silver's author list, whatever pyarrow hands us.
@@ -124,7 +124,7 @@ HELPER_NEW = '''def _authors(raw: dict) -> list[str]:
 
 def build_rows(raw_rows: list[dict], *, id_keys, version_keys, hash_keys) -> list[dict]:'''
 
-ROW_OLD = '''        row = {
+ROW_OLD = """        row = {
             "arxiv_id": str(paper_id).strip(),
             "title": _text(raw.get("title")),
             "abstract": _text(raw.get("abstract")),
@@ -134,9 +134,9 @@ ROW_OLD = '''        row = {
             "updated": _iso(raw.get("updated")),
             "version": version,
             "text_hash": _text(_pick(raw, hash_keys)),
-        }'''
+        }"""
 
-ROW_NEW = '''        authors = _authors(raw)
+ROW_NEW = """        authors = _authors(raw)
         row = {
             "arxiv_id": str(paper_id).strip(),
             "title": _text(raw.get("title")),
@@ -149,7 +149,7 @@ ROW_NEW = '''        authors = _authors(raw)
             "text_hash": _text(_pick(raw, hash_keys)),
             "authors": authors,
             "authors_ci": [normalise(a) for a in authors],
-        }'''
+        }"""
 
 IMPORT_OLD = '''    """Map silver's columns onto the ``paper_meta`` shape. Pure: easy to test."""
     out: dict[str, dict] = {}'''

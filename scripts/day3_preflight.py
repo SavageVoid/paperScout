@@ -92,13 +92,26 @@ say("imports")
 REQUIRED = {
     "core": ["pyarrow", "boto3", "docpulse", "docpulse.storage", "docpulse.silver.build", "docpulse.embed"],
     "embedder": [
-        "pyarrow", "boto3", "psycopg", "pgvector", "torch", "sentence_transformers",
-        "transformers", "docpulse", "docpulse.storage", "docpulse.silver.build", "docpulse.embed",
+        "pyarrow",
+        "boto3",
+        "psycopg",
+        "pgvector",
+        "torch",
+        "sentence_transformers",
+        "transformers",
+        "docpulse",
+        "docpulse.storage",
+        "docpulse.silver.build",
+        "docpulse.embed",
     ],
 }[role]
 OPTIONAL = {
-    "core": {"torch": "required in the embedder", "sentence_transformers": "required in the embedder",
-             "psycopg": "required in the embedder", "pgvector": "required in the embedder"},
+    "core": {
+        "torch": "required in the embedder",
+        "sentence_transformers": "required in the embedder",
+        "psycopg": "required in the embedder",
+        "pgvector": "required in the embedder",
+    },
     "embedder": {},
 }[role]
 
@@ -137,9 +150,11 @@ try:
 
     snap = compat.load_silver(store)
     print(f"  A4 manifest key   {snap.manifest_key}")
-    print(f"  A5 manifest       n_papers_total={snap.manifest.get('n_papers_total')} "
-          f"months={len(snap.manifest.get('months') or [])} "
-          f"contract_version={snap.manifest.get('contract_version')}")
+    print(
+        f"  A5 manifest       n_papers_total={snap.manifest.get('n_papers_total')} "
+        f"months={len(snap.manifest.get('months') or [])} "
+        f"contract_version={snap.manifest.get('contract_version')}"
+    )
     print(f"  A6 decode mode    {snap.decode_mode}")
     print(f"     rows decoded   {snap.n_rows}")
     if snap.n_rows:
@@ -232,8 +247,7 @@ try:
             else:
                 note("pgvector extension not installed in this database yet (make embed-db-init creates it)")
             cur.execute(
-                "select table_name from information_schema.tables "
-                "where table_schema = 'public' order by 1"
+                "select table_name from information_schema.tables where table_schema = 'public' order by 1"
             )
             tables = [x[0] for x in cur.fetchall()]
             print(f"  tables          {tables or '(none)'}")
@@ -246,8 +260,10 @@ except ImportError:
 except Exception as exc:
     msg = str(exc)
     if "does not exist" in msg and "database" in msg:
-        note("database does not exist yet — expected before the first `make embed-db-init` "
-             "(authentication itself worked)")
+        note(
+            "database does not exist yet — expected before the first `make embed-db-init` "
+            "(authentication itself worked)"
+        )
     else:
         blocker(f"postgres unreachable: {type(exc).__name__}: {exc}")
 
@@ -280,14 +296,16 @@ print(f"  HF_HOME = {hf_home}")
 found = False
 if os.path.isdir(hf_home):
     for root, dirs, files in os.walk(hf_home):
-        if root[len(hf_home):].count(os.sep) > 3:
+        if root[len(hf_home) :].count(os.sep) > 3:
             dirs[:] = []
         if "config.json" in files or "model.safetensors" in files:
             print(f"  cached: {root}")
             found = True
 if not found:
-    note("model not cached yet — first `make embed` downloads ~90 MB (one off, kept in the "
-         "embed-model-cache volume)")
+    note(
+        "model not cached yet — first `make embed` downloads ~90 MB (one off, kept in the "
+        "embed-model-cache volume)"
+    )
 
 # --------------------------------------------------------------------------
 say("verdict")

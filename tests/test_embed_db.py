@@ -112,7 +112,7 @@ class PgEmbeddingDbTests(unittest.TestCase):
         info = self.info()
         self.db.ensure_model(info)
         fp = info["fingerprint"]
-        unit = [1.0 / (8 ** 0.5)] * 8
+        unit = [1.0 / (8**0.5)] * 8
         self.db.upsert_batch([("a", 1, "h1", fp, unit, 10)])
         stats = self.db.stats(fp)
         self.assertAlmostEqual(stats["min_norm"], 1.0, places=6)
@@ -137,7 +137,11 @@ class PgEmbeddingDbTests(unittest.TestCase):
         info = self.info()
         self.db.ensure_model(info)
         self.db.start_run("run-1", info["fingerprint"], 5, False)
-        self.db.finish_run("run-1", "success", {"n_embedded": 5, "n_skipped": 0, "n_failed": 0, "chars_total": 50, "seconds": 1.5})
+        self.db.finish_run(
+            "run-1",
+            "success",
+            {"n_embedded": 5, "n_skipped": 0, "n_failed": 0, "chars_total": 50, "seconds": 1.5},
+        )
         runs = self.db.recent_runs(5)
         self.assertEqual(runs[0]["run_id"], "run-1")
         self.assertEqual(runs[0]["status"], "success")

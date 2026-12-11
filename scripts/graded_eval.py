@@ -79,7 +79,11 @@ def evaluate(items: list[dict], fetch, modes, k: int) -> tuple[list[dict], bool]
 
 def report(rows: list[dict], modes, k: int, provisional: bool) -> str:
     out = []
-    head = "PROVISIONAL: scored with proposed grades nobody has checked" if provisional else "all grades confirmed"
+    head = (
+        "PROVISIONAL: scored with proposed grades nobody has checked"
+        if provisional
+        else "all grades confirmed"
+    )
     out.append(f"graded eval, k={k} ({head})\n")
     kinds = sorted({r["kind"] for r in rows}) + ["ALL"]
     w = max(map(len, kinds)) + 2

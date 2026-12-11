@@ -47,9 +47,7 @@ def order_by_updated(rows: list[dict[str, Any]], limit: int) -> list[dict[str, A
     )[: int(limit)]
 
 
-def apply_min_score(
-    rows: list[dict[str, Any]], min_score: float | None
-) -> list[dict[str, Any]]:
+def apply_min_score(rows: list[dict[str, Any]], min_score: float | None) -> list[dict[str, Any]]:
     """Drop rows below the floor. None means no floor, which is the default."""
     if min_score is None:
         return rows
@@ -73,7 +71,6 @@ def merge_keyword_rows(
         row["score"] = float(hit["score"])
         rows.append(row)
     return rows
-
 
 
 # --- reciprocal rank fusion -------------------------------------------------
@@ -176,9 +173,8 @@ def fusion_report(
         ],
     }
 
-def keyword_report(
-    found: dict[str, Any], rows: list[dict[str, Any]]
-) -> dict[str, Any]:
+
+def keyword_report(found: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
     """What the caller needs in order to describe these results honestly."""
     rows_in = found.get("rows") or []
     return {
@@ -187,7 +183,6 @@ def keyword_report(
         "n_exact": len(rows_in) if found.get("mode") == "strict" else 0,
         "n_returned": len(rows),
         "coverage": [
-            {"arxiv_id": hit["arxiv_id"], "matched": hit["coverage"], "of": hit["total"]}
-            for hit in rows_in
+            {"arxiv_id": hit["arxiv_id"], "matched": hit["coverage"], "of": hit["total"]} for hit in rows_in
         ],
     }

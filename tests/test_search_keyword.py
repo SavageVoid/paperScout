@@ -41,10 +41,14 @@ class FakeCursor:
         return list(self.strict_rows)
 
     def executed_kinds(self):
-        return ["relaxed" if "INTERSECT" in sql else
-                "stems" if "tsvector_to_array(to_tsvector" in sql and
-                "INTERSECT" not in sql and "paper_meta" not in sql else
-                "strict" for sql, _ in self.calls]
+        return [
+            "relaxed"
+            if "INTERSECT" in sql
+            else "stems"
+            if "tsvector_to_array(to_tsvector" in sql and "INTERSECT" not in sql and "paper_meta" not in sql
+            else "strict"
+            for sql, _ in self.calls
+        ]
 
 
 class DecisionTests(unittest.TestCase):
@@ -58,8 +62,7 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual(cur.executed_kinds(), ["stems", "strict"])
 
     def test_strict_miss_falls_back_to_relaxed(self):
-        cur = FakeCursor(["bert", "pretrain", "mask"], [],
-                         [("2401.2", "B", 2, 0.9), ("2401.3", "C", 1, 0.4)])
+        cur = FakeCursor(["bert", "pretrain", "mask"], [], [("2401.2", "B", 2, 0.9), ("2401.3", "C", 1, 0.4)])
         out = search_keyword(cur, "BERT pretraining masked")
         self.assertEqual(out["mode"], "relaxed")
         self.assertEqual([r["coverage"] for r in out["rows"]], [2, 1])

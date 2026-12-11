@@ -5,6 +5,7 @@ later query raised `OperationalError: the connection is closed`, /health honestl
 reported `db: down`, and nothing ever reconnected - search stayed down until a
 human restarted the container. These tests pin the behaviour that fixes it.
 """
+
 from __future__ import annotations
 
 import sys
@@ -47,7 +48,7 @@ def test_no_connection_yet_opens_one(fake_psycopg):
 
 def test_closed_handle_is_replaced_not_reused(fake_psycopg):
     db = PgSearchDb("postgresql://u:p@h:5432/db")
-    db._conn = FakeConn(closed=True)          # what a postgres restart leaves behind
+    db._conn = FakeConn(closed=True)  # what a postgres restart leaves behind
 
     conn = db.connect()
 

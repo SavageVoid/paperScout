@@ -41,7 +41,9 @@ def rich_entry(
     if "updated" not in omit:
         parts.append(f"<updated>{ts(updated) if isinstance(updated, datetime) else updated}</updated>")
     if "published" not in omit:
-        parts.append(f"<published>{ts(published) if isinstance(published, datetime) else published}</published>")
+        parts.append(
+            f"<published>{ts(published) if isinstance(published, datetime) else published}</published>"
+        )
     if "title" not in omit:
         parts.append(f"<title>{title}</title>")
     if "summary" not in omit:
@@ -51,7 +53,9 @@ def rich_entry(
     if comment:
         parts.append(f"<arxiv:comment>{comment}</arxiv:comment>")
     parts.append(f'<link href="http://arxiv.org/abs/{arxiv_id}v{version}" rel="alternate" type="text/html"/>')
-    parts.append(f'<link title="pdf" href="http://arxiv.org/pdf/{arxiv_id}v{version}" rel="related" type="application/pdf"/>')
+    parts.append(
+        f'<link title="pdf" href="http://arxiv.org/pdf/{arxiv_id}v{version}" rel="related" type="application/pdf"/>'
+    )
     if primary:
         parts.append(f'<arxiv:primary_category term="{primary}" scheme="http://arxiv.org/schemas/atom"/>')
     for c in categories:
@@ -77,7 +81,12 @@ def write_bronze(
         body = FEED_HEAD.format(total=len(entries), n=len(chunk)) + "\n".join(chunk) + "\n</feed>"
         store.put_bytes(prefix + name, body.encode("utf-8"))
     if complete:
-        manifest = {"complete": True, "ingest_date": day.isoformat(), "pages": names, "fetched_at": ts(fetched_at)}
+        manifest = {
+            "complete": True,
+            "ingest_date": day.isoformat(),
+            "pages": names,
+            "fetched_at": ts(fetched_at),
+        }
         store.put_bytes(prefix + "_manifest.json", json.dumps(manifest).encode())
 
 

@@ -49,9 +49,17 @@ class SignTestTests(unittest.TestCase):
 
 class ProvisionalTests(unittest.TestCase):
     def test_proposed_grade_marks_the_run_provisional(self):
-        items = [{"kind": "k", "query": "q", "param": {"q": "q"}, "candidates": [
-            {"arxiv_id": "a", "grade": 2, "by": "golden"},
-            {"arxiv_id": "b", "grade": 1, "by": "proposed"}]}]
+        items = [
+            {
+                "kind": "k",
+                "query": "q",
+                "param": {"q": "q"},
+                "candidates": [
+                    {"arxiv_id": "a", "grade": 2, "by": "golden"},
+                    {"arxiv_id": "b", "grade": 1, "by": "proposed"},
+                ],
+            }
+        ]
         _, prov = ge.evaluate(items, lambda q, m: ["a"], ("vector",), 10)
         self.assertTrue(prov)
         items[0]["candidates"][1]["by"] = "confirmed"
@@ -69,9 +77,13 @@ _spec2.loader.exec_module(gr)
 
 class GradeToolTests(unittest.TestCase):
     def item(self):
-        return {"candidates": [{"arxiv_id": "g", "grade": 2, "by": "golden"},
-                               {"arxiv_id": "a", "grade": 0, "by": "proposed"},
-                               {"arxiv_id": "b", "grade": 1, "by": "proposed"}]}
+        return {
+            "candidates": [
+                {"arxiv_id": "g", "grade": 2, "by": "golden"},
+                {"arxiv_id": "a", "grade": 0, "by": "proposed"},
+                {"arxiv_id": "b", "grade": 1, "by": "proposed"},
+            ]
+        }
 
     def test_edits_confirm_only_what_they_touch(self):
         it = self.item()

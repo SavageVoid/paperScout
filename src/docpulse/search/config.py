@@ -111,5 +111,5 @@ def _redact(dsn: str) -> str:
         return dsn
     head, tail = dsn.split("@", 1)
     scheme = head.split("//", 1)[0] + "//" if "//" in head else ""
-    user = head[len(scheme):].split(":", 1)[0]
+    user = head[len(scheme) :].split(":", 1)[0]
     return f"{scheme}{user}:***@{tail}"

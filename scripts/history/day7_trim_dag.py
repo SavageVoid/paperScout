@@ -28,7 +28,7 @@ import sys
 
 TARGET = pathlib.Path("dags/arxiv_bronze_ingest.py")
 
-OLD = '''    @task(execution_timeout=timedelta(minutes=60))
+OLD = """    @task(execution_timeout=timedelta(minutes=60))
     def embed_papers(_checked_meta: dict) -> dict:
         from docpulse.embed.tasks import run_build_embeddings
 
@@ -45,16 +45,16 @@ OLD = '''    @task(execution_timeout=timedelta(minutes=60))
         embed_papers(check_meta(load_meta(verified_silver)))
     )
     return verified_embeddings
-'''
+"""
 
-NEW = '''    # Embeddings are deliberately not in this DAG. sentence-transformers is not in
+NEW = """    # Embeddings are deliberately not in this DAG. sentence-transformers is not in
     # this image and build_encoder() raises rather than writing meaningless vectors,
     # so the step belongs to the container that owns the model: `make embed`.
     # What this DAG guarantees is that every paper_meta row is searchable, and
     # check_meta is the task that proves it.
     verified_silver = verify_silver(build_silver(verify_bronze(ingest_to_bronze(ensure_bucket()))))
     return check_meta(load_meta(verified_silver))
-'''
+"""
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -74,21 +74,21 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     hits = before.count(OLD)
     if hits != 1:
-        raise SystemExit(
-            f"ERROR: anchor appears {hits} times, expected exactly 1. Nothing was written."
-        )
+        raise SystemExit(f"ERROR: anchor appears {hits} times, expected exactly 1. Nothing was written.")
     after = before.replace(OLD, NEW, 1)
     ast.parse(after)
     print("  + embed_papers and verify_embeddings removed; the DAG ends at check_meta")
 
     if args.dry_run:
-        sys.stdout.writelines(difflib.unified_diff(
-            before.splitlines(keepends=True),
-            after.splitlines(keepends=True),
-            fromfile=f"{path} (current)",
-            tofile=f"{path} (patched)",
-            n=3,
-        ))
+        sys.stdout.writelines(
+            difflib.unified_diff(
+                before.splitlines(keepends=True),
+                after.splitlines(keepends=True),
+                fromfile=f"{path} (current)",
+                tofile=f"{path} (patched)",
+                n=3,
+            )
+        )
         print("--dry-run: nothing written.")
         return 0
 

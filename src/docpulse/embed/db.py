@@ -93,9 +93,7 @@ class PgEmbeddingDb:
                 )
                 """
             )
-            cur.execute(
-                f"CREATE INDEX IF NOT EXISTS {self.table}_model_fp_idx ON {self.table} (model_fp)"
-            )
+            cur.execute(f"CREATE INDEX IF NOT EXISTS {self.table}_model_fp_idx ON {self.table} (model_fp)")
             cur.execute(
                 """
                 CREATE TABLE IF NOT EXISTS embedding_runs (
@@ -216,9 +214,7 @@ class PgEmbeddingDb:
         if not rows:
             return 0
         conn = self.connect()
-        params = [
-            (pid, ver, th, fp, _vector_literal(vec), chars) for (pid, ver, th, fp, vec, chars) in rows
-        ]
+        params = [(pid, ver, th, fp, _vector_literal(vec), chars) for (pid, ver, th, fp, vec, chars) in rows]
         with conn.cursor() as cur:
             cur.executemany(
                 f"""

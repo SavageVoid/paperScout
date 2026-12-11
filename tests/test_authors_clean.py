@@ -22,7 +22,7 @@ class CleanNameTests(unittest.TestCase):
         self.assertEqual(clean_name("Łukasz Smoli{ń}ski"), "Łukasz Smoliński")
 
     def test_latex_accents_are_composed(self):
-        self.assertEqual(clean_name("M{\\\"u}ller"), "Müller")
+        self.assertEqual(clean_name('M{\\"u}ller'), "Müller")
         self.assertEqual(clean_name("Dvo{\\v r}{\\'a}k"), "Dvov rák")
 
     def test_html_entities_are_unescaped(self):

@@ -110,7 +110,9 @@ def submitted_range_query(categories: tuple[str, ...] | list[str], start: dateti
     returns the same rows (checked 2026-12-06: 442 = 442 for one day of cs.LG/CL/AI).
     """
     last = end - timedelta(minutes=1)
-    return f"({build_search_query(categories)}) AND submittedDate:[{_api_minute(start)} TO {_api_minute(last)}]"
+    return (
+        f"({build_search_query(categories)}) AND submittedDate:[{_api_minute(start)} TO {_api_minute(last)}]"
+    )
 
 
 def _parse_ts(text: str | None) -> datetime:
@@ -262,7 +264,11 @@ class ArxivClient:
                     delay = max(delay, retry_after)
                 log.warning(
                     "arXiv request failed (attempt %d/%d, start=%d): %s; retrying in %.1fs",
-                    attempt, self._s.max_attempts, start, exc, delay,
+                    attempt,
+                    self._s.max_attempts,
+                    start,
+                    exc,
+                    delay,
                 )
                 self._sleep(delay)
         raise ArxivRetriesExhausted(

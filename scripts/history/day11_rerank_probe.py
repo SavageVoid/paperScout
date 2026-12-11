@@ -21,6 +21,7 @@ human would actually read -- and reports both. If the target is absent from the
 wide run, the failure is representation, not ranking, and no reranker can fix it;
 the script says so rather than reporting a cheerful zero.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -73,9 +74,7 @@ def main() -> int:
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     args = ap.parse_args()
 
-    before, ms_before = call(
-        args.base, {"q": args.query, "limit": args.limit_off, "mode": "vector"}
-    )
+    before, ms_before = call(args.base, {"q": args.query, "limit": args.limit_off, "mode": "vector"})
     rank_before = rank_of(before, args.target)
 
     after, ms_after = call(
@@ -123,19 +122,27 @@ def main() -> int:
     print(f"\nwithout reranker : rank {rank_before} of {args.limit_off}   ({ms_before:.0f} ms round trip)")
     if rank_after is None:
         print(f"with reranker    : not in the top {args.limit_on}  ({ms_after:.0f} ms)")
-        print("\nThe target was a candidate but the reranker pushed it out. Report it - that is\n"
-              "a regression the model caused, not noise.")
+        print(
+            "\nThe target was a candidate but the reranker pushed it out. Report it - that is\n"
+            "a regression the model caused, not noise."
+        )
         return 1
 
     moved = rank_before - rank_after
     print(f"with reranker    : rank {rank_after} of {args.limit_on}    ({ms_after:.0f} ms)")
-    print(f"movement         : {moved:+d} places  ({'up' if moved > 0 else 'down' if moved < 0 else 'unchanged'})")
+    print(
+        f"movement         : {moved:+d} places  ({'up' if moved > 0 else 'down' if moved < 0 else 'unchanged'})"
+    )
     if rerank_echo:
         print(f"model            : {rerank_echo.get('model')}")
-        print(f"pool reranked    : {rerank_echo.get('n_in')} rows, {rerank_echo.get('took_ms')} ms of model time")
-        move = (rerank_echo.get("movement") or {})
+        print(
+            f"pool reranked    : {rerank_echo.get('n_in')} rows, {rerank_echo.get('took_ms')} ms of model time"
+        )
+        move = rerank_echo.get("movement") or {}
         if move:
-            print(f"pool churn       : {move.get('moved')}/{move.get('n')} rows moved, max {move.get('max_move')} places")
+            print(
+                f"pool churn       : {move.get('moved')}/{move.get('n')} rows moved, max {move.get('max_move')} places"
+            )
     print(f"latency cost     : {ms_after - ms_before:+.0f} ms per query")
     return 0
 

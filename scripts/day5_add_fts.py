@@ -43,8 +43,7 @@ FTS_EXPR = (
 DDL: tuple[tuple[str, str], ...] = (
     (
         "add the generated column (one-time backfill of 4,271 rows)",
-        f"ALTER TABLE {TABLE} ADD COLUMN IF NOT EXISTS fts tsvector "
-        f"GENERATED ALWAYS AS ({FTS_EXPR}) STORED",
+        f"ALTER TABLE {TABLE} ADD COLUMN IF NOT EXISTS fts tsvector GENERATED ALWAYS AS ({FTS_EXPR}) STORED",
     ),
     (
         "GIN index on fts: match becomes a bitmap lookup, not a scan",
@@ -168,8 +167,10 @@ def main(argv: list[str] | None = None) -> int:
                 print("   FAIL  column fts does not exist")
                 return 1
             name, dtype, generated = row
-            print(f"   column     {name} {dtype} "
-                  f"({'GENERATED ALWAYS ... STORED' if generated else 'NOT GENERATED'})")
+            print(
+                f"   column     {name} {dtype} "
+                f"({'GENERATED ALWAYS ... STORED' if generated else 'NOT GENERATED'})"
+            )
             if not generated:
                 return 1
 
@@ -181,8 +182,7 @@ def main(argv: list[str] | None = None) -> int:
 
             cur.execute(NULL_CHECK)
             empty = int(cur.fetchone()[0])
-            print(f"   empty      {empty} rows with a null tsvector "
-                  f"({'ok' if empty == 0 else 'unexpected'})")
+            print(f"   empty      {empty} rows with a null tsvector ({'ok' if empty == 0 else 'unexpected'})")
 
             cur.execute(AGREEMENT_SQL, {"tsq": BENCH_TSQ})
             stored, inline = (int(v) for v in cur.fetchone())

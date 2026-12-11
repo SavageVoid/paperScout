@@ -21,7 +21,7 @@ import sys
 
 TARGET = pathlib.Path("src/docpulse/search/db.py")
 APPLIED_MARKER = "def search_author("
-ANCHOR = '''    def paper(self, arxiv_id: str) -> dict[str, Any] | None:'''
+ANCHOR = """    def paper(self, arxiv_id: str) -> dict[str, Any] | None:"""
 
 METHOD = '''    def search_author(
         self,

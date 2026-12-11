@@ -45,22 +45,61 @@ limit {n}
 """
 
 STOPWORDS = {
-    "a", "an", "the", "of", "for", "and", "or", "with", "in", "on", "to", "via",
-    "using", "towards", "toward", "from", "by", "at", "as", "is", "are", "we",
-    "this", "that", "these", "those", "its", "their", "can", "does", "not", "be",
+    "a",
+    "an",
+    "the",
+    "of",
+    "for",
+    "and",
+    "or",
+    "with",
+    "in",
+    "on",
+    "to",
+    "via",
+    "using",
+    "towards",
+    "toward",
+    "from",
+    "by",
+    "at",
+    "as",
+    "is",
+    "are",
+    "we",
+    "this",
+    "that",
+    "these",
+    "those",
+    "its",
+    "their",
+    "can",
+    "does",
+    "not",
+    "be",
 }
 
 
 def fetch_rows(n: int, compose: str) -> list[tuple[str, str, str, str]]:
     cmd = compose.split() + [
-        "exec", "-T", "postgres", "psql", "-U", "docpulse", "-d", "docpulse_embed",
-        "-A", "-F", "\x1f", "-t", "-c", SQL.format(n=n),
+        "exec",
+        "-T",
+        "postgres",
+        "psql",
+        "-U",
+        "docpulse",
+        "-d",
+        "docpulse_embed",
+        "-A",
+        "-F",
+        "\x1f",
+        "-t",
+        "-c",
+        SQL.format(n=n),
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if proc.returncode != 0:
-        raise SystemExit(
-            "psql failed — is the stack up?\n" + (proc.stderr or proc.stdout)[-800:]
-        )
+        raise SystemExit("psql failed — is the stack up?\n" + (proc.stderr or proc.stdout)[-800:])
     rows = []
     for line in proc.stdout.splitlines():
         if not line.strip():

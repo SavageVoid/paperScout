@@ -39,8 +39,8 @@ if ENABLED:  # pragma: no cover - only meaningful inside Airflow
         dag_id="docpulse_embeddings",
         description="Incremental embeddings: silver text_hash -> pgvector",
         start_date=datetime(2026, 10, 26),
-        schedule="0 5 * * *",          # after the bronze/silver run at 01:00 UTC
-        max_active_runs=1,             # same reason as the ingest DAG
+        schedule="0 5 * * *",  # after the bronze/silver run at 01:00 UTC
+        max_active_runs=1,  # same reason as the ingest DAG
         catchup=False,
         default_args={
             "retries": 1,

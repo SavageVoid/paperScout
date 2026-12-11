@@ -60,7 +60,9 @@ class SqlRenderTests(unittest.TestCase):
 
     def keyword_sql(self, mode="or"):
         return probe.KEYWORD_SQL.format(
-            table="paper_embeddings", meta="paper_meta", idcol="paper_id",
+            table="paper_embeddings",
+            meta="paper_meta",
+            idcol="paper_id",
             query_expr=probe.QUERY_EXPR[mode],
         )
 
@@ -91,8 +93,10 @@ class TsqueryTests(unittest.TestCase):
     def test_terms_are_ored_not_anded(self):
         # this is the whole point: websearch_to_tsquery ANDs, which returned 1 of
         # 4,271 papers for a five-word query
-        self.assertEqual(probe.tsquery_or("BERT pretraining masked language model"),
-                         "bert | pretraining | masked | language | model")
+        self.assertEqual(
+            probe.tsquery_or("BERT pretraining masked language model"),
+            "bert | pretraining | masked | language | model",
+        )
 
     def test_names_survive(self):
         self.assertEqual(probe.tsquery_or("Yann LeCun"), "yann | lecun")

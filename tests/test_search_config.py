@@ -23,7 +23,12 @@ class DefaultsTests(unittest.TestCase):
 
     def test_env_overrides(self):
         s = SearchSettings.from_env(
-            {"SEARCH_PORT": "9000", "SEARCH_DEFAULT_LIMIT": "3", "SEARCH_MAX_LIMIT": "7", "SEARCH_CACHE_SIZE": "0"}
+            {
+                "SEARCH_PORT": "9000",
+                "SEARCH_DEFAULT_LIMIT": "3",
+                "SEARCH_MAX_LIMIT": "7",
+                "SEARCH_CACHE_SIZE": "0",
+            }
         )
         self.assertEqual((s.port, s.default_limit, s.max_limit, s.cache_size), (9000, 3, 7, 0))
 

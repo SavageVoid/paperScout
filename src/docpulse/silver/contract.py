@@ -17,7 +17,17 @@ from typing import Any
 import yaml
 
 TYPES = frozenset({"string", "int32", "list_string", "timestamp_utc"})
-_KNOWN_COLUMN_KEYS = {"name", "type", "nullable", "reason", "pattern", "min_length", "min_items", "min_value", "derived_from"}
+_KNOWN_COLUMN_KEYS = {
+    "name",
+    "type",
+    "nullable",
+    "reason",
+    "pattern",
+    "min_length",
+    "min_items",
+    "min_value",
+    "derived_from",
+}
 
 
 class ContractError(ValueError):
@@ -101,7 +111,9 @@ def load_contract(path: str | Path) -> Contract:
         for c in columns:
             missing = set(c.derived_from) - set(names)
             if missing:
-                raise ContractError(f"column {c.name!r}: derived_from references unknown columns {sorted(missing)}")
+                raise ContractError(
+                    f"column {c.name!r}: derived_from references unknown columns {sorted(missing)}"
+                )
         pk = doc["primary_key"]
         part = doc["partition"]["column"]
         if pk not in names:

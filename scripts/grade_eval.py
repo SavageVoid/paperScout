@@ -64,7 +64,9 @@ def main(argv: list[str] | None = None) -> int:
     path = Path(args.pool)
     doc = json.loads(path.read_text())
     todo = [it for it in doc["items"] if args.all or not is_confirmed(it)]
-    print(f"{len(todo)} of {len(doc['items'])} queries to review. Enter = accept, 3=1 = change, s = skip, q = quit")
+    print(
+        f"{len(todo)} of {len(doc['items'])} queries to review. Enter = accept, 3=1 = change, s = skip, q = quit"
+    )
     for n, item in enumerate(todo, start=1):
         while True:
             show(item, n, len(todo))

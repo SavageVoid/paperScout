@@ -51,9 +51,7 @@ def build_scorer(model_name: str = MODEL_NAME) -> Callable[[str, list[str]], lis
     try:
         model = CrossEncoder(model_name, device=os.environ.get("RERANK_DEVICE") or None)
     except Exception as exc:
-        raise RerankUnavailable(
-            f"could not load {model_name}: {type(exc).__name__}: {exc}"
-        ) from exc
+        raise RerankUnavailable(f"could not load {model_name}: {type(exc).__name__}: {exc}") from exc
 
     def scorer(query: str, docs: list[str]) -> list[float]:
         if not docs:

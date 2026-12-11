@@ -80,8 +80,15 @@ SELECT count(*) FROM paper_meta m WHERE m.authors_ci @> ARRAY[%(key)s]::text[]
 # showed what that costs.
 _SINGLE_CHAR_BRACES_RE = re.compile(r"\{([^{}\\\\])\}")
 _LATEX_ACCENT_RE = re.compile(r"\{\\([`'^\"~=.])\s*\{?([A-Za-z])\}?\}")
-_ACCENT_MAP = {"'": "\u0301", "`": "\u0300", "^": "\u0302", '"': "\u0308",
-               "~": "\u0303", "=": "\u0304", ".": "\u0307"}
+_ACCENT_MAP = {
+    "'": "\u0301",
+    "`": "\u0300",
+    "^": "\u0302",
+    '"': "\u0308",
+    "~": "\u0303",
+    "=": "\u0304",
+    ".": "\u0307",
+}
 
 
 def _compose(letter: str, combining: str) -> str:
@@ -91,8 +98,7 @@ def _compose(letter: str, combining: str) -> str:
 def clean_name(name: str | None) -> str:
     """Fold arXiv's markup debris out of a name and collapse its whitespace."""
     text = unescape(name or "")
-    text = _LATEX_ACCENT_RE.sub(
-        lambda m: _compose(m.group(2), _ACCENT_MAP.get(m.group(1), "")), text)
+    text = _LATEX_ACCENT_RE.sub(lambda m: _compose(m.group(2), _ACCENT_MAP.get(m.group(1), "")), text)
     text = _SINGLE_CHAR_BRACES_RE.sub(r"\1", text)
     text = text.replace("{", "").replace("}", "").replace("\\", "")
     return " ".join(text.split())
@@ -109,8 +115,7 @@ def normalise(author: str | None) -> str:
 
 def tokens(author: str | None) -> list[str]:
     """Cheap pre-check only; Postgres builds the real tsquery from the key."""
-    return [t for t in re.findall(r"[^\W\d_][\w'-]*", (author or "").lower())
-            if len(t) >= MIN_KEY]
+    return [t for t in re.findall(r"[^\W\d_][\w'-]*", (author or "").lower()) if len(t) >= MIN_KEY]
 
 
 def _row(row) -> dict:
@@ -143,11 +148,9 @@ def search_author(
     """
     key = normalise(author)
     if not tokens(author) or not key:
-        return {"mode": "empty", "author": "", "key": key, "rows": [],
-                "total_matches": None}
+        return {"mode": "empty", "author": "", "key": key, "rows": [], "total_matches": None}
 
-    params = {"key": key, "limit": limit, "category": category,
-              "since": since, "until": until}
+    params = {"key": key, "limit": limit, "category": category, "since": since, "until": until}
 
     cur.execute(EXACT_SQL, params)
     rows = [_row(r) for r in cur.fetchall()]

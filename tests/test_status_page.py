@@ -47,14 +47,20 @@ class VerdictTests(unittest.TestCase):
         self.assertEqual(len(v["problems"]), 1)
 
     def test_stale_ingest_is_a_problem(self):
-        v = status.verdict(HEALTHY, pipeline(ingest_dag={"last_status": "success",
-                                                         "last_success": hours_ago(339)}), NOW)
+        v = status.verdict(
+            HEALTHY, pipeline(ingest_dag={"last_status": "success", "last_success": hours_ago(339)}), NOW
+        )
         self.assertFalse(v["ok"])
         self.assertIn("339 h ago", v["problems"][0])
 
     def test_failed_last_run_is_reported_with_the_streak(self):
-        v = status.verdict(HEALTHY, pipeline(ingest_dag={
-            "last_status": "failed", "last_success": hours_ago(10), "failed_since_success": 1}), NOW)
+        v = status.verdict(
+            HEALTHY,
+            pipeline(
+                ingest_dag={"last_status": "failed", "last_success": hours_ago(10), "failed_since_success": 1}
+            ),
+            NOW,
+        )
         self.assertFalse(v["ok"])
         self.assertIn("1 failed since the last success", " ".join(v["problems"]))
 
@@ -73,12 +79,14 @@ class VerdictTests(unittest.TestCase):
 
 class RenderTests(unittest.TestCase):
     def test_database_values_are_escaped(self):
-        page = status.render({
-            "verdict": {"ok": False, "problems": ["<script>x</script>"]},
-            "health": HEALTHY,
-            "pipeline": {"jobs": {}, "recent": [{"job": "<b>", "run_key": "k"}]},
-            "generated_at": NOW,
-        })
+        page = status.render(
+            {
+                "verdict": {"ok": False, "problems": ["<script>x</script>"]},
+                "health": HEALTHY,
+                "pipeline": {"jobs": {}, "recent": [{"job": "<b>", "run_key": "k"}]},
+                "generated_at": NOW,
+            }
+        )
         self.assertNotIn("<script>x", page)
         self.assertIn("&lt;script&gt;", page)
         self.assertNotIn("<td><b></td>", page)
@@ -120,8 +128,10 @@ class RouteTests(unittest.TestCase):
 
     def test_everything_fresh_is_a_green_200_page(self):
         now = dt.datetime.now(dt.timezone.utc)
-        fresh = {j: {"last_status": "success", "last_success": now - dt.timedelta(hours=1)}
-                 for j in ("ingest_dag", "backup", "restore_drill")}
+        fresh = {
+            j: {"last_status": "success", "last_success": now - dt.timedelta(hours=1)}
+            for j in ("ingest_dag", "backup", "restore_drill")
+        }
         db = LedgerFakeDb({"ledger": "ok", "jobs": fresh, "recent": []})
         if db.health("x").get("n_meta", 0) > db.health("x").get("n_vectors", 0):
             self.skipTest("fake reports unvectorised papers")

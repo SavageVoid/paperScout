@@ -86,7 +86,7 @@ def render(report: dict[str, Any]) -> str:
     colour, word = ("#1a7f37", "ALL CHECKS PASS") if v["ok"] else ("#cf222e", "NEEDS ATTENTION")
     problems = "".join(f"<li>{html.escape(p)}</li>" for p in v["problems"]) or "<li>none</li>"
 
-    model = (health.get("model") or {})
+    model = health.get("model") or {}
     facts = [
         ("database", health.get("db")),
         ("papers / vectors", f"{health.get('n_meta', '—')} / {health.get('n_vectors', '—')}"),

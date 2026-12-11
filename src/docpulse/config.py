@@ -97,8 +97,10 @@ class ArxivSettings:
         put(
             "skipped_announcements",
             "ARXIV_SKIPPED_ANNOUNCEMENTS",  # extra ET dates, comma-separated, added to the known ones
-            lambda v: KNOWN_SKIPPED_ANNOUNCEMENTS
-            | frozenset(date.fromisoformat(d.strip()) for d in v.split(",") if d.strip()),
+            lambda v: (
+                KNOWN_SKIPPED_ANNOUNCEMENTS
+                | frozenset(date.fromisoformat(d.strip()) for d in v.split(",") if d.strip())
+            ),
         )
         return cls(**kwargs)
 

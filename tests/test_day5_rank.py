@@ -22,8 +22,10 @@ _spec.loader.exec_module(probe)
 class TokenizeTests(unittest.TestCase):
     def test_stopwords_are_dropped(self):
         # 'for' appears in 4,176 of 4,271 papers; it must never reach a tsquery
-        self.assertEqual(probe.tokenize("sparse attention for long documents"),
-                         ["sparse", "attention", "long", "documents"])
+        self.assertEqual(
+            probe.tokenize("sparse attention for long documents"),
+            ["sparse", "attention", "long", "documents"],
+        )
 
     def test_symbols_allowed_inside_tokens_are_lowercased(self):
         self.assertEqual(probe.tokenize("BERT-4 and GPT4"), ["bert", "gpt4"])
@@ -55,8 +57,7 @@ class AnchorTests(unittest.TestCase):
 
     def test_partly_absent_query_keeps_the_present_token(self):
         tokens = ["yann", "transformer"]
-        self.assertEqual(probe.pick_anchors(tokens, {"yann": 0, "transformer": 900}),
-                         ["transformer"])
+        self.assertEqual(probe.pick_anchors(tokens, {"yann": 0, "transformer": 900}), ["transformer"])
 
     def test_ties_resolve_by_query_order(self):
         tokens = ["alpha", "beta"]
@@ -133,10 +134,8 @@ class SqlRenderTests(unittest.TestCase):
             self.assertIn("%(tsq)s", probe.ranked_sql(tsv, rank))
 
     def test_weighted_arm_weights_the_title_higher_than_the_abstract(self):
-        self.assertIn("setweight(to_tsvector('english', coalesce(m.title, '')), 'A')",
-                      probe.TSV_W)
-        self.assertIn("setweight(to_tsvector('english', coalesce(m.abstract, '')), 'B')",
-                      probe.TSV_W)
+        self.assertIn("setweight(to_tsvector('english', coalesce(m.title, '')), 'A')", probe.TSV_W)
+        self.assertIn("setweight(to_tsvector('english', coalesce(m.abstract, '')), 'B')", probe.TSV_W)
         self.assertIn("'{0.05,0.2,0.3,1.0}'", probe.WEIGHTS)
 
     def test_plain_arm_does_not_weight(self):

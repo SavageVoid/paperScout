@@ -56,9 +56,7 @@ def run(
             "Old rows must be dropped before querying."
         )
     elif model_fps and model_fps[0] != encoder.fingerprint:
-        errors.append(
-            f"V2 table holds {model_fps[0]} but this build uses {encoder.fingerprint}"
-        )
+        errors.append(f"V2 table holds {model_fps[0]} but this build uses {encoder.fingerprint}")
 
     # V1 / V4 ------------------------------------------------------------
     if int(stats.get("n_wrong_dim") or 0) > 0:
@@ -89,7 +87,11 @@ def run(
         warnings.append(f"V6 {len(orphans)} vectors have no silver paper (e.g. {orphans[:5]})")
 
     # V7 -----------------------------------------------------------------
-    drift = [pid for pid in (silver_ids & db_ids) if silver_hashes.get(pid) and db_hashes[pid] != silver_hashes[pid]]
+    drift = [
+        pid
+        for pid in (silver_ids & db_ids)
+        if silver_hashes.get(pid) and db_hashes[pid] != silver_hashes[pid]
+    ]
     if drift:
         errors.append(
             f"V7 {len(drift)} stored text_hash values are stale versus silver "

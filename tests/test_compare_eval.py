@@ -31,9 +31,15 @@ ev = _load("day8_eval")
 
 
 def r(query, rank, *, kind="phrase", mode="vector", ids=None, expect="p"):
-    return {"kind": kind, "mode": mode, "query": query, "expect": [expect],
-            "rank": rank, "rr": (1 / rank) if rank else 0.0,
-            "ids": ids if ids is not None else [f"{query}-{rank}"]}
+    return {
+        "kind": kind,
+        "mode": mode,
+        "query": query,
+        "expect": [expect],
+        "rank": rank,
+        "rr": (1 / rank) if rank else 0.0,
+        "ids": ids if ids is not None else [f"{query}-{rank}"],
+    }
 
 
 class McNemarTests(unittest.TestCase):
@@ -73,8 +79,9 @@ class FlipTableTests(unittest.TestCase):
 
     def test_flips_record_both_ranks(self):
         g = cmp.compare([r("q", 3)], [r("q", 0)])["groups"][("phrase", "vector")]
-        self.assertEqual(g["flips"], [{"cell": "a_only", "query": "q", "expect": "p",
-                                       "rank_a": 3, "rank_b": 0}])
+        self.assertEqual(
+            g["flips"], [{"cell": "a_only", "query": "q", "expect": "p", "rank_a": 3, "rank_b": 0}]
+        )
 
 
 class PairingTests(unittest.TestCase):
@@ -95,8 +102,12 @@ class PairingTests(unittest.TestCase):
         self.assertEqual((g["n"], g["a_only"], g["neither"]), (2, 1, 1))
 
     def test_cross_mode_pairs_on_the_query(self):
-        rows = [r("q1", 5, mode="vector"), r("q1", 0, mode="hybrid"),
-                r("q2", 0, mode="vector"), r("q2", 2, mode="hybrid")]
+        rows = [
+            r("q1", 5, mode="vector"),
+            r("q1", 0, mode="hybrid"),
+            r("q2", 0, mode="vector"),
+            r("q2", 2, mode="hybrid"),
+        ]
         groups = cmp.compare(rows, rows, mode_a="vector", mode_b="hybrid")["groups"]
         g = groups[("phrase", "vector vs hybrid")]
         self.assertEqual((g["a_only"], g["b_only"]), (1, 1))
@@ -108,28 +119,38 @@ class PairingTests(unittest.TestCase):
 
 class ComparabilityTests(unittest.TestCase):
     def test_different_golden_sets_are_fatal(self):
-        fatal, _ = cmp.comparability({"golden_sha256": "a", "k": 10},
-                                     {"golden_sha256": "b", "k": 10})
+        fatal, _ = cmp.comparability({"golden_sha256": "a", "k": 10}, {"golden_sha256": "b", "k": 10})
         self.assertTrue(fatal)
 
     def test_corpus_drift_is_a_warning_only(self):
         fatal, warn = cmp.comparability(
-            {"golden_sha256": "a", "k": 10, "n_meta": 8937},
-            {"golden_sha256": "a", "k": 10, "n_meta": 15485})
+            {"golden_sha256": "a", "k": 10, "n_meta": 8937}, {"golden_sha256": "a", "k": 10, "n_meta": 15485}
+        )
         self.assertEqual(fatal, [])
         self.assertTrue(any("n_meta" in w for w in warn))
 
     def test_identical_lists_raise_the_no_treatment_warning(self):
         rows = [r("q1", 1), r("q2", 0)]
         res = cmp.compare(rows, rows)
-        text = cmp.render(res, {}, {}, metric="found", k=10, show=0, names=("a", "b"),
-                          warnings=[], a_rows=rows, b_rows=rows)
+        text = cmp.render(
+            res, {}, {}, metric="found", k=10, show=0, names=("a", "b"), warnings=[], a_rows=rows, b_rows=rows
+        )
         self.assertIn("never reached the system", text)
 
     def test_differing_lists_do_not_raise_it(self):
         a, b = [r("q", 3, ids=["x", "y"])], [r("q", 3, ids=["y", "x"])]
-        text = cmp.render(cmp.compare(a, b), {}, {}, metric="found", k=10, show=0,
-                          names=("a", "b"), warnings=[], a_rows=a, b_rows=b)
+        text = cmp.render(
+            cmp.compare(a, b),
+            {},
+            {},
+            metric="found",
+            k=10,
+            show=0,
+            names=("a", "b"),
+            warnings=[],
+            a_rows=a,
+            b_rows=b,
+        )
         self.assertNotIn("never reached the system", text)
 
 
@@ -176,11 +197,11 @@ class WriteReportTests(unittest.TestCase):
     def test_only_the_block_is_replaced(self):
         with tempfile.TemporaryDirectory() as d:
             out = pathlib.Path(d) / "EVAL.md"
-            out.write_text(f"intro\n{ev.BEGIN_MARK}\nold\n{ev.END_MARK}\nanalysis\n",
-                           encoding="utf-8")
+            out.write_text(f"intro\n{ev.BEGIN_MARK}\nold\n{ev.END_MARK}\nanalysis\n", encoding="utf-8")
             ev.write_report(out, "new\n")
-            self.assertEqual(out.read_text(encoding="utf-8"),
-                             f"intro\n{ev.BEGIN_MARK}\nnew\n{ev.END_MARK}\nanalysis\n")
+            self.assertEqual(
+                out.read_text(encoding="utf-8"), f"intro\n{ev.BEGIN_MARK}\nnew\n{ev.END_MARK}\nanalysis\n"
+            )
 
     def test_existing_file_without_markers_is_refused_and_untouched(self):
         with tempfile.TemporaryDirectory() as d:

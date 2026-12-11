@@ -30,8 +30,9 @@ def search(base: str, q: str, mode: str, k: int, timeout: float) -> list[dict]:
     return [r for r in payload.get("results", []) if isinstance(r, dict) and r.get("arxiv_id")]
 
 
-def build(golden: list[dict], kinds: set[str], base: str, k: int, timeout: float,
-          old: dict[str, dict]) -> list[dict]:
+def build(
+    golden: list[dict], kinds: set[str], base: str, k: int, timeout: float, old: dict[str, dict]
+) -> list[dict]:
     items: list[dict] = []
     by_query: dict[str, dict] = {}
     for item in golden:
@@ -44,8 +45,9 @@ def build(golden: list[dict], kinds: set[str], base: str, k: int, timeout: float
         cands: dict[str, dict] = {}
         for mode in MODES:
             for rank, row in enumerate(search(base, q, mode, k, timeout), start=1):
-                c = cands.setdefault(row["arxiv_id"], {"arxiv_id": row["arxiv_id"],
-                                                       "title": row.get("title", ""), "ranks": {}})
+                c = cands.setdefault(
+                    row["arxiv_id"], {"arxiv_id": row["arxiv_id"], "title": row.get("title", ""), "ranks": {}}
+                )
                 c["ranks"][mode] = rank
         for e in item.get("expect", []):
             cands.setdefault(e, {"arxiv_id": e, "title": "", "ranks": {}})
@@ -57,16 +59,27 @@ def build(golden: list[dict], kinds: set[str], base: str, k: int, timeout: float
                 p = prev.get(c["arxiv_id"], {})
                 c["grade"], c["by"] = p.get("grade"), p.get("by")
         ordered = sorted(cands.values(), key=lambda c: (min(c["ranks"].values(), default=99), c["arxiv_id"]))
-        items.append({"kind": item["kind"], "query": item["query"], "param": item["param"],
-                      "expect": item.get("expect", []), "candidates": ordered})
+        items.append(
+            {
+                "kind": item["kind"],
+                "query": item["query"],
+                "param": item["param"],
+                "expect": item.get("expect", []),
+                "candidates": ordered,
+            }
+        )
         by_query[item["query"]] = items[-1]
     return items
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--golden", nargs="+", default=["eval/paraphrase30.json", "eval/paraphrase.json", "eval/paraphrase100.json"],
-                    help="query files (golden format); topical queries, not verbatim fragments")
+    ap.add_argument(
+        "--golden",
+        nargs="+",
+        default=["eval/paraphrase30.json", "eval/paraphrase.json", "eval/paraphrase100.json"],
+        help="query files (golden format); topical queries, not verbatim fragments",
+    )
     ap.add_argument("--kinds", default="", help="comma-separated kinds to keep (default: all with q=)")
     ap.add_argument("--base", default="http://localhost:8090")
     ap.add_argument("--k", type=int, default=10)
@@ -81,18 +94,29 @@ def main(argv: list[str] | None = None) -> int:
     sizes = [len(i["candidates"]) for i in items]
     doc = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "source": args.golden, "kinds": args.kinds or "all", "k": args.k, "modes": list(MODES),
-        "grades": {"2": "the paper the query was written from (or as good)",
-                   "1": "relevant: a reader of this query would want it in the top 10",
-                   "0": "not relevant", "null": "not graded yet"},
-        "by": {"golden": "the query's source paper", "proposed": "suggested, not yet checked by a person",
-               "confirmed": "checked by a person (scripts/grade_eval.py)"},
+        "source": args.golden,
+        "kinds": args.kinds or "all",
+        "k": args.k,
+        "modes": list(MODES),
+        "grades": {
+            "2": "the paper the query was written from (or as good)",
+            "1": "relevant: a reader of this query would want it in the top 10",
+            "0": "not relevant",
+            "null": "not graded yet",
+        },
+        "by": {
+            "golden": "the query's source paper",
+            "proposed": "suggested, not yet checked by a person",
+            "confirmed": "checked by a person (scripts/grade_eval.py)",
+        },
         "items": items,
     }
     out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
-    print(f"{len(items)} queries, pool sizes min {min(sizes)} / mean {sum(sizes) / len(sizes):.1f} / "
-          f"max {max(sizes)}, {sum(sizes)} candidates, "
-          f"{sum(1 for i in items for c in i['candidates'] if c['grade'] is None)} ungraded -> {out}")
+    print(
+        f"{len(items)} queries, pool sizes min {min(sizes)} / mean {sum(sizes) / len(sizes):.1f} / "
+        f"max {max(sizes)}, {sum(sizes)} candidates, "
+        f"{sum(1 for i in items for c in i['candidates'] if c['grade'] is None)} ungraded -> {out}"
+    )
     return 0
 
 

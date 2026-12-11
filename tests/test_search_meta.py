@@ -23,9 +23,7 @@ HASH_KEYS = ("text_hash",)
 
 
 def build(raw: list[dict]) -> list[dict]:
-    return meta.build_rows(
-        raw, id_keys=ID_KEYS, version_keys=VERSION_KEYS, hash_keys=HASH_KEYS
-    )
+    return meta.build_rows(raw, id_keys=ID_KEYS, version_keys=VERSION_KEYS, hash_keys=HASH_KEYS)
 
 
 class CategoryTests(unittest.TestCase):

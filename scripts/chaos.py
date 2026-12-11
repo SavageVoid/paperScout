@@ -79,8 +79,11 @@ class Paper:
 
     def xml(self) -> str:
         vid = f"{self.arxiv_id}v{self.version}"
-        parts = [f"<id>http://arxiv.org/abs/{vid}</id>", f"<updated>{_ts(self.updated)}</updated>",
-                 f"<published>{_ts(self.published)}</published>"]
+        parts = [
+            f"<id>http://arxiv.org/abs/{vid}</id>",
+            f"<updated>{_ts(self.updated)}</updated>",
+            f"<published>{_ts(self.published)}</published>",
+        ]
         if "title" not in self.omit:
             parts.append(f"<title>Paper {self.n}</title>")
         if "summary" not in self.omit:
@@ -133,7 +136,7 @@ class FakeArxiv:
                 return injected
         rows = sorted(self.papers, key=lambda p: p.updated, reverse=True)
         start, size = int(params["start"]), int(params["max_results"])
-        chunk = rows[start:start + size]
+        chunk = rows[start : start + size]
         body = (
             '<?xml version="1.0" encoding="UTF-8"?>'
             '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" '
@@ -142,7 +145,8 @@ class FakeArxiv:
             f"<opensearch:totalResults>{len(rows)}</opensearch:totalResults>"
             f"<opensearch:startIndex>{start}</opensearch:startIndex>"
             f"<opensearch:itemsPerPage>{size}</opensearch:itemsPerPage>"
-            + "".join(p.xml() for p in chunk) + "</feed>"
+            + "".join(p.xml() for p in chunk)
+            + "</feed>"
         )
         return Response(200, body.encode())
 
@@ -168,7 +172,10 @@ SETTINGS = ArxivSettings(page_size=25, max_pages=20, lookback_hours=24, max_atte
 
 def client(session: Any, t: FakeTime, settings: ArxivSettings = SETTINGS) -> ArxivClient:
     return ArxivClient(
-        settings, session=session, sleep=t.sleep, jitter=lambda: 0.0,
+        settings,
+        session=session,
+        sleep=t.sleep,
+        jitter=lambda: 0.0,
         limiter=RateLimiter(settings.min_interval_s, clock=t.clock, sleep=t.sleep),
     )
 
@@ -176,8 +183,9 @@ def client(session: Any, t: FakeTime, settings: ArxivSettings = SETTINGS) -> Arx
 def ingest(store: LocalStore, session: Any, t: FakeTime, day: date = DAY, settings=SETTINGS) -> dict:
     start = datetime(day.year, day.month, day.day, tzinfo=UTC)
     window = IngestWindow.for_interval(start, start + timedelta(days=1), settings.lookback_hours)
-    m = ingest_window(client(session, t, settings), store, settings, day, window,
-                      now=start + timedelta(days=1, hours=3))
+    m = ingest_window(
+        client(session, t, settings), store, settings, day, window, now=start + timedelta(days=1, hours=3)
+    )
     verify_partition(store, day)
     return m
 
@@ -236,17 +244,21 @@ def duplicate_batch(store: LocalStore) -> list[str]:
     assert len(ids) == len(set(ids)), "duplicate arxiv_id in silver"
     v = {r["arxiv_id"]: r["version"] for r in rows}
     assert v[papers[5].arxiv_id] == 2, "newer version did not win"
-    return [f"rerun byte-identical ({len(first)} objects)",
-            f"{len(rows)} silver rows = {len(set(ids))} unique ids after an overlapping batch",
-            "v2 replaced v1"]
+    return [
+        f"rerun byte-identical ({len(first)} objects)",
+        f"{len(rows)} silver rows = {len(set(ids))} unique ids after an overlapping batch",
+        "v2 replaced v1",
+    ]
 
 
 def malformed_xml(store: LocalStore) -> list[str]:
     papers = corpus()
     # transient: the first two answers are cut off mid-document, then arXiv recovers
     t = FakeTime()
-    srv = FakeArxiv(papers, fault=lambda n, p: Response(200, b"<?xml version='1.0'?><feed><entry><id>htt")
-                    if n <= 2 else None)
+    srv = FakeArxiv(
+        papers,
+        fault=lambda n, p: Response(200, b"<?xml version='1.0'?><feed><entry><id>htt") if n <= 2 else None,
+    )
     ingest(store, srv, t)
     silver(store)
     good = snapshot(store)
@@ -255,8 +267,13 @@ def malformed_xml(store: LocalStore) -> list[str]:
     notes = ["2 truncated responses absorbed by 2 retries"]
     # persistent: every answer is broken -> the run fails, the good partition stays as it was
     t = FakeTime()
-    exc = expect_raises(ArxivRetriesExhausted, ingest, store,
-                        FakeArxiv(papers, fault=lambda n, p: Response(200, b"not xml at all")), t)
+    exc = expect_raises(
+        ArxivRetriesExhausted,
+        ingest,
+        store,
+        FakeArxiv(papers, fault=lambda n, p: Response(200, b"not xml at all")),
+        t,
+    )
     assert snapshot(store) == good, "a failed ingest changed the published partition"
     assert retryable_in_airflow(exc), "persistent bad XML is not retried by Airflow"
     notes.append("persistent garbage: run fails, previous partition byte-identical, Airflow will retry")
@@ -282,9 +299,11 @@ def missing_fields(store: LocalStore) -> list[str]:
     ingest(store, FakeArxiv(papers), FakeTime())
     exc = expect_raises(ContractViolation, silver, store)
     assert snapshot(store, "silver/") == before, "circuit breaker tripped but silver changed"
-    return [f"quarantined {report['n_quarantined']} with reasons {reasons}; {len(papers) - 2} good rows landed",
-            f"quarantine written: {q[0]}",
-            f"12/60 bad trips the 5 % breaker, silver untouched ({str(exc)[:60]}...)"]
+    return [
+        f"quarantined {report['n_quarantined']} with reasons {reasons}; {len(papers) - 2} good rows landed",
+        f"quarantine written: {q[0]}",
+        f"12/60 bad trips the 5 % breaker, silver untouched ({str(exc)[:60]}...)",
+    ]
 
 
 def schema_drift(store: LocalStore) -> list[str]:
@@ -294,15 +313,19 @@ def schema_drift(store: LocalStore) -> list[str]:
     report = silver(store)
     assert report["quarantine_by_reason"] == {"schema_drift": 1}, report["quarantine_by_reason"]
     assert papers[4].arxiv_id not in {r["arxiv_id"] for r in silver_rows(store)}
-    return ["an entry with an unknown element is quarantined as schema_drift, not loaded",
-            f"the other {len(papers) - 1} load"]
+    return [
+        "an entry with an unknown element is quarantined as schema_drift, not loaded",
+        f"the other {len(papers) - 1} load",
+    ]
 
 
 def storm_503(store: LocalStore) -> list[str]:
     papers = corpus()
     # a short storm with Retry-After: absorbed, and the server's wait is honoured
     t = FakeTime()
-    srv = FakeArxiv(papers, fault=lambda n, p: Response(503, b"busy", {"Retry-After": "30"}) if n <= 3 else None)
+    srv = FakeArxiv(
+        papers, fault=lambda n, p: Response(503, b"busy", {"Retry-After": "30"}) if n <= 3 else None
+    )
     ingest(store, srv, t)
     backoffs = [s for s in t.sleeps if s >= 5]  # the 3.1 s rate-limiter waits are not backoffs
     assert len(backoffs) == 3 and all(s >= 30 for s in backoffs), t.sleeps
@@ -315,9 +338,11 @@ def storm_503(store: LocalStore) -> list[str]:
     assert retryable_in_airflow(exc)
     cap = SETTINGS.max_attempts * 2  # depth probe + first page
     assert srv.n == cap, f"made {srv.n} requests, expected {cap}"
-    return ["3 x 503 absorbed; every backoff >= Retry-After (30 s)",
-            f"endless 503: gave up after {srv.n} requests "
-            f"({sum(t.sleeps):.0f} s simulated), previous partition intact, Airflow retries"]
+    return [
+        "3 x 503 absorbed; every backoff >= Retry-After (30 s)",
+        f"endless 503: gave up after {srv.n} requests "
+        f"({sum(t.sleeps):.0f} s simulated), previous partition intact, Airflow retries",
+    ]
 
 
 def dns_failure(store: LocalStore) -> list[str]:
@@ -325,8 +350,14 @@ def dns_failure(store: LocalStore) -> list[str]:
     ingest(store, FakeArxiv(papers), FakeTime())
     good = snapshot(store)
     # a real session and a name that can never resolve (RFC 2606 .invalid)
-    settings = ArxivSettings(page_size=25, max_pages=20, lookback_hours=24, max_attempts=2,
-                             base_url="https://export.arxiv.invalid/api/query", request_timeout_s=5)
+    settings = ArxivSettings(
+        page_size=25,
+        max_pages=20,
+        lookback_hours=24,
+        max_attempts=2,
+        base_url="https://export.arxiv.invalid/api/query",
+        request_timeout_s=5,
+    )
     t = FakeTime()
     started = time.monotonic()
     exc = expect_raises(ArxivRetriesExhausted, ingest, store, requests.Session(), t, settings=settings)
@@ -336,8 +367,10 @@ def dns_failure(store: LocalStore) -> list[str]:
     assert snapshot(store) == good, "a failed ingest changed the published partition"
     assert retryable_in_airflow(exc)
     assert took < 30, f"DNS failure took {took:.1f} s of wall time"
-    return [f"real resolver failure ({type(cause).__name__}) -> retryable ArxivRetriesExhausted in {took:.1f} s",
-            "previous partition intact"]
+    return [
+        f"real resolver failure ({type(cause).__name__}) -> retryable ArxivRetriesExhausted in {took:.1f} s",
+        "previous partition intact",
+    ]
 
 
 SCENARIOS: dict[str, tuple[Callable[[LocalStore], list[str]], str]] = {
@@ -361,6 +394,7 @@ def main(argv: list[str] | None = None) -> int:
         ap.error(f"unknown scenario(s): {', '.join(unknown)}; known: {', '.join(SCENARIOS)}")
 
     import logging
+
     logging.disable(logging.WARNING)  # the pipeline logs every retry; the verdicts are the output
 
     failed = 0

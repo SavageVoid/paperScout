@@ -188,11 +188,7 @@ def identify(
             survivors.append(spec)
     report["n_candidates_tried"] = tried
 
-    confirmed = [
-        spec
-        for spec in survivors
-        if all(_hash_of(row, spec) == row["text_hash"] for row in usable)
-    ]
+    confirmed = [spec for spec in survivors if all(_hash_of(row, spec) == row["text_hash"] for row in usable)]
     report["matches"] = [
         {k: (list(v) if isinstance(v, tuple) else v) for k, v in spec.items() if k != "_func"}
         for spec in confirmed

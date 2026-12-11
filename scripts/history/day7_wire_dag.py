@@ -29,10 +29,10 @@ import sys
 TASKS = pathlib.Path("src/docpulse/silver/tasks.py")
 DAG = pathlib.Path("dags/arxiv_bronze_ingest.py")
 
-TASKS_OLD = '''    if summary is not None and summary.get("n_papers_total") != verified["n_papers_total"]:
+TASKS_OLD = """    if summary is not None and summary.get("n_papers_total") != verified["n_papers_total"]:
         raise RuntimeError(f"verified silver differs from build summary: {verified} vs {summary}")
     return verified
-'''
+"""
 
 TASKS_NEW = '''    if summary is not None and summary.get("n_papers_total") != verified["n_papers_total"]:
         raise RuntimeError(f"verified silver differs from build summary: {verified} vs {summary}")
@@ -85,16 +85,16 @@ def run_check_meta(
     return report
 '''
 
-DAG_OLD = '''    @task
+DAG_OLD = """    @task
     def verify_silver(summary: dict) -> dict:
         from docpulse.silver.tasks import run_verify_silver
 
         return run_verify_silver(summary)
 
     verify_silver(build_silver(verify_bronze(ingest_to_bronze(ensure_bucket()))))
-'''
+"""
 
-DAG_NEW = '''    @task
+DAG_NEW = """    @task
     def verify_silver(summary: dict) -> dict:
         from docpulse.silver.tasks import run_verify_silver
 
@@ -138,7 +138,7 @@ DAG_NEW = '''    @task
         embed_papers(check_meta(load_meta(verified_silver)))
     )
     return verified_embeddings
-'''
+"""
 
 EDITS = (
     ("tasks.py gains run_load_meta and run_check_meta", TASKS, TASKS_OLD, TASKS_NEW),
@@ -191,13 +191,15 @@ def main(argv: list[str] | None = None) -> int:
         for which in targets:
             if before[which] == after[which]:
                 continue
-            sys.stdout.writelines(difflib.unified_diff(
-                before[which].splitlines(keepends=True),
-                after[which].splitlines(keepends=True),
-                fromfile=f"{targets[which]} (current)",
-                tofile=f"{targets[which]} (patched)",
-                n=2,
-            ))
+            sys.stdout.writelines(
+                difflib.unified_diff(
+                    before[which].splitlines(keepends=True),
+                    after[which].splitlines(keepends=True),
+                    fromfile=f"{targets[which]} (current)",
+                    tofile=f"{targets[which]} (patched)",
+                    n=2,
+                )
+            )
         print("--dry-run: nothing written.")
         return 0
 

@@ -40,13 +40,16 @@ class TaskTests(unittest.TestCase):
         self.end = datetime(2026, 10, 27, tzinfo=UTC)
 
     def ingest(self):
-        return run_bronze_ingest(self.start, self.end, settings=self.settings, store=self.store,
-                                 client=FakeArxiv(self.data))
+        return run_bronze_ingest(
+            self.start, self.end, settings=self.settings, store=self.store, client=FakeArxiv(self.data)
+        )
 
     def test_partition_date_is_logical_date_in_utc(self):
         # a non-UTC pendulum-style tz must not shift the partition
         plus5 = timezone(timedelta(hours=5))
-        self.assertEqual(ingest_date_for(datetime(2026, 10, 26, 4, 0, tzinfo=plus5)).isoformat(), "2026-10-25")
+        self.assertEqual(
+            ingest_date_for(datetime(2026, 10, 26, 4, 0, tzinfo=plus5)).isoformat(), "2026-10-25"
+        )
 
     def test_lookback_widens_the_window_start(self):
         summary = self.ingest()
@@ -66,8 +69,9 @@ class TaskTests(unittest.TestCase):
 
     def test_env_extends_skipped_announcements(self):
         from datetime import date
+
         s = ArxivSettings.from_env({"ARXIV_SKIPPED_ANNOUNCEMENTS": "2026-11-26, 2026-12-25"})
-        self.assertIn(date(2026, 10, 28), s.skipped_announcements)   # known one is kept
+        self.assertIn(date(2026, 10, 28), s.skipped_announcements)  # known one is kept
         self.assertIn(date(2026, 12, 25), s.skipped_announcements)
 
     def test_default_lookback_covers_the_longest_normal_visibility_delay(self):
@@ -76,8 +80,11 @@ class TaskTests(unittest.TestCase):
 
     def test_airflow_style_datetimes_are_handled(self):
         summary = run_bronze_ingest(
-            _lossy(2026, 10, 26), _lossy(2026, 10, 27), settings=self.settings,
-            store=self.store, client=FakeArxiv(self.data),
+            _lossy(2026, 10, 26),
+            _lossy(2026, 10, 27),
+            settings=self.settings,
+            store=self.store,
+            client=FakeArxiv(self.data),
         )
         self.assertEqual(summary["ingest_date"], "2026-10-26")
         self.assertEqual(summary["n_entries_in_window"], 60)
@@ -85,12 +92,19 @@ class TaskTests(unittest.TestCase):
 
     def test_naive_interval_rejected(self):
         with self.assertRaises(ValueError):
-            run_bronze_ingest(datetime(2026, 10, 26), self.end, settings=self.settings,
-                              store=self.store, client=FakeArxiv([]))
+            run_bronze_ingest(
+                datetime(2026, 10, 26),
+                self.end,
+                settings=self.settings,
+                store=self.store,
+                client=FakeArxiv([]),
+            )
 
     def test_manual_trigger_with_empty_interval_rejected(self):
         with self.assertRaises(ValueError):
-            run_bronze_ingest(self.end, self.end, settings=self.settings, store=self.store, client=FakeArxiv([]))
+            run_bronze_ingest(
+                self.end, self.end, settings=self.settings, store=self.store, client=FakeArxiv([])
+            )
 
 
 if __name__ == "__main__":

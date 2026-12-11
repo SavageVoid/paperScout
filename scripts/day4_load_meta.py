@@ -41,8 +41,7 @@ def _prune(arxiv_ids: list[str], dsn: str, meta_table: str) -> int:
     with psycopg.connect(dsn, connect_timeout=10) as conn:
         with conn.cursor() as cur:
             cur.execute(
-                f"DELETE FROM {meta_table} WHERE arxiv_id NOT IN "
-                f"(SELECT unnest(%s::text[]))",
+                f"DELETE FROM {meta_table} WHERE arxiv_id NOT IN (SELECT unnest(%s::text[]))",
                 (arxiv_ids,),
             )
             pruned = cur.rowcount
@@ -51,8 +50,7 @@ def _prune(arxiv_ids: list[str], dsn: str, meta_table: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        description="Load silver metadata into postgres (Day 4/7 thin CLI)")
+    parser = argparse.ArgumentParser(description="Load silver metadata into postgres (Day 4/7 thin CLI)")
     parser.add_argument("--dry-run", action="store_true", help="read and report, write nothing")
     parser.add_argument("--prune", action="store_true", help="delete rows absent from silver")
     parser.add_argument("--limit", type=int, default=None, help="stop after N rows (testing)")
@@ -69,7 +67,7 @@ def main(argv: list[str] | None = None) -> int:
 
     rows = build_rows_from_silver(raw_rows)
     if args.limit:
-        rows = rows[:args.limit]
+        rows = rows[: args.limit]
 
     print(f"silver        {facts['manifest_key']}")
     print(f"rows read     {facts['n_rows_read']} from {facts['n_months']} month file(s)")
@@ -88,8 +86,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.prune:
         from docpulse.embed.config import EmbeddingSettings
 
-        pruned = _prune([r["arxiv_id"] for r in rows], EmbeddingSettings.from_env().dsn,
-                        META_TABLE)
+        pruned = _prune([r["arxiv_id"] for r in rows], EmbeddingSettings.from_env().dsn, META_TABLE)
         print(f"pruned        {pruned} rows absent from silver")
     return 0
 

@@ -6,8 +6,15 @@ from pathlib import Path
 from xml.etree.ElementTree import fromstring
 
 from docpulse.silver.build import (
-    ContractViolation, NoBronzeDataError, SilverVerificationError, build_silver, discover_bronze,
-    papers_key, paper_fields, verify_silver, MANIFEST_KEY,
+    ContractViolation,
+    NoBronzeDataError,
+    SilverVerificationError,
+    build_silver,
+    discover_bronze,
+    papers_key,
+    paper_fields,
+    verify_silver,
+    MANIFEST_KEY,
 )
 from docpulse.silver.codecs import JsonCodec
 from docpulse.silver.contract import ContractError, load_contract, violations
@@ -32,7 +39,9 @@ class ParseTests(unittest.TestCase):
         cls.contract = load_contract(CONTRACT_PATH)
 
     def test_messy_entry_is_normalised(self):
-        p = parse_one(rich_entry(version=2, updated=datetime(2026, 10, 27, 17, 59, 59, tzinfo=UTC)), self.contract)
+        p = parse_one(
+            rich_entry(version=2, updated=datetime(2026, 10, 27, 17, 59, 59, tzinfo=UTC)), self.contract
+        )
         r = p.row
         self.assertEqual((r["arxiv_id"], r["version"]), ("2610.00001", 2))
         self.assertEqual(r["title"], "A Study of Things")
@@ -54,7 +63,9 @@ class ParseTests(unittest.TestCase):
 
     def test_text_hash_ignores_whitespace_and_metadata(self):
         a = parse_one(rich_entry(title="Hello   World", comment="v1 comment"), self.contract).row
-        b = parse_one(rich_entry(title="Hello\n World", comment="different comment", version=2), self.contract).row
+        b = parse_one(
+            rich_entry(title="Hello\n World", comment="different comment", version=2), self.contract
+        ).row
         self.assertEqual(a["text_hash"], b["text_hash"])
         c = parse_one(rich_entry(title="Hello World!"), self.contract).row
         self.assertNotEqual(a["text_hash"], c["text_hash"])
@@ -83,7 +94,12 @@ class ContractTests(unittest.TestCase):
         return r
 
     def reasons(self, **over):
-        return [r for r, _ in violations(self.c, self.row(**over), reference_time=datetime(2026, 10, 30, tzinfo=UTC))]
+        return [
+            r
+            for r, _ in violations(
+                self.c, self.row(**over), reference_time=datetime(2026, 10, 30, tzinfo=UTC)
+            )
+        ]
 
     def test_valid_row_has_no_violations(self):
         self.assertEqual(self.reasons(), [])
@@ -105,15 +121,25 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(self.reasons(title=None, text_hash=None), ["missing_title"])
         self.assertEqual(self.reasons(abstract="", text_hash=None), ["missing_abstract"])
         self.assertEqual([r for r in self.reasons(arxiv_id=None, abs_url=None)], ["bad_id"])
-        self.assertIn("bad_type", self.reasons(text_hash=None))  # but a hash missing for NO reason is still caught
+        self.assertIn(
+            "bad_type", self.reasons(text_hash=None)
+        )  # but a hash missing for NO reason is still caught
 
     def test_date_rules(self):
         self.assertIn("bad_date", self.reasons(updated=datetime(2026, 10, 1, tzinfo=UTC)))  # before published
-        self.assertIn("bad_date", self.reasons(published=datetime(1980, 1, 1, tzinfo=UTC),
-                                               updated=datetime(1980, 1, 2, tzinfo=UTC)))
-        self.assertIn("bad_date", self.reasons(updated=datetime(2026, 12, 1, tzinfo=UTC)))  # far in the future
-        self.assertEqual(self.reasons(updated=datetime(2026, 10, 31, tzinfo=UTC)), [])      # within 48 h skew
-        self.assertIn("bad_type", self.reasons(published=datetime(2026, 10, 20)))           # naive datetime = wrong type
+        self.assertIn(
+            "bad_date",
+            self.reasons(
+                published=datetime(1980, 1, 1, tzinfo=UTC), updated=datetime(1980, 1, 2, tzinfo=UTC)
+            ),
+        )
+        self.assertIn(
+            "bad_date", self.reasons(updated=datetime(2026, 12, 1, tzinfo=UTC))
+        )  # far in the future
+        self.assertEqual(self.reasons(updated=datetime(2026, 10, 31, tzinfo=UTC)), [])  # within 48 h skew
+        self.assertIn(
+            "bad_type", self.reasons(published=datetime(2026, 10, 20))
+        )  # naive datetime = wrong type
 
     def test_malformed_contracts_are_rejected(self):
         text = CONTRACT_PATH.read_text()
@@ -194,15 +220,19 @@ class BuildTests(SilverTestCase):
         write_bronze(self.store, D1, good + bad)
         rep = self.build()
         self.assertEqual(rep["n_quarantined"], 4)
-        self.assertEqual(rep["quarantine_by_reason"],
-                         {"bad_date": 1, "missing_abstract": 1, "missing_category": 1, "missing_title": 1})
+        self.assertEqual(
+            rep["quarantine_by_reason"],
+            {"bad_date": 1, "missing_abstract": 1, "missing_category": 1, "missing_title": 1},
+        )
         self.assertEqual(len(self.rows()), 100)  # bad ones are NOT in silver
         qcodec = JsonCodec([f for f in __import__("docpulse.silver.build", fromlist=["x"]).QUARANTINE_FIELDS])
         q = qcodec.decode(self.store.get_bytes("silver/quarantine/ingest_date=2026-10-28/quarantine.jsonl"))
         self.assertEqual(len(q), 4)
         self.assertTrue(all("entry" in r["raw_entry"] and "2610.9000" in r["raw_entry"] for r in q))
-        self.assertEqual({r["arxiv_id_hint"].rsplit("/", 1)[1][:10] for r in q},
-                         {"2610.90001", "2610.90002", "2610.90003", "2610.90004"})
+        self.assertEqual(
+            {r["arxiv_id_hint"].rsplit("/", 1)[1][:10] for r in q},
+            {"2610.90001", "2610.90002", "2610.90003", "2610.90004"},
+        )
 
     def test_circuit_breaker_fails_loudly_and_writes_nothing(self):
         write_bronze(self.store, D1, n_papers(10) + [rich_entry("2610.90001", title="")] * 3)  # 3/13 = 23%
@@ -212,7 +242,9 @@ class BuildTests(SilverTestCase):
         self.assertEqual(self.store.list_keys("silver/"), [])
 
     def test_schema_drift_trips_the_breaker(self):
-        drifted = [rich_entry(f"2610.{k:05d}", extra="<arxiv:license>cc</arxiv:license>") for k in range(1, 21)]
+        drifted = [
+            rich_entry(f"2610.{k:05d}", extra="<arxiv:license>cc</arxiv:license>") for k in range(1, 21)
+        ]
         write_bronze(self.store, D1, drifted)
         with self.assertRaises(ContractViolation) as ctx:
             self.build()
@@ -228,7 +260,9 @@ class BuildTests(SilverTestCase):
         self.assertEqual(len(self.rows()), 60)
 
     def test_future_dated_entry_is_quarantined(self):
-        entries = n_papers(30) + [rich_entry("2610.90001", published=T, updated=datetime(2027, 1, 1, tzinfo=UTC))]
+        entries = n_papers(30) + [
+            rich_entry("2610.90001", published=T, updated=datetime(2027, 1, 1, tzinfo=UTC))
+        ]
         write_bronze(self.store, D1, entries, fetched_at=datetime(2026, 10, 30, tzinfo=UTC))
         self.assertEqual(self.build()["quarantine_by_reason"], {"bad_date": 1})
 
@@ -265,7 +299,9 @@ class IdempotencyAndMergeTests(SilverTestCase):
 
     def test_incremental_equals_one_shot(self):
         e1 = n_papers(20)
-        e2 = [rich_entry("2610.00005", 2, updated=datetime(2026, 10, 27, tzinfo=UTC), title="Revised")] + n_papers(25)[20:]
+        e2 = [
+            rich_entry("2610.00005", 2, updated=datetime(2026, 10, 27, tzinfo=UTC), title="Revised")
+        ] + n_papers(25)[20:]
         with tempfile.TemporaryDirectory() as other:
             one_shot = LocalStore(other)
             for st in (self.store, one_shot):
@@ -287,37 +323,66 @@ class IdempotencyAndMergeTests(SilverTestCase):
         self.assertEqual((rep["n_new_papers"], rep["n_papers_total"]), (1, 2))
 
     def test_older_snapshot_never_overwrites_a_newer_version(self):
-        write_bronze(self.store, D2, [rich_entry("2610.00001", 2, updated=datetime(2026, 10, 25, tzinfo=UTC), title="v2")])
+        write_bronze(
+            self.store,
+            D2,
+            [rich_entry("2610.00001", 2, updated=datetime(2026, 10, 25, tzinfo=UTC), title="v2")],
+        )
         self.build()
-        write_bronze(self.store, D1, [rich_entry("2610.00001", 1, updated=datetime(2026, 10, 21, tzinfo=UTC), title="v1")])
+        write_bronze(
+            self.store,
+            D1,
+            [rich_entry("2610.00001", 1, updated=datetime(2026, 10, 21, tzinfo=UTC), title="v1")],
+        )
         rep = self.build(until=D1)  # replaying an OLD partition only
         self.assertEqual(rep["n_stale_ignored"], 1)
         self.assertEqual(self.rows()[0]["title"], "v2")
 
     def test_version_outranks_timestamp_when_they_disagree(self):
         # v3 carries an EARLIER `updated` than v2 (clock skew / odd data): the contract says version wins.
-        write_bronze(self.store, D1, [
-            rich_entry("2610.00001", 2, updated=datetime(2026, 10, 26, tzinfo=UTC), title="v2"),
-            rich_entry("2610.00001", 3, updated=datetime(2026, 10, 24, tzinfo=UTC), title="v3"),
-        ])
+        write_bronze(
+            self.store,
+            D1,
+            [
+                rich_entry("2610.00001", 2, updated=datetime(2026, 10, 26, tzinfo=UTC), title="v2"),
+                rich_entry("2610.00001", 3, updated=datetime(2026, 10, 24, tzinfo=UTC), title="v3"),
+            ],
+        )
         self.build()
         self.assertEqual(self.rows()[0]["title"], "v3")
         # and a later, lower version replayed against the stored v3 must not win
-        write_bronze(self.store, D2, [rich_entry("2610.00001", 2, updated=datetime(2026, 10, 28, tzinfo=UTC), title="v2 again")])
+        write_bronze(
+            self.store,
+            D2,
+            [rich_entry("2610.00001", 2, updated=datetime(2026, 10, 28, tzinfo=UTC), title="v2 again")],
+        )
         rep = self.build(since=D2)
         self.assertEqual(rep["n_stale_ignored"], 1)
         self.assertEqual(self.rows()[0]["title"], "v3")
 
     def test_revision_and_text_change_counters(self):
-        write_bronze(self.store, D1, [rich_entry("2610.00001"), rich_entry("2610.00002"), rich_entry("2610.00003")])
+        write_bronze(
+            self.store, D1, [rich_entry("2610.00001"), rich_entry("2610.00002"), rich_entry("2610.00003")]
+        )
         self.build()
-        write_bronze(self.store, D2, [
-            rich_entry("2610.00001", 2, updated=datetime(2026, 10, 25, tzinfo=UTC), abstract="Totally new abstract"),
-            rich_entry("2610.00002", 1, comment="metadata-only change"),
-            rich_entry("2610.00003", 2, updated=datetime(2026, 10, 26, tzinfo=UTC)),  # new version, same text
-        ])
+        write_bronze(
+            self.store,
+            D2,
+            [
+                rich_entry(
+                    "2610.00001",
+                    2,
+                    updated=datetime(2026, 10, 25, tzinfo=UTC),
+                    abstract="Totally new abstract",
+                ),
+                rich_entry("2610.00002", 1, comment="metadata-only change"),
+                rich_entry(
+                    "2610.00003", 2, updated=datetime(2026, 10, 26, tzinfo=UTC)
+                ),  # new version, same text
+            ],
+        )
         rep = self.build(since=D2)
-        self.assertEqual(rep["n_revised_papers"], 2)       # two version bumps
+        self.assertEqual(rep["n_revised_papers"], 2)  # two version bumps
         self.assertEqual(rep["n_text_changed_papers"], 1)  # only one changed the text that gets embedded
         self.assertEqual(rep["n_new_papers"], 0)
 
@@ -344,6 +409,7 @@ class VerifyTests(SilverTestCase):
     def rewrite_month(self, month, mutate):
         """Change a month file AND keep the manifest consistent, to test content checks, not checksums."""
         import hashlib
+
         key = papers_key(month, self.codec)
         rows = mutate(self.codec.decode(self.store.get_bytes(key)))
         data = self.codec.encode(rows)
@@ -380,8 +446,19 @@ class VerifyTests(SilverTestCase):
         self.assertIn("contract", str(ctx.exception))
 
     def test_detects_wrong_month_and_cross_month_duplicates_and_text_hash(self):
-        self.rewrite_month("2026-10", lambda rows: [dict(rows[0], published=datetime(2026, 7, 1, tzinfo=UTC),
-                                                         updated=datetime(2026, 7, 1, tzinfo=UTC))] + rows[1:])
+        self.rewrite_month(
+            "2026-10",
+            lambda rows: (
+                [
+                    dict(
+                        rows[0],
+                        published=datetime(2026, 7, 1, tzinfo=UTC),
+                        updated=datetime(2026, 7, 1, tzinfo=UTC),
+                    )
+                ]
+                + rows[1:]
+            ),
+        )
         with self.assertRaises(SilverVerificationError):
             self.verify()
         self.setUp()
@@ -389,7 +466,9 @@ class VerifyTests(SilverTestCase):
         with self.assertRaises(SilverVerificationError):
             self.verify()
         self.setUp()
-        self.rewrite_month("2026-10", lambda rows: [dict(rows[0], title="Edited without rehashing")] + rows[1:])
+        self.rewrite_month(
+            "2026-10", lambda rows: [dict(rows[0], title="Edited without rehashing")] + rows[1:]
+        )
         with self.assertRaises(SilverVerificationError) as ctx:
             self.verify()
         self.assertIn("text_hash", str(ctx.exception))

@@ -74,8 +74,9 @@ SELECT m.arxiv_id, m.title, ts_rank_cd({WEIGHTS}, m.fts, %(tsq)s::tsquery) AS sc
 
 
 def _relaxed_sql(sort: str) -> str:
-    order = ("coverage DESC, c.score DESC" if sort == "relevance"
-             else "c.updated DESC NULLS LAST, c.score DESC")
+    order = (
+        "coverage DESC, c.score DESC" if sort == "relevance" else "c.updated DESC NULLS LAST, c.score DESC"
+    )
     return f"""
 WITH cand AS (
     SELECT m.arxiv_id, m.title, m.fts, m.updated,
@@ -99,8 +100,7 @@ SELECT c.arxiv_id, c.title,
 
 def tokens(query: str) -> list[str]:
     """Cheap pre-check only; Postgres does the real stemming via STEMS_SQL."""
-    return [t for t in re.findall(r"[A-Za-z][A-Za-z0-9]*", (query or "").lower())
-            if len(t) >= MIN_TOKEN]
+    return [t for t in re.findall(r"[A-Za-z][A-Za-z0-9]*", (query or "").lower()) if len(t) >= MIN_TOKEN]
 
 
 def _hit(row, total: int, mode: str) -> dict:

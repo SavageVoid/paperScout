@@ -8,6 +8,7 @@ Idempotent: a marker string guards re-application, so running it twice is safe.
 This is the record of the hardware migration and the four defects it exposed -
 the point of the file is that every claim keeps the command that reproduces it.
 """
+
 from __future__ import annotations
 
 import argparse

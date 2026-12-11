@@ -32,7 +32,7 @@ copies drifted -- the script folded arXiv's markup out of author names and the
 promoted path did not -- so there is now one implementation and one target for tests.
 \"\"\""""
 
-HEADER_OLD = '''import importlib.util
+HEADER_OLD = """import importlib.util
 import pathlib
 import unittest
 
@@ -42,12 +42,12 @@ _spec = importlib.util.spec_from_file_location("day4_load_meta_under_test", SCRI
 assert _spec and _spec.loader
 meta = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(meta)
-'''
+"""
 
-HEADER_NEW = '''import unittest
+HEADER_NEW = """import unittest
 
 from docpulse.silver import load as meta
-'''
+"""
 
 EDITS = (
     ("the docstring says where the code lives now", DOC_OLD, DOC_NEW),
@@ -93,13 +93,15 @@ def main(argv: list[str] | None = None) -> int:
     ast.parse(after)
 
     if args.dry_run:
-        sys.stdout.writelines(difflib.unified_diff(
-            before.splitlines(keepends=True),
-            after.splitlines(keepends=True),
-            fromfile=f"{path} (current)",
-            tofile=f"{path} (patched)",
-            n=2,
-        ))
+        sys.stdout.writelines(
+            difflib.unified_diff(
+                before.splitlines(keepends=True),
+                after.splitlines(keepends=True),
+                fromfile=f"{path} (current)",
+                tofile=f"{path} (patched)",
+                n=2,
+            )
+        )
         print("--dry-run: nothing written.")
         return 0
 

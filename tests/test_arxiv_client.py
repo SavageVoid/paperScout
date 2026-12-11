@@ -109,7 +109,11 @@ class FetchPageTests(unittest.TestCase):
         self.assertEqual(req["params"]["max_results"], 10)
 
     def test_retries_503_then_429_with_retry_after_then_succeeds(self):
-        script = [FakeResponse(503), FakeResponse(429, headers={"Retry-After": "40"}), FakeResponse(200, good_page())]
+        script = [
+            FakeResponse(503),
+            FakeResponse(429, headers={"Retry-After": "40"}),
+            FakeResponse(200, good_page()),
+        ]
         client, _, clock = make_client(script, backoff_base_s=5.0)
         out = client.fetch_page(search_query="q", start=0, max_results=10)
         self.assertEqual(out.attempts, 3)

@@ -42,12 +42,29 @@ from xml.sax.saxutils import unescape
 
 DEFAULT_CHECK = ("Yann LeCun", "Geoffrey Hinton", "Yoshua Bengio", "Ashish Vaswani")
 
-PARTICLES = {"van", "von", "de", "der", "den", "da", "di", "du", "del", "della",
-             "la", "le", "bin", "al", "el", "dos", "das", "ter", "ten"}
+PARTICLES = {
+    "van",
+    "von",
+    "de",
+    "der",
+    "den",
+    "da",
+    "di",
+    "du",
+    "del",
+    "della",
+    "la",
+    "le",
+    "bin",
+    "al",
+    "el",
+    "dos",
+    "das",
+    "ter",
+    "ten",
+}
 
-ARXIV_ID_RE = re.compile(
-    r"(?:abs/)?([0-9]{4}\.[0-9]{4,5}|[a-z\-]+(?:\.[A-Z]{2})?/[0-9]{7})(?:v[0-9]+)?"
-)
+ARXIV_ID_RE = re.compile(r"(?:abs/)?([0-9]{4}\.[0-9]{4,5}|[a-z\-]+(?:\.[A-Z]{2})?/[0-9]{7})(?:v[0-9]+)?")
 ENTRY_SPLIT_RE = re.compile(r"<entry\b.*?</entry>", re.S)
 AUTHOR_RE = re.compile(r"<author\b.*?<name>\s*(.*?)\s*</name>.*?</author>", re.S)
 ID_RE = re.compile(r"<id>\s*(.*?)\s*</id>", re.S)
@@ -308,8 +325,7 @@ def main(argv=None) -> int:
     for key in ("0", "1", "2-5", "6-20", ">20"):
         if hist.get(key):
             print(f"  {key:6s} {hist[key]:5d}")
-    print(f"  mean {statistics.mean(sizes):.2f}  median {statistics.median(sizes)}  "
-          f"max {max(sizes)}")
+    print(f"  mean {statistics.mean(sizes):.2f}  median {statistics.median(sizes)}  max {max(sizes)}")
     longest = max(papers.items(), key=lambda kv: len(kv[1]))
     print(f"  longest list: {longest[0]} with {len(longest[1])} authors")
 
@@ -318,8 +334,7 @@ def main(argv=None) -> int:
     latex = [n for n in all_names if "{" in n or "}" in n or "\\" in n]
     commas = [n for n in all_names if "," in n]
     single = [n for n in all_names if " " not in n.strip()]
-    particles = [n for n in all_names
-                 if any(tok.strip(".").lower() in PARTICLES for tok in n.split()[:-1])]
+    particles = [n for n in all_names if any(tok.strip(".").lower() in PARTICLES for tok in n.split()[:-1])]
     dup_in_paper = [k for k, v in papers.items() if len(v) != len(set(v))]
     by_lower = collections.defaultdict(set)
     for name in all_names:

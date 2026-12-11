@@ -51,8 +51,8 @@ def test_ties_keep_the_bi_encoder_order():
 def test_vector_score_is_untouched_and_the_model_score_is_separate():
     got = rerank_rows(rows("a", "b", scores=[0.81, 0.62]), [0.2, 9.5])
     assert got[0]["arxiv_id"] == "b"
-    assert got[0]["score"] == 0.62           # the cosine similarity, unchanged
-    assert got[0]["rerank_score"] == 9.5     # the cross-encoder logit, elsewhere
+    assert got[0]["score"] == 0.62  # the cosine similarity, unchanged
+    assert got[0]["rerank_score"] == 9.5  # the cross-encoder logit, elsewhere
 
 
 def test_positions_are_recorded_so_a_before_after_claim_is_checkable():
@@ -105,8 +105,8 @@ def test_scorer_is_asked_for_pairwise_scores_in_one_call():
     scores = fake_scorer("a query", docs)
     assert len(scores) == 2
     got = rerank_rows(rows("a", "b"), scores)
-    assert len(seen) == 1                       # one batched call, not one per doc
-    assert got[0]["arxiv_id"] == "b"            # the longer title scored higher
+    assert len(seen) == 1  # one batched call, not one per doc
+    assert got[0]["arxiv_id"] == "b"  # the longer title scored higher
 
 
 def test_missing_runtime_refuses_instead_of_raising():
@@ -117,6 +117,7 @@ def test_missing_runtime_refuses_instead_of_raising():
         raise ImportError("no torch")
 
     import builtins
+
     real_import = builtins.__import__
 
     def fake_import(name, *args, **kwargs):

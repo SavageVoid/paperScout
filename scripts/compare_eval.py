@@ -96,8 +96,17 @@ def compare(
         label = key[1] if mode_a is None else f"{mode_a} vs {mode_b}"
         g = groups.setdefault(
             (key[0], label),
-            {"both": 0, "a_only": 0, "b_only": 0, "neither": 0, "flips": [],
-             "identical_lists": 0, "n": 0, "rr_a": 0.0, "rr_b": 0.0},
+            {
+                "both": 0,
+                "a_only": 0,
+                "b_only": 0,
+                "neither": 0,
+                "flips": [],
+                "identical_lists": 0,
+                "n": 0,
+                "rr_a": 0.0,
+                "rr_b": 0.0,
+            },
         )
         fa, fb = outcome(ra, metric, k), outcome(rb, metric, k)
         cell = "both" if fa and fb else "a_only" if fa else "b_only" if fb else "neither"
@@ -109,8 +118,13 @@ def compare(
             g["identical_lists"] += 1
         if cell in ("a_only", "b_only"):
             g["flips"].append(
-                {"cell": cell, "query": ra.get("query"), "expect": (ra.get("expect") or [""])[0],
-                 "rank_a": ra.get("rank") or 0, "rank_b": rb.get("rank") or 0}
+                {
+                    "cell": cell,
+                    "query": ra.get("query"),
+                    "expect": (ra.get("expect") or [""])[0],
+                    "rank_a": ra.get("rank") or 0,
+                    "rank_b": rb.get("rank") or 0,
+                }
             )
     for g in groups.values():
         g["p"] = mcnemar_exact(g["a_only"], g["b_only"])
@@ -123,12 +137,8 @@ def compare(
 
 def comparability(ha: dict, hb: dict) -> tuple[list[str], list[str]]:
     """(fatal problems, warnings) from the two run headers."""
-    fatal = [
-        f"{f}: {ha.get(f)!r} vs {hb.get(f)!r}" for f in MUST_MATCH if ha.get(f) != hb.get(f)
-    ]
-    warn = [
-        f"{f}: {ha.get(f)!r} vs {hb.get(f)!r}" for f in SHOULD_MATCH if ha.get(f) != hb.get(f)
-    ]
+    fatal = [f"{f}: {ha.get(f)!r} vs {hb.get(f)!r}" for f in MUST_MATCH if ha.get(f) != hb.get(f)]
+    warn = [f"{f}: {ha.get(f)!r} vs {hb.get(f)!r}" for f in SHOULD_MATCH if ha.get(f) != hb.get(f)]
     return fatal, warn
 
 
@@ -142,9 +152,19 @@ def fmt_rank(rank: int) -> str:
     return str(rank) if rank else "—"
 
 
-def render(result: dict, ha: dict, hb: dict, *, metric: str, k: int, show: int,
-           names: tuple[str, str], warnings: list[str], a_rows: list[dict],
-           b_rows: list[dict]) -> str:
+def render(
+    result: dict,
+    ha: dict,
+    hb: dict,
+    *,
+    metric: str,
+    k: int,
+    show: int,
+    names: tuple[str, str],
+    warnings: list[str],
+    a_rows: list[dict],
+    b_rows: list[dict],
+) -> str:
     na, nb = names
     what = "hit@1" if metric == "hit1" else f"found in top {k}"
     out = [
@@ -187,15 +207,15 @@ def render(result: dict, ha: dict, hb: dict, *, metric: str, k: int, show: int,
             "Check the delivery line above before reading anything into this table.",
         ]
     if show:
-        flips = [
-            (kind, mode, f)
-            for (kind, mode), g in sorted(result["groups"].items())
-            for f in g["flips"]
-        ]
+        flips = [(kind, mode, f) for (kind, mode), g in sorted(result["groups"].items()) for f in g["flips"]]
         if flips:
-            out += ["", f"## Flipped queries (first {show})", "",
-                    "| kind | mode | flip | query | expected | rank A | rank B |",
-                    "|---|---|---|---|---|---|---|"]
+            out += [
+                "",
+                f"## Flipped queries (first {show})",
+                "",
+                "| kind | mode | flip | query | expected | rank A | rank B |",
+                "|---|---|---|---|---|---|---|",
+            ]
             for kind, mode, f in flips[:show]:
                 query = str(f["query"])[:60].replace("|", "\\|")
                 out.append(
@@ -230,17 +250,27 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     k = int(da.get("k") or 10)
     try:
-        result = compare(da["rows"], db["rows"], metric=args.metric, k=k,
-                         mode_a=args.mode_a, mode_b=args.mode_b)
+        result = compare(
+            da["rows"], db["rows"], metric=args.metric, k=k, mode_a=args.mode_a, mode_b=args.mode_b
+        )
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
         return 2
     if not result["groups"]:
         print("no paired rows: the runs share no (kind, mode, query)", file=sys.stderr)
         return 2
-    report = render(result, da, db, metric=args.metric, k=k, show=args.show,
-                    names=(Path(args.a).name, Path(args.b).name), warnings=warnings,
-                    a_rows=da["rows"], b_rows=db["rows"])
+    report = render(
+        result,
+        da,
+        db,
+        metric=args.metric,
+        k=k,
+        show=args.show,
+        names=(Path(args.a).name, Path(args.b).name),
+        warnings=warnings,
+        a_rows=da["rows"],
+        b_rows=db["rows"],
+    )
     print(report, end="")
     if args.write:
         Path(args.write).write_text(report, encoding="utf-8")

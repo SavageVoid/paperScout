@@ -55,9 +55,11 @@ def freshness(
     behind = newest_seen is None or newest_seen < expected - timedelta(hours=BEHIND_TOLERANCE_HOURS)
     return {
         "newest_updated_seen": newest_seen.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
-        if newest_seen else None,
+        if newest_seen
+        else None,
         "expected_newest_cutoff": expected.isoformat().replace("+00:00", "Z"),
-        "staleness_hours": None if newest_seen is None
+        "staleness_hours": None
+        if newest_seen is None
         else round((as_utc(fetched_at) - newest_seen).total_seconds() / 3600, 1),
         "behind_schedule": bool(behind),
     }

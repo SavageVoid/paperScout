@@ -16,6 +16,7 @@ papers" and "rank 16 under bge at 15,485" are both true statements about
 different systems, and a file that keeps only the latest silently rewrites
 history. Rows are never edited; a new measurement is a new line.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -139,10 +140,7 @@ def main() -> int:
         elif rank_before is None:
             moved = f"absent from top {args.limit_off}"
 
-        print(
-            f"{probe['id']:<34}{str(rank_before):>8}{str(rank_after):>8}"
-            f"{ms_after:>9.0f}  {moved}"
-        )
+        print(f"{probe['id']:<34}{str(rank_before):>8}{str(rank_after):>8}{ms_after:>9.0f}  {moved}")
         rows.append(
             {
                 "at": stamp,

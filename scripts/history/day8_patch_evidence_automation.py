@@ -33,8 +33,7 @@ ANCHOR_ROW = (
     "change it | `authors_fp` across loads | **Verified** |"
 )
 NEW_ROWS = (
-    ANCHOR_ROW
-    + "\n| Vectors without a human | cron runs `scripts/embed_new.sh` every 30 minutes; "
+    ANCHOR_ROW + "\n| Vectors without a human | cron runs `scripts/embed_new.sh` every 30 minutes; "
     "it compares `paper_meta` to `paper_embeddings` and exits in milliseconds when they "
     "are equal | `logs/embed_new.log` | **Verified** |"
     + "\n| Unattended embed on new papers | `n_new 663, n_changed 27, n_to_embed 690, "
@@ -42,8 +41,7 @@ NEW_ROWS = (
     "`embed-442c2aaf6a5a`, `n_failed 0` | `embedding_runs` | **Verified** |"
     + "\n| Timer is idempotent | second invocation printed `papers=8937 vectors=8937` then "
     "`nothing new: every paper already has a vector` | `scripts/embed_new.sh` "
-    "| **Verified** |"
-    + "\n| Loop closed | `papers=8937 vectors=8937` — the scheduled run added 663 papers, "
+    "| **Verified** |" + "\n| Loop closed | `papers=8937 vectors=8937` — the scheduled run added 663 papers, "
     "the timer vectorised them two minutes later, with no human action | count query "
     "| **Verified** |"
 )

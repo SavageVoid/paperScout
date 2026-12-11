@@ -123,10 +123,17 @@ class SearchKeywordMethodTests(unittest.TestCase):
 
     def meta(self):
         return [
-            ("2401.1", "First", "abs a", "cs.CL", "2026-10-01", "2026-10-28", 1,
-             ["Ada Lovelace", "Alan Turing"]),
-            ("2401.2", "Second", "abs b", "cs.LG", "2026-10-02", "2026-10-27", 2,
-             ["Grace Hopper"]),
+            (
+                "2401.1",
+                "First",
+                "abs a",
+                "cs.CL",
+                "2026-10-01",
+                "2026-10-28",
+                1,
+                ["Ada Lovelace", "Alan Turing"],
+            ),
+            ("2401.2", "Second", "abs b", "cs.LG", "2026-10-02", "2026-10-27", 2, ["Grace Hopper"]),
         ]
 
     def test_the_fake_matches_the_real_metadata_columns(self):
@@ -136,9 +143,7 @@ class SearchKeywordMethodTests(unittest.TestCase):
         body = KEYWORD_META_SQL.format(meta="paper_meta")
         select_list = body.split("SELECT", 1)[1].split("FROM", 1)[0]
         selected = [
-            re.sub(r"\s+", "", part).split(".")[-1]
-            for part in select_list.split(",")
-            if part.strip()
+            re.sub(r"\s+", "", part).split(".")[-1] for part in select_list.split(",") if part.strip()
         ]
         self.assertEqual(selected, COLUMNS)
 
@@ -155,14 +160,22 @@ class SearchKeywordMethodTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(report["mode"], "relaxed")
         self.assertEqual(report["n_exact"], 0)
-        self.assertEqual(report["coverage"][0], {"arxiv_id": "2401.1",
-                                                 "matched": 2, "of": 2})
+        self.assertEqual(report["coverage"][0], {"arxiv_id": "2401.1", "matched": 2, "of": 2})
 
     def test_rows_match_the_vector_arms_shape(self):
         cur = FakeCursor(["bert"], self.strict_hits(), self.meta())
         rows, _ = self.call(cur, query="bert", limit=10)
-        for key in ("arxiv_id", "title", "abstract", "categories", "published",
-                    "updated", "version", "authors", "score"):
+        for key in (
+            "arxiv_id",
+            "title",
+            "abstract",
+            "categories",
+            "published",
+            "updated",
+            "version",
+            "authors",
+            "score",
+        ):
             self.assertIn(key, rows[0])
 
     def test_authors_survive_the_merge(self):
@@ -185,8 +198,7 @@ class SearchKeywordMethodTests(unittest.TestCase):
 
     def test_filters_are_forwarded_to_the_metadata_lookup(self):
         cur = FakeCursor(["bert"], self.strict_hits(), self.meta())
-        self.call(cur, query="bert", limit=10, category="cs.CL",
-                  since="2026-01-01", until="2027-01-01")
+        self.call(cur, query="bert", limit=10, category="cs.CL", since="2026-01-01", until="2027-01-01")
         params = [p for s, p in cur.calls if "ANY(%(ids)s::text[])" in s][0]
         self.assertEqual(params["category"], "cs.CL")
         self.assertEqual(params["since"], "2026-01-01")
