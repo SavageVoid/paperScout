@@ -18,10 +18,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    from . import access_log
     from .api import create_app
     from .config import SearchSettings
     from .query import warmup
 
+    access_log.configure()
     settings = SearchSettings.from_env()
     app = create_app(settings=settings)
 
@@ -38,6 +40,9 @@ def main(argv: list[str] | None = None) -> int:
         host=args.host or settings.host,
         port=args.port or settings.port,
         log_level=args.log_level,
+        # Our middleware writes one JSON line per request with a request ID;
+        # uvicorn's plain-text access line would be a second, unmatched copy.
+        access_log=False,
     )
     return 0
 

@@ -14,10 +14,17 @@ import os
 import time
 from typing import Any
 
+from . import access_log
 from .config import MAX_QUERY_CHARS, MIN_QUERY_CHARS, SearchSettings
 from .db import rows_to_results
 from .page import INDEX_HTML
 from .query import QueryEncoder, normalise_query
+
+try:  # module level: with postponed annotations, FastAPI resolves `request: Request`
+    # through this module's globals, so a local import would not be seen.
+    from starlette.requests import Request
+except ModuleNotFoundError:  # pragma: no cover - host venv without the API deps
+    Request = Any  # type: ignore[assignment,misc]
 
 # bge-style models are trained with an instruction on the *query* side only; documents
 # must never receive it. Read once at import so it cannot drift mid-process.
@@ -77,6 +84,7 @@ def create_app(
     app.state.db = db
     app.state.query_encoder = query_encoder
     app.state.started_at = time.time()
+    access_log.install(app, model_fp=encoder.fingerprint)
 
     # -- routes ---------------------------------------------------------
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
@@ -156,6 +164,7 @@ def create_app(
 
     @app.get("/search")
     def search(
+        request: Request,
         q: str | None = Query(None, min_length=MIN_QUERY_CHARS, max_length=MAX_QUERY_CHARS),
         author: str | None = Query(None, max_length=200, description="author name"),
         rerank: bool = Query(False, description="re-score the top candidates with a cross-encoder"),
@@ -190,6 +199,8 @@ def create_app(
             raise HTTPException(status_code=422, detail=f"mode must be one of {', '.join(MODES)}")
         if sort not in SORTS:
             raise HTTPException(status_code=422, detail=f"sort must be one of {', '.join(SORTS)}")
+        # Noted now, so a search that fails below (503) still logs its mode.
+        access_log.note(request, mode="author" if wanted_author else mode)
 
         started = time.perf_counter()
         clamped = settings.clamp_limit(limit)
@@ -339,6 +350,7 @@ def create_app(
             rows = apply_min_score(rows, min_score)[:clamped]
 
         results = rows_to_results(rows, include_abstract=include_abstract)
+        access_log.note(request, mode=mode, n_returned=len(results))
         return {
             "query": text,
             "mode": mode,

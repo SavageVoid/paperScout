@@ -395,23 +395,28 @@ def main(argv: list[str] | None = None) -> int:
 
     import logging
 
-    logging.disable(logging.WARNING)  # the pipeline logs every retry; the verdicts are the output
-
-    failed = 0
-    for name in names:
-        fn, proves = SCENARIOS[name]
-        with tempfile.TemporaryDirectory() as tmp:
-            try:
-                notes = fn(LocalStore(tmp))
-            except Exception as exc:  # noqa: BLE001 - a failed invariant is a FAIL line, not a crash
-                failed += 1
-                print(f"FAIL  {name:<16} {proves}\n      {type(exc).__name__}: {exc}")
-                if args.verbose:
-                    traceback.print_exc()
-                continue
-        print(f"PASS  {name:<16} {proves}")
-        for note in notes:
-            print(f"      - {note}")
+    # The pipeline logs every retry; the verdicts are the output. Restored on the way
+    # out, so a caller running main() in-process (tests/test_chaos.py) keeps its logs.
+    previous = logging.root.manager.disable
+    logging.disable(logging.WARNING)
+    try:
+        failed = 0
+        for name in names:
+            fn, proves = SCENARIOS[name]
+            with tempfile.TemporaryDirectory() as tmp:
+                try:
+                    notes = fn(LocalStore(tmp))
+                except Exception as exc:  # noqa: BLE001 - a failed invariant is a FAIL line, not a crash
+                    failed += 1
+                    print(f"FAIL  {name:<16} {proves}\n      {type(exc).__name__}: {exc}")
+                    if args.verbose:
+                        traceback.print_exc()
+                    continue
+            print(f"PASS  {name:<16} {proves}")
+            for note in notes:
+                print(f"      - {note}")
+    finally:
+        logging.disable(previous)
     print(f"\n{len(names) - failed} of {len(names)} scenarios passed")
     return 1 if failed else 0
 

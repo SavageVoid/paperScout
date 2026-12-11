@@ -59,7 +59,7 @@ every number below has a command behind it in [`EVIDENCE.md`](EVIDENCE.md).
 |---|---|---|
 | **Airflow DAG** | 7 tasks, `@daily` 00:00 UTC, `catchup=False`, ends at an integrity gate | ingest is long and network-bound; it belongs in something with retries and history |
 | **Host cron** | every 30 min: compare counts, embed only what is missing | the Airflow image has no torch; the embedder image owns the model |
-| **FastAPI** | `/search`, `/health`, `/livez`, `/readyz`, `/status`, `/docs` | `/readyz` (alias `/health`) probes Postgres *and* compares model fingerprints; `/livez` never touches the database, so an outage does not look like a dead process |
+| **FastAPI** | `/search`, `/health`, `/livez`, `/readyz`, `/status`, `/docs` | `/readyz` (alias `/health`) probes Postgres *and* compares model fingerprints; `/livez` never touches the database, so an outage does not look like a dead process. Every response carries `X-Request-ID` (yours, or a new one), and each request writes one JSON log line with that ID, route, status, `took_ms`, search mode, `n_returned` and model fingerprint, never the query text |
 
 ### The life of one paper
 
