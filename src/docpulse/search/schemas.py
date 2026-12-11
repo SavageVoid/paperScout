@@ -3,8 +3,9 @@
 These models are what the OpenAPI schema publishes and what /v1 routes are
 validated against before they leave the process. Every model forbids extra
 fields: a handler that starts returning a new key fails loudly (a 500 in tests,
-then a changed ``contracts/openapi.json``) instead of drifting silently, which
-is how ``day8_eval.py`` came to need tolerant parsing.
+then a changed ``contracts/openapi.json``) instead of drifting silently. That
+drift is why ``day8_eval.py`` once parsed responses tolerantly; it now reads
+/v1 strictly.
 
 The unversioned routes (/search, /papers/{id}, /stats) return the same dicts
 unvalidated, for old scripts and bookmarks.

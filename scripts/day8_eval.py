@@ -14,8 +14,10 @@ own exact titles, vector search should own paraphrased phrases, and author searc
 return one paper rather than a page. If vector loses on phrases, something is wrong with
 the embeddings, and that is information the RAG layer cannot give you later.
 
-Response parsing is deliberately tolerant about the array key and the id field, because a
-scorer that silently scores zero because of a renamed field is worse than no scorer.
+It calls the pinned /v1 API (`/v1/search`, `/readyz`), whose response shape is fixed by
+contracts/openapi.json, and parses it strictly: a response without a `results` list, or a
+result without an `arxiv_id`, is counted as a request error, never scored as a miss. A
+renamed field then stops `make eval` with exit 2 instead of reading as a quality drop.
 
     python3 scripts/day8_eval.py --golden eval/golden.json --write EVAL.md
 
@@ -48,8 +50,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-LIST_KEYS = ("hits", "results", "rows", "items", "papers", "data")
-ID_KEYS = ("arxiv_id", "arxivId", "id", "paper_id")
+SEARCH_PATH = "/v1/search"
+READY_PATH = "/readyz"
 
 MODE_FOR_KIND = {
     "title": ("keyword", "vector"),
@@ -95,7 +97,7 @@ def build_url(base: str, item: dict, mode: str, k: int) -> str:
     # Author mode has no encoder, so an instruction there would be a lie.
     if PREFIX is not None and mode != "author":
         params["prefix"] = "true" if PREFIX else "false"
-    return f"{base.rstrip('/')}/search?" + urllib.parse.urlencode(params)
+    return f"{base.rstrip('/')}{SEARCH_PATH}?" + urllib.parse.urlencode(params)
 
 
 def fetch(url: str, timeout: float) -> tuple[dict, float]:
@@ -106,20 +108,25 @@ def fetch(url: str, timeout: float) -> tuple[dict, float]:
     return json.loads(body), ms
 
 
-def hits(payload: dict) -> list[dict]:
-    for key in LIST_KEYS:
-        value = payload.get(key)
-        if isinstance(value, list):
-            return [row for row in value if isinstance(row, dict)]
-    return []
+class ContractError(ValueError):
+    """A /v1/search response that does not have the shape contracts/openapi.json pins."""
 
 
-def row_id(row: dict) -> str:
-    for key in ID_KEYS:
-        value = row.get(key)
-        if isinstance(value, str) and value:
-            return value
-    return ""
+def result_ids(payload: object) -> list[str]:
+    """The ranked arxiv_ids of a /v1/search response, or ContractError.
+
+    Strict on purpose: a missing `results` list or `arxiv_id` is an API defect, and
+    scoring it as "nothing found" would look like a retrieval regression.
+    """
+    if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
+        raise ContractError("response has no 'results' list")
+    ids = []
+    for i, row in enumerate(payload["results"], start=1):
+        value = row.get("arxiv_id") if isinstance(row, dict) else None
+        if not isinstance(value, str) or not value:
+            raise ContractError(f"result {i} has no 'arxiv_id'")
+        ids.append(value)
+    return ids
 
 
 def score(ids: list[str], expect: list[str], k: int) -> tuple[float, float, int]:
@@ -167,7 +174,7 @@ def run(
     results: dict[tuple[str, str], dict] = {}
     rows: list[dict] = []
     try:  # one discarded request, so the first timed query is not the cold start
-        fetch(f"{base.rstrip('/')}/search?mode=vector&q=warmup&limit=1", timeout)
+        fetch(f"{base.rstrip('/')}{SEARCH_PATH}?mode=vector&q=warmup&limit=1", timeout)
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
         pass
     misses: list[dict] = []
@@ -184,10 +191,10 @@ def run(
             )
             try:
                 payload, ms = fetch(url, timeout)
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+                ids = result_ids(payload)
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ContractError) as exc:
                 errors.append(f"{mode}: {item['query'][:50]} → {exc}")
                 continue
-            ids = [row_id(row) for row in hits(payload)]
             recall, rr, rank = score(ids, expect, k)
             rows.append(
                 {
@@ -230,7 +237,7 @@ def run_header(path: Path, base: str, k: int, timeout: float, modes) -> dict:
         "started_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     try:
-        health, _ = fetch(f"{base.rstrip('/')}/health", timeout)
+        health, _ = fetch(f"{base.rstrip('/')}{READY_PATH}", timeout)
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
         header["health_error"] = str(exc)
         return header

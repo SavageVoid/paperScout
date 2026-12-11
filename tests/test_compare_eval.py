@@ -187,6 +187,53 @@ class EvalRowTests(unittest.TestCase):
         self.assertEqual(ev.modes_for("title", None), ("keyword", "vector"))
 
 
+class V1ContractTests(unittest.TestCase):
+    """day8_eval.py reads the pinned /v1 API, and a malformed response is an error,
+    never a miss: a miss would read as a retrieval regression."""
+
+    def test_queries_go_to_v1(self):
+        url = ev.build_url("http://h:1/", {"query": "sparse attention"}, "vector", 10)
+        self.assertTrue(url.startswith("http://h:1/v1/search?"), url)
+        url = ev.build_url("http://h:1", {"query": "Ada Lovelace"}, "author", 10)
+        self.assertTrue(url.startswith("http://h:1/v1/search?"), url)
+        self.assertIn("author=Ada", url)
+        self.assertNotIn("mode=", url)
+
+    def test_result_ids_in_rank_order(self):
+        payload = {"results": [{"arxiv_id": "a"}, {"arxiv_id": "b"}]}
+        self.assertEqual(ev.result_ids(payload), ["a", "b"])
+        self.assertEqual(ev.result_ids({"results": []}), [])
+
+    def test_old_or_renamed_shapes_are_contract_errors(self):
+        for payload in (
+            {"hits": [{"arxiv_id": "a"}]},  # the list under another key
+            {"results": [{"id": "a"}]},  # the id under another key
+            {"results": [{"arxiv_id": ""}]},
+            {"results": "a"},
+            [],
+        ):
+            with self.subTest(payload=payload), self.assertRaises(ev.ContractError):
+                ev.result_ids(payload)
+
+    def test_contract_error_is_counted_as_an_error_not_scored(self):
+        responses = iter([({}, 1.0), ({"hits": [{"arxiv_id": "p"}]}, 2.0)])
+        original = ev.fetch
+        ev.fetch = lambda url, timeout: next(responses)
+        try:
+            out = ev.run(
+                [{"kind": "phrase", "query": "q", "expect": ["p"]}],
+                "http://h",
+                10,
+                1.0,
+                modes=("vector",),
+            )
+        finally:
+            ev.fetch = original
+        self.assertEqual(out["rows"], [])
+        self.assertEqual(len(out["errors"]), 1)
+        self.assertIn("results", out["errors"][0])
+
+
 class WriteReportTests(unittest.TestCase):
     def test_new_file_is_written_whole_with_markers(self):
         with tempfile.TemporaryDirectory() as d:

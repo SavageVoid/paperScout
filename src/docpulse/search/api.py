@@ -404,7 +404,7 @@ def create_app(
 
     # /v1 is the pinned contract: responses are validated against the models in
     # schemas.py and published in OpenAPI. The unversioned paths are the same
-    # handlers, unvalidated and hidden from the schema, kept so day8_eval.py, the
+    # handlers, unvalidated and hidden from the schema, kept so old scripts, the
     # status page and bookmarks keep working.
     # exclude_unset: optional keys a handler did not send (rrf_*, abstract, n_meta)
     # stay absent rather than turning into nulls, so both paths emit the same JSON.
