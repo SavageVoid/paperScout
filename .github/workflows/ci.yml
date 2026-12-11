@@ -8,6 +8,8 @@ name: ci
 
 on:
   push:
+    branches: ["**"]
+    tags: ["v*"]
   pull_request:
 
 permissions:
@@ -85,3 +87,74 @@ jobs:
         run: for f in scripts/*.sh; do bash -n "$f" || exit 1; done
       - name: watchdog state machine
         run: bash scripts/watchdog.sh --self-test
+
+  # The search image, on every push to main and every v* tag, once all checks pass.
+  # Tags: ghcr.io/<owner>/docpulse-search:<full sha>, :main, and :<tag> for v* tags.
+  # Never on pull requests: a fork's code must not be able to publish.
+  publish:
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    needs: [lint, test, ops]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: image name (registry names must be lowercase)
+        id: image
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/docpulse-search" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v4
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ steps.image.outputs.name }}
+          flavor: latest=false
+          tags: |
+            type=sha,prefix=,format=long
+            type=ref,event=branch
+            type=ref,event=tag
+          labels: |
+            org.opencontainers.image.title=docpulse-search
+            org.opencontainers.image.description=DocPulse search API (FastAPI, pgvector, bge-small-en-v1.5)
+      - name: build for the smoke test
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/search/Dockerfile
+          load: true
+          tags: docpulse-search:smoke
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      # Boot the image exactly as shipped, with no source tree and no database:
+      # the process must come up (/livez 200) and report itself not ready (/readyz 503).
+      - name: smoke test (no bind mounts, no database)
+        shell: bash
+        run: |
+          docker run -d --name smoke -p 8080:8080 \
+            -e DOCPULSE_PG_HOST=127.0.0.1 -e DOCPULSE_PG_PORT=1 \
+            docpulse-search:smoke python -m docpulse.search --no-warmup
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/livez || true)
+            [ "$code" = 200 ] && break; sleep 2
+          done
+          ready=$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/readyz || true)
+          user=$(docker exec smoke id -u)
+          docker logs smoke | tail -20
+          docker rm -f smoke
+          echo "livez=$code readyz=$ready uid=$user"
+          test "$code" = 200 && test "$ready" = 503 && test "$user" != 0
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: build and push (layers come from the cache above)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/search/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
